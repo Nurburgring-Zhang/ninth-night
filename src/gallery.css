@@ -1,0 +1,45 @@
+#actions{margin-top:4.1vh;gap:.82vh}
+#collection{color:#ffda99}
+@media(max-height:600px) and (orientation:landscape){
+ #actions{gap:.3vh;margin-top:2.2vh}
+ #actions button,#actions .go{height:clamp(28px,9vh,44px);font-size:14px}
+ #home main{top:48%}
+}
+#vault{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:1fr clamp(275px,28vw,415px);grid-template-rows:clamp(48px,9vh,80px) 1fr;
+ padding:var(--st) var(--sr) var(--sb) var(--sl);background:#0c1419;color:#f4ead3}
+#vault .vbar,#vault nav,#vault .vAr,#vault .vZoom,#vSub{display:flex;align-items:center;gap:8px}
+#vault .vbar{grid-column:1/-1;justify-content:space-between;padding:0 2.6vw;border-bottom:1px solid #d7c99f45;font-size:clamp(14px,1.4vw,21px);letter-spacing:.08em}
+#vault button,#vault select{min-height:38px;border:1px solid #cbb7915c;padding:0 12px;font-size:14px;background:#111b21;color:#ebdec6;cursor:pointer;justify-content:center}
+#vault button:hover,#vault button.picked{border-color:#e6be74;color:#ffdb97;background:#483923}
+#vStage{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at 49% 40%,#516064 0%,#25333b 42%,#10191e 87%)}
+#vCanvas{display:block;position:absolute;width:100%;height:100%;inset:0;cursor:grab}
+#vCanvas:active{cursor:grabbing}
+#vWait{position:absolute;top:50%;width:100%;text-align:center}
+#vault .vZoom{position:absolute;bottom:3%;left:50%;transform:translateX(-50%)}
+#vault .vZoom button{background:#111b21aa;white-space:nowrap}
+#vault aside{min-height:0;min-width:0;display:flex;flex-direction:column;padding:clamp(12px,3.8vh,48px) clamp(15px,2.2vw,34px);border-left:1px solid #cfbf9b44;overflow:auto;touch-action:pan-y}
+#vault aside *{touch-action:pan-y}
+#vault nav button,#vault .vAr button{flex:1;padding:0 4px;white-space:nowrap}
+#vault small{font:12px monospace;color:#dfb672;letter-spacing:.13em;white-space:pre}
+#vNo{display:block;margin:clamp(12px,6vh,84px) 0 10px}
+#vault h2{font:600 clamp(22px,2.24vw,38px)/1.45 "Songti SC",serif;margin:0 0 12px}
+#vDesc,#vHelp{font-size:14px;color:#cad4d3;line-height:1.85;letter-spacing:.03em;margin:.68em 0}
+#vHelp{font-size:12px;color:#a3b0b5}
+#vault .vFoot{margin-top:auto}
+#vault #vList{width:100%;max-width:100%;margin-bottom:8px}
+#vSub button{padding:0 7px;min-height:30px}
+@media(max-height:560px){
+ #vHelp{display:none}
+ #vNo{margin:11px 0 4px}
+ #vault h2{margin:0;font-size:19px}#vDesc{font-size:12px;line-height:1.6}
+ #vault button,#vault select{min-height:31px;font-size:13px}
+}
+@media(orientation:portrait){
+ #vault{grid-template-columns:100%;grid-template-rows:56px 1fr minmax(258px,40%)}
+ #vault aside{border-left:none;border-top:1px solid #cfbf9b44;padding:12px 5vw}
+ #vault .vbar small,#vHelp{display:none}
+ #vault .vbar button,#vault .vbar select{padding:0 5px;letter-spacing:0;font-size:13px}
+ #vNo{margin:12px 0 4px}
+ #vault h2{font-size:22px;margin:0}
+ #vDesc{margin:6px 0;font-size:13px}
+}

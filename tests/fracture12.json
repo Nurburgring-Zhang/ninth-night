@@ -1,0 +1,75 @@
+{
+  "models": [
+    {
+      "shape": "glass",
+      "spawned": 38,
+      "hotSparks": 0,
+      "settled": 38
+    },
+    {
+      "shape": "lamp",
+      "spawned": 24,
+      "hotSparks": 11,
+      "settled": 24
+    },
+    {
+      "shape": "ceramic",
+      "spawned": 25,
+      "hotSparks": 0,
+      "settled": 25
+    },
+    {
+      "shape": "wood",
+      "spawned": 32,
+      "hotSparks": 0,
+      "settled": 32
+    },
+    {
+      "shape": "paper",
+      "spawned": 19,
+      "hotSparks": 0,
+      "settled": 19
+    },
+    {
+      "shape": "painting",
+      "spawned": 21,
+      "hotSparks": 0,
+      "settled": 21
+    },
+    {
+      "shape": "cloth",
+      "spawned": 13,
+      "hotSparks": 0,
+      "settled": 13
+    },
+    {
+      "shape": "sculpture",
+      "spawned": 34,
+      "hotSparks": 0,
+      "settled": 34
+    },
+    {
+      "shape": "stone",
+      "spawned": 25,
+      "hotSparks": 0,
+      "settled": 25
+    },
+    {
+      "shape": "metal",
+      "spawned": 19,
+      "hotSparks": 16,
+      "settled": 19
+    }
+  ],
+  "wallContacts": 26,
+  "bounces": 68,
+  "shaders": "python -B tests/impactShaders12.py",
+  "lostSupport": 34,
+  "rapidFire": {
+    "impacts": 520,
+    "capacity": 288,
+    "active": 288,
+    "marks": 128,
+    "drawGroups": 5
+  }
+}

@@ -1,0 +1,41 @@
+# Local credentials and environment
+.secrets/
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# R17 single-file release payload (471 MB: GitHub Release asset, not a Git blob)
+/release/NinthNight-R17.html
+/NinthNight-R17.html
+/play-test.html
+/source17.zip
+
+# Binary development assets reconstructed from the release by tools/restore17.py
+/assets/**/*.jpg
+/assets/**/*.png
+/collection/*.glb
+/textures/*.jpg
+/textures/*.hdr
+/music/*.mp3
+
+# Pages build overlay (release asset assembled in CI)
+/site/play/
+
+# Raw capture intermediates and local research workspace
+/research/
+/media/raw/
+/media/video-frames/
+/media/*.log
+/media/capture-error.log
+
+# Local ACS state
+.acs/
+
+# Local automation helpers (paths and credentials are machine-specific)
+/tools/taptap-play.mjs
+/tools/r17-lib.mjs
+/tools/probe-boot.mjs
+/tools/capture-media.mjs

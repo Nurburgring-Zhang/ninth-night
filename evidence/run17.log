@@ -1,0 +1,471 @@
+## score17
+PASS ambient loop clock, combat, boss, radio ducking, pause, cancelling previews, mute, roof one-shot [ 1, 8, 10 ]
+## intensity17
+PASS nine floor openings, stealth, pursuit, cover, pause, restart, nine commander encounters, retreat, victory, restore, rooftop
+## armory17
+{"templates":15,"shots":60,"hits":60,"reloads":60,"transfers":60,"stows":60,"supplies":3}
+## guns17
+{"frames":3315,"peakADS":1.1014636881154464e-16,"pinGap":2.0026854743534788e-16,"wristGap":2.237726045655905e-16,"uniqueBytes":56849845,"details":[{"key":4,"draws":2,"tris":114060,"tip":"-0.837"},{"key":5,"draws":2,"tris":124692,"tip":"-1.014"},{"key":6,"draws":2,"tris":98252,"tip":"-0.646"},{"key":7,"draws":2,"tris":97772,"tip":"-0.575"},{"key":8,"draws":2,"tris":115052,"tip":"-0.867"},{"key":9,"draws":2,"tris":113680,"tip":"-1.052"},{"key":10,"draws":2,"tris":113396,"tip":"-0.763"},{"key":11,"draws":2,"tris":108440,"tip":"-0.656"},{"key":12,"draws":2,"tris":132360,"tip":"-1.025"},{"key":13,"draws":2,"tris":131952,"tip":"-1.103"},{"key":14,"draws":2,"tris":146504,"tip":"-1.182"},{"key":0,"draws":1,"tris":124296,"tip":"-0.794"},{"key":1,"draws":1,"tris":88664,"tip":"-0.581"},{"key":2,"draws":1,"tris":105628,"tip":"-0.924"},{"key":3,"draws":1,"tris":102424,"tip":"-0.719"}]}
+## racks17
+{"stands":27,"hits":189,"geomHits":189,"entry":63,"offsets":378,"pitch":[11.09,32.26],"entryTurn":[24,27],"ranges":[2.81,4.42],"averageTriangles":13761,"indices":[[18,31,42],[21,38,48],[15,28,35],[18,31,42],[16,29,36],[18,31,42],[17,34,43],[15,30,38],[16,29,36]]}
+## quality13
+{"channels":120,"counts":{"hdri":1,"model":73,"Diffuse":16,"nor_gl":15,"arm":15},"pictures":308,"paintings":600,"highNativeTextureRequests":225,"lowTextureRequests":22,"tiles":49}
+## transfer16
+{ pairs: 330, min: 3.492999999999995, saves: 27 }
+## handling15
+{"frames":13024,"poseCount":3572,"cycles":270,"seated":81,"peakGap":0.07660721946436233}
+## fit15
+{"id":0,"frames":254,"seatFrames":117,"rearFrames":21,"magInFrame":115,"minMargin":0.2983,"values":{"wristStep":27.73,"LMag":0.465}}
+{"id":1,"frames":447,"seatFrames":117,"rearFrames":109,"magInFrame":115,"minMargin":0.1444,"values":{"LMag":0.754,"wristStep":19.718}}
+{"id":2,"frames":254,"seatFrames":68,"rearFrames":0,"magInFrame":115,"minMargin":0.0734,"values":{"wristStep":10.996}}
+{"id":3,"frames":254,"seatFrames":117,"rearFrames":21,"magInFrame":115,"minMargin":0.2983,"values":{"wristStep":19.329,"LMag":1.064}}
+{"steps":240,"total":88236447,"report":[{"id":0,"frames":254,"seatFrames":117,"rearFrames":21,"magInFrame":115,"minMargin":0.2983,"values":{"wristStep":27.73,"LMag":0.465}},{"id":1,"frames":447,"seatFrames":117,"rearFrames":109,"magInFrame":115,"minMargin":0.1444,"values":{"LMag":0.754,"wristStep":19.718}},{"id":2,"frames":254,"seatFrames":68,"rearFrames":0,"magInFrame":115,"minMargin":0.0734,"values":{"wristStep":10.996}},{"id":3,"frames":254,"seatFrames":117,"rearFrames":21,"magInFrame":115,"minMargin":0.2983,"values":{"wristStep":19.329,"LMag":1.064}}]}
+## bench16
+{
+  launched: 108,
+  removed: 108,
+  materials: [ 'metal', 'glass', 'cloth', 'wood', 'stone' ],
+  mirrors: 48,
+  modules: 48
+}
+## adjacent16
+{
+  "rooms": 1260,
+  "placements": 3778,
+  "benchCount": 2169,
+  "intersections": 0,
+  "linkedPairs": 13028,
+  "identical": 0,
+  "sameMachineFamily": 0,
+  "rows": [
+    {
+      "floor": 1,
+      "rooms": 140,
+      "placements": 421,
+      "benchCount": 241,
+      "linkedPairs": 1460,
+      "identical": 0,
+      "similarFamily": 12,
+      "sameRoom": 0,
+      "newSubjects": 12,
+      "intersections": 0,
+      "deskFamilies": 48,
+      "deskBodies": 288,
+      "deskCombinations": 1680
+    },
+    {
+      "floor": 2,
+      "rooms": 140,
+      "placements": 420,
+      "benchCount": 241,
+      "linkedPairs": 1443,
+      "identical": 0,
+      "similarFamily": 7,
+      "sameRoom": 0,
+      "newSubjects": 12,
+      "intersections": 0,
+      "deskFamilies": 48,
+      "deskBodies": 288,
+      "deskCombinations": 1680
+    },
+    {
+      "floor": 3,
+      "rooms": 140,
+      "placements": 419,
+      "benchCount": 241,
+      "linkedPairs": 1444,
+      "identical": 0,
+      "similarFamily": 0,
+      "sameRoom": 0,
+      "newSubjects": 18,
+      "intersections": 0,
+      "deskFamilies": 48,
+      "deskBodies": 288,
+      "deskCombinations": 1680
+    },
+    {
+      "floor": 4,
+      "rooms": 140,
+      "placements": 420,
+      "benchCount": 238,
+      "linkedPairs": 1424,
+      "identical": 0,
+      "similarFamily": 9,
+      "sameRoom": 0,
+      "newSubjects": 12,
+      "intersections": 0,
+      "deskFamilies": 48,
+      "deskBodies": 288,
+      "deskCombinations": 1680
+    },
+    {
+      "floor": 5,
+      "rooms": 140,
+      "placements": 420,
+      "benchCount": 241,
+      "linkedPairs": 1462,
+      "identical": 0,
+      "similarFamily": 11,
+      "sameRoom": 0,
+      "newSubjects": 12,
+      "intersections": 0,
+      "deskFamilies": 48,
+      "deskBodies": 288,
+      "deskCombinations": 1680
+    },
+    {
+      "floor": 6,
+      "rooms": 140,
+      "placements": 420,
+      "benchCount": 243,
+      "linkedPairs": 1479,
+      "identical": 0,
+      "similarFamily": 7,
+      "sameRoom": 0,
+      "newSubjects": 12,
+      "intersections": 0,
+      "deskFamilies": 48,
+      "deskBodies": 288,
+      "deskCombinations": 1680
+    },
+    {
+      "floor": 7,
+      "rooms": 140,
+      "placements": 420,
+      "benchCount": 242,
+      "linkedPairs": 1431,
+      "identical": 0,
+      "similarFamily": 13,
+      "sameRoom": 0,
+      "newSubjects": 12,
+      "intersections": 0,
+      "deskFamilies": 48,
+      "deskBodies": 288,
+      "deskCombinations": 1680
+    },
+    {
+      "floor": 8,
+      "rooms": 140,
+      "placements": 419,
+      "benchCount": 239,
+      "linkedPairs": 1435,
+      "identical": 0,
+      "similarFamily": 11,
+      "sameRoom": 0,
+      "newSubjects": 12,
+      "intersections": 0,
+      "deskFamilies": 48,
+      "deskBodies": 288,
+      "deskCombinations": 1680
+    },
+    {
+      "floor": 9,
+      "rooms": 140,
+      "placements": 419,
+      "benchCount": 243,
+      "linkedPairs": 1450,
+      "identical": 0,
+      "similarFamily": 12,
+      "sameRoom": 0,
+      "newSubjects": 12,
+      "intersections": 0,
+      "deskFamilies": 48,
+      "deskBodies": 288,
+      "deskCombinations": 1680
+    }
+  ]
+}
+## stock16
+{"measured":5039,"styles":["Ãè½ðÆáÆÁ","Ã­¶¤ÅäµçÏä","Ë«ÃÅ¸ñÕ¤","ÖýÌúÅ¯Æø","·çÇÙ¹ÜÏä","³¤µÊÆ¤Ïä","¾í×Ú¹ñ","³éÌëÊ½Í¼Ï»","À¦Ôú»­Ïä","×°Ö¡Êé³µ","Èí°ü°«é½","ÌÙ±àÐÐÄÒ"],"shots":25195,"gone":5039,"bad":0,"maxOvershoot":2.637114633330384e-7,"err":[11,2,51,1],"tiles":1251,"storms":90}
+## displays16
+{"f":1,"count":421,"unique":96,"subjects":12,"parts":120,"broken":12,"meanNewTriangles":6190,"addedBytes":11345918}
+{"f":2,"count":420,"unique":96,"subjects":12,"parts":300,"broken":12,"meanNewTriangles":7930,"addedBytes":14192007}
+{"f":3,"count":419,"unique":96,"subjects":18,"parts":144,"broken":18,"meanNewTriangles":4726,"addedBytes":8786858}
+{"f":4,"count":420,"unique":96,"subjects":12,"parts":96,"broken":12,"meanNewTriangles":6495,"addedBytes":11556338}
+{"f":5,"count":420,"unique":96,"subjects":12,"parts":144,"broken":12,"meanNewTriangles":5917,"addedBytes":10727386}
+{"f":6,"count":420,"unique":96,"subjects":12,"parts":96,"broken":12,"meanNewTriangles":8130,"addedBytes":14881392}
+{"f":7,"count":420,"unique":96,"subjects":12,"parts":144,"broken":12,"meanNewTriangles":5784,"addedBytes":10551646}
+{"f":8,"count":419,"unique":96,"subjects":12,"parts":120,"broken":12,"meanNewTriangles":8600,"addedBytes":15624518}
+{"f":9,"count":419,"unique":96,"subjects":12,"parts":120,"broken":12,"meanNewTriangles":5107,"addedBytes":8925679}
+[
+  {
+    "f": 1,
+    "count": 421,
+    "unique": 96,
+    "subjects": 12,
+    "parts": 120,
+    "broken": 12,
+    "meanNewTriangles": 6190,
+    "addedBytes": 11345918
+  },
+  {
+    "f": 2,
+    "count": 420,
+    "unique": 96,
+    "subjects": 12,
+    "parts": 300,
+    "broken": 12,
+    "meanNewTriangles": 7930,
+    "addedBytes": 14192007
+  },
+  {
+    "f": 3,
+    "count": 419,
+    "unique": 96,
+    "subjects": 18,
+    "parts": 144,
+    "broken": 18,
+    "meanNewTriangles": 4726,
+    "addedBytes": 8786858
+  },
+  {
+    "f": 4,
+    "count": 420,
+    "unique": 96,
+    "subjects": 12,
+    "parts": 96,
+    "broken": 12,
+    "meanNewTriangles": 6495,
+    "addedBytes": 11556338
+  },
+  {
+    "f": 5,
+    "count": 420,
+    "unique": 96,
+    "subjects": 12,
+    "parts": 144,
+    "broken": 12,
+    "meanNewTriangles": 5917,
+    "addedBytes": 10727386
+  },
+  {
+    "f": 6,
+    "count": 420,
+    "unique": 96,
+    "subjects": 12,
+    "parts": 96,
+    "broken": 12,
+    "meanNewTriangles": 8130,
+    "addedBytes": 14881392
+  },
+  {
+    "f": 7,
+    "count": 420,
+    "unique": 96,
+    "subjects": 12,
+    "parts": 144,
+    "broken": 12,
+    "meanNewTriangles": 5784,
+    "addedBytes": 10551646
+  },
+  {
+    "f": 8,
+    "count": 419,
+    "unique": 96,
+    "subjects": 12,
+    "parts": 120,
+    "broken": 12,
+    "meanNewTriangles": 8600,
+    "addedBytes": 15624518
+  },
+  {
+    "f": 9,
+    "count": 419,
+    "unique": 96,
+    "subjects": 12,
+    "parts": 120,
+    "broken": 12,
+    "meanNewTriangles": 5107,
+    "addedBytes": 8925679
+  }
+]
+## exhibits16
+floor 1 1834 15898
+floor 2 1847 15366
+floor 3 1840 17102
+floor 4 1852 16372
+floor 5 1833 16533
+floor 6 1831 16304
+floor 7 1829 17332
+floor 8 1844 15856
+floor 9 1836 15354
+{
+  "halls": 1260,
+  "physicalStudies": 15120,
+  "coreShapes": 432,
+  "distinctStudyNames": 2592,
+  "rows": [
+    {
+      "f": 1,
+      "themes": 96,
+      "scans": 8,
+      "inventory": 1730,
+      "studies": 1680,
+      "previous": 514,
+      "current": 1834,
+      "ratio": 3.568,
+      "meanBench": 42422,
+      "peakBench": 70444,
+      "meanAdded": 15898
+    },
+    {
+      "f": 2,
+      "themes": 96,
+      "scans": 10,
+      "inventory": 1741,
+      "studies": 1680,
+      "previous": 526,
+      "current": 1847,
+      "ratio": 3.511,
+      "meanBench": 50249,
+      "peakBench": 72112,
+      "meanAdded": 15366
+    },
+    {
+      "f": 3,
+      "themes": 96,
+      "scans": 10,
+      "inventory": 1734,
+      "studies": 1680,
+      "previous": 516,
+      "current": 1840,
+      "ratio": 3.566,
+      "meanBench": 38807,
+      "peakBench": 62268,
+      "meanAdded": 17102
+    },
+    {
+      "f": 4,
+      "themes": 96,
+      "scans": 8,
+      "inventory": 1748,
+      "studies": 1680,
+      "previous": 527,
+      "current": 1852,
+      "ratio": 3.514,
+      "meanBench": 43771,
+      "peakBench": 65460,
+      "meanAdded": 16372
+    },
+    {
+      "f": 5,
+      "themes": 96,
+      "scans": 7,
+      "inventory": 1730,
+      "studies": 1680,
+      "previous": 511,
+      "current": 1833,
+      "ratio": 3.587,
+      "meanBench": 40978,
+      "peakBench": 59586,
+      "meanAdded": 16533
+    },
+    {
+      "f": 6,
+      "themes": 96,
+      "scans": 6,
+      "inventory": 1729,
+      "studies": 1680,
+      "previous": 510,
+      "current": 1831,
+      "ratio": 3.59,
+      "meanBench": 44769,
+      "peakBench": 68122,
+      "meanAdded": 16304
+    },
+    {
+      "f": 7,
+      "themes": 96,
+      "scans": 9,
+      "inventory": 1724,
+      "studies": 1680,
+      "previous": 506,
+      "current": 1829,
+      "ratio": 3.615,
+      "meanBench": 36668,
+      "peakBench": 57260,
+      "meanAdded": 17332
+    },
+    {
+      "f": 8,
+      "themes": 96,
+      "scans": 8,
+      "inventory": 1740,
+      "studies": 1680,
+      "previous": 521,
+      "current": 1844,
+      "ratio": 3.539,
+      "meanBench": 47860,
+      "peakBench": 70032,
+      "meanAdded": 15856
+    },
+    {
+      "f": 9,
+      "themes": 96,
+      "scans": 8,
+      "inventory": 1732,
+      "studies": 1680,
+      "previous": 515,
+      "current": 1836,
+      "ratio": 3.565,
+      "meanBench": 41598,
+      "peakBench": 63446,
+      "meanAdded": 15354
+    }
+  ]
+}
+## studyShapes16
+After floor 1 1680
+After floor 2 1856
+After floor 3 2588
+After floor 4 2592
+After floor 5 2592
+After floor 6 2592
+After floor 7 2592
+After floor 8 2592
+After floor 9 2592
+## walls16
+{ f: 1, panes: 92, halls: 70, cover: 533, art: 300 }
+{ f: 2, panes: 92, halls: 72, cover: 503, art: 600 }
+{ f: 3, panes: 92, halls: 70, cover: 531, art: 600 }
+{ f: 4, panes: 92, halls: 72, cover: 527, art: 600 }
+{ f: 5, panes: 92, halls: 72, cover: 527, art: 600 }
+{ f: 6, panes: 92, halls: 70, cover: 532, art: 600 }
+{ f: 7, panes: 92, halls: 70, cover: 536, art: 600 }
+{ f: 8, panes: 92, halls: 70, cover: 535, art: 600 }
+{ f: 9, panes: 92, halls: 70, cover: 532, art: 600 }
+PASS 1260
+## landscape15
+{
+  "windows": {
+    "inner": 32,
+    "outer": 60,
+    "bufferCount": 161,
+    "meshes": 311,
+    "triangles": 1633348,
+    "MB": 27.21
+  },
+  "survey": {
+    "gates": 1458
+  },
+  "flight": {
+    "spires": 25,
+    "seconds": 28,
+    "arc": 180,
+    "meshes": 394,
+    "triangles": 2359546,
+    "MB": 45.31
+  }
+}
+## doors16
+{"gates":2916,"routes":8748,"spawn":676,"fail":0}
+## nav16
+{"rays":52387,"blocked":52222,"post":52387,"baselineMs":1218.7477999999999,"roomDdaMs":37.83630000000011}
+## team16
+{"saves":27,"restored":2028,"actors":676,"paired":117,"highIDs":54,"observed":1,"reload":1,"split":1,"fireteams":1}
+## gadgets16
+{"rocket":{"hp":0,"hits":1,"launched":1,"blasts":1},"grenade":{"bounces":4,"blasts":1},"glass":{"remaining":[0,0,0,1],"wave":4},"mine":{"lured":2,"tripped":1,"hp":0,"mode":"track","heard":"lure"}}
+## turn16
+{"test":"room CPU only with inert texture sinks","step":17,"steps":120,"f":1,"route":[128,108,109,110,111,112,132],"roomCpu":{"samples":731,"p50":0.19,"p95":0.354,"p99":0.88,"max":2.507,"over16":0,"over50":0},"taskIntervals":{"samples":731,"p50":30.279,"p95":31.819,"p99":32.585,"max":42.012,"over16":522,"over50":0},"inputs":[],"result":{"received":25,"prebuilt":16,"hydrate":19,"fallback":0,"syncBuild":0,"peakBuildMs":0,"peakAttachMs":5.145999999999958,"workerPayloadBytes":0,"peakPayloadBytes":20076610,"deferred":0,"activated":19,"evicted":6,"hotAttaches":3,"peakHotAttachMs":1.5151000000005297,"stagedTextures":122,"stagedBuffers":318,"templates":49,"workerFailures":0,"approaches":12,"stageRuns":691,"stagePeakMs":2.1414000000004307,"lateMeshes":6,"paneTransfers":18,"coveredEntries":6,"entries":6,"inflight":-1,"prepared":0,"budget":13,"cached":13,"visible":6,"retired":0}}
+## replay16
+[["easy",684,79,272180],["normal",684,27,277177],["hard",684,7,276321]]

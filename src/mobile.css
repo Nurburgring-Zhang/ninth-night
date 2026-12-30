@@ -1,0 +1,248 @@
+/* Keep the safe edges independent in landscape when the camera cutout moves. */
+body{
+ --sl:env(safe-area-inset-left,0px);
+ --sr:env(safe-area-inset-right,0px);
+ --st:env(safe-area-inset-top,0px);
+ --sb:env(safe-area-inset-bottom,0px);
+ --ml:max(3vw,calc(9px + var(--sl)));
+ --mr:max(3vw,calc(9px + var(--sr)));
+ --mt:max(2.8vh,calc(8px + var(--st)));
+ --mb:max(2vh,calc(5px + var(--sb)));
+}
+.mobile{-webkit-touch-callout:none;overscroll-behavior:none}
+.mobile #touch{
+ --tap:clamp(40px,min(12.6vh,8.6vw),64px);
+ display:block;position:absolute;inset:var(--mt) var(--mr) calc(var(--mb) + 32px) var(--ml);
+ pointer-events:none
+}
+.mobile #pad,.mobile #touch button{
+ position:absolute;border-radius:50%;border:1px solid #e3f1f24a;
+ background:#07152070;box-shadow:inset 0 0 15px #08172042,0 2px 6px #03091029
+}
+.mobile #pad{
+ width:calc(2.64 * var(--tap));aspect-ratio:1;
+ left:calc(.21 * var(--tap));bottom:calc(.24 * var(--tap));
+ display:grid;place-items:center;background:radial-gradient(circle,#172c3563,#0b1b2359 60%,#cedbe325);
+ outline:1px solid #dce7e52b;outline-offset:-6px
+}
+.mobile #pad div{
+ width:40%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+ border:1px solid #f7deaf90;background:radial-gradient(circle at 45% 35%,#ffdeb178,#d7a46340);
+ box-shadow:inset 0 1px 5px #ffe7c148,0 2px 10px #05131855
+}
+.mobile #touch button{
+ width:var(--tap);height:var(--tap);font-size:clamp(12px,calc(.29 * var(--tap)),16px);
+ letter-spacing:.03em;text-shadow:0 1px 3px #020914,0 0 8px #071018;
+ transition:background .08s,color .08s;border-color:#e3f1f269
+}
+.mobile #touch #fire{
+ width:calc(1.54 * var(--tap));height:calc(1.54 * var(--tap));
+ right:calc(.14 * var(--tap));bottom:calc(.55 * var(--tap));
+ font-weight:700;font-size:clamp(15px,calc(.36 * var(--tap)),21px);letter-spacing:.08em;
+ background:radial-gradient(circle,#773c178c,#ab602e5c);border-color:#ffd299cf;
+ outline:1px solid #ffe0af70;outline-offset:-6px;color:#ffdea5
+}
+.mobile #aim{right:calc(1.95 * var(--tap));bottom:calc(1.5 * var(--tap))}
+.mobile #reload{right:calc(1.95 * var(--tap));bottom:calc(.24 * var(--tap))}
+.mobile #swap{right:calc(3.19 * var(--tap));bottom:calc(.24 * var(--tap))}
+.mobile #use{right:calc(.41 * var(--tap));bottom:calc(2.38 * var(--tap))}
+.mobile #touch button:is(:active,.on,[aria-pressed=true]),.mobile #touch #fire:active{
+ color:#17222b;background:#efbc74d9;text-shadow:none;border-color:#ffe1a9
+}
+.mobile #place{top:var(--mt);left:var(--ml);padding-left:9px}
+.mobile .util{top:var(--mt);right:var(--mr);gap:6px}
+.mobile .util button{min-width:42px;height:42px}
+.mobile .util b{display:none}
+.mobile #vitals,.mobile #mag{bottom:var(--mb);gap:5px;letter-spacing:.04em;font-size:13px}
+.mobile #vitals{left:var(--ml)}
+.mobile #mag{right:var(--mr)}
+.mobile #mag small{font-size:12px}
+.mobile #vitals b{font-size:18px}
+.mobile #hud strong{font-size:24px}
+.mobile #bearing{top:var(--mt);font-size:12px;white-space:nowrap}
+.mobile #rank{top:calc(var(--mt) + 31px);font-size:13px;width:min(26vw,340px)}
+.mobile #toast{font-size:14px;width:42%}
+.mobile #interact{font-size:14px;top:59%;width:42%}
+.mobile #transmit{
+ font-size:clamp(12px,2.65vh,16px);line-height:1.53;
+ bottom:calc(var(--mb) + 7px);width:min(40%,calc(100% - var(--ml) - var(--mr) - 307px))
+}
+.mobile article{overscroll-behavior:contain;max-height:calc(96vh - var(--st) - var(--sb))}
+.mobile #modal{padding:var(--st) var(--sr) var(--sb) var(--sl)}
+.mobile #modal article{max-width:100%}
+.mobile #close{height:40px;min-width:40px;top:10px;right:10px}
+.mobile .line input{min-height:30px}
+.mobile .line select{font-size:16px;max-width:57%}
+
+@media(max-width:760px),(max-height:570px){
+ header,footer{left:max(var(--pad),var(--ml));right:max(var(--pad),var(--mr))}
+ header{top:var(--mt)}
+ footer{bottom:max(var(--mb),3.5vh);font-size:11px;letter-spacing:.07em}
+ footer small{font-size:10px}
+ .tools,.brand,footer div{gap:9px}
+ .brand{font-size:13px}
+ .brand small{font-size:10px}
+ .brand svg{width:28px;height:32px}
+ main{left:max(var(--pad),var(--ml))}
+ article{padding:19px 20px}
+ article h2{font-size:23px;margin:6px 36px 12px 0}
+ .line,.row{padding:11px 0;letter-spacing:.02em;font-size:14px;gap:8px}
+ .row span{font-size:12px}
+ article p{font-size:14px;line-height:1.77}
+ article .go{height:44px;margin-top:13px}
+ .tag,#chapter{font-size:11px}
+ #hall{font-size:16px;letter-spacing:.04em;margin:2px 0}
+ #task{font-size:11px;letter-spacing:.03em}
+ .mobile #place{max-width:45vw}
+ .mobile #toast,.mobile #interact{font-size:12px}
+ .mobile #rank{font-size:12px}
+ .mobile #rank div{margin-top:4px;height:4px}
+}
+@media(orientation:portrait){
+ #hero{object-position:69% 50%}
+ .shade{background:linear-gradient(90deg,#04111899,transparent 89%),linear-gradient(0deg,#020a11ed,#06121b48 57%,transparent 75%,#03090c63)}
+ main{top:54%}
+ h1{font-size:min(19vw,13.8vh);margin:1.7vh 0 1vh -.04em}
+ .english{font-size:min(3.9vw,2.85vh)}
+ #actions{margin-top:7.4vh}
+ #actions button,#actions .go{width:clamp(205px,59vw,310px);height:clamp(44px,6.7vh,60px)}
+ #actions .go{height:clamp(48px,7.3vh,66px)}
+ .mobile #place{max-width:calc(100vw - var(--ml) - var(--mr) - 102px)}
+ .mobile #bearing{top:calc(var(--mt) + 83px)}
+ .mobile #rank{top:calc(var(--mt) + 108px);width:52%}
+ .mobile #toast{top:32%;width:85%}
+ .mobile #interact{width:80%;top:56.5%}
+ .mobile #transmit{width:89%;bottom:auto;top:37%;font-size:14px}
+ .mobile #touch{--tap:clamp(40px,min(8.1vh,12.5vw),64px)}
+ .mobile #vitals div{width:13vw}
+ #chart{width:min(100%,48vh)}
+}
+@media(max-width:530px){
+ footer small{display:none}
+ .mobile #place{max-width:calc(100vw - var(--ml) - var(--mr) - 102px)}
+ .mobile #mag,.mobile #mag small{font-size:11px;letter-spacing:.01em}
+ .mobile #hud strong{font-size:21px}
+ .mobile #vitals b{font-size:16px}
+ .mobile #transmit{font-size:12px}
+}
+@media(max-width:365px){
+ .brand small,.brand b{display:none}
+ #actions{margin-top:5.5vh}
+ .mobile #pad{left:0}
+ .mobile #swap{right:calc(3.05 * var(--tap))}
+}
+@media(max-height:570px) and (orientation:landscape){
+ main{top:51%}
+ h1{font-size:min(10.5vw,14.7vh);margin:.9vh 0 .7vh -.04em}
+ .english{font-size:min(2.1vw,3vh)}
+ #actions{margin-top:4vh;gap:.65vh}
+ #actions button,#actions .go{height:clamp(34px,10.5vh,46px);width:clamp(189px,26vw,270px);font-size:14px;padding:0 16px}
+ #actions .go{height:clamp(38px,11.6vh,50px);margin-bottom:0}
+ #actions svg{width:18px;height:18px}
+ .mobile #rank{top:calc(var(--mt) + 21px)}
+ .mobile #place{max-width:32vw}
+ .mobile #task{line-height:1.3}
+ .mobile #toast{top:24%}
+ .mobile #transmit{font-size:12px;line-height:1.4}
+ .mobile #interact{top:60%;width:33vw}
+ #chart{width:min(100%,65vh);max-height:65vh}
+}
+@media(max-height:365px) and (orientation:landscape){
+ .brand svg{height:26px;width:23px}
+ .tools button{height:34px;min-width:36px}
+ footer{bottom:var(--mb)}
+ #actions{margin-top:2.8vh}
+ .mobile #place{line-height:1.12}
+ .mobile #transmit{font-size:11px}
+}
+@media(max-height:310px),(max-height:380px) and (max-width:520px){
+ footer,.eyebrow{display:none}
+ .mobile #touch{--tap:36px}
+ .mobile #transmit{width:min(40%,calc(100% - var(--ml) - var(--mr) - 266px));font-size:11px}
+}
+
+/* The three posture toggles stay above the movement thumb.
+   Keep the lamp in the utility row, clear of the aim surface. */
+.mobile #touch #leftLean{left:.1%;bottom:calc(3.11 * var(--tap))}
+.mobile #touch #crouch{left:calc(1.1 * var(--tap));bottom:calc(3.11 * var(--tap))}
+.mobile #touch #rightLean{left:calc(2.2 * var(--tap));bottom:calc(3.11 * var(--tap))}
+.mobile #touch #hold{right:calc(3.19 * var(--tap));bottom:calc(1.5 * var(--tap))}
+.mobile #lamp{display:flex;position:static}
+.mobile #lamp[aria-pressed=true],.mobile #touch #use.nearby{border-color:#ffd58c;color:#ffdd94;background:#734d2075}
+.mobile #touch.roof button:not(#use){display:none}
+.mobile #tech{left:var(--ml);bottom:calc(var(--mb) + 29px);font-size:11px;letter-spacing:.04em}
+.mobile #tech #air{width:78px}
+.mobile #action{font-size:11px;bottom:calc(100% + 3px)}
+.mobile #action i{margin-top:3px;width:78px}
+.mobile .optic{grid-template-columns:min(21vw,92px) 1fr;gap:12px}
+@media(orientation:portrait){
+ main{top:51%}
+ #actions{margin-top:5.2vh}
+ .mobile #place{max-width:calc(100vw - var(--ml) - var(--mr) - 150px)}
+ .mobile #touch{--tap:clamp(37px,min(7.2vh,11.8vw),62px)}
+ .mobile #interact{top:56%}
+ .mobile #tech{bottom:calc(var(--mb) + 25px)}
+}
+@media(max-height:475px) and (orientation:landscape){
+ #actions{gap:.45vh;margin-top:3vh}
+ #actions button,#actions .go{height:clamp(30px,9.5vh,45px)}
+ #actions .go{height:clamp(35px,11vh,50px)}
+ .mobile #tech{bottom:var(--mb);left:calc(var(--ml) + 9vw + 73px)}
+ .mobile #tech #air{width:60px;margin-top:1px}
+ .mobile #tech #pose{font-size:10px;letter-spacing:0}
+ .mobile #transmit{width:32vw;bottom:calc(var(--mb) + 4px)}
+ .mobile #action{bottom:calc(var(--mb) + 3px);right:calc(100% + 12px)}
+ .mobile #action i{width:62px}
+}
+@media(max-width:650px) and (orientation:landscape){
+ .mobile #touch{--tap:clamp(32px,min(11.2vh,8.5vw),48px)}
+ .mobile #tech,.mobile #action{bottom:calc(100% + 3px)}
+ .mobile #tech{bottom:calc(var(--mb) + 26px);left:var(--ml)}
+ .mobile #action{right:0}
+ .mobile #transmit{width:37vw}
+}
+@media(max-width:370px) and (orientation:portrait){
+ .mobile .util button{min-width:36px;height:36px;padding:0 6px}
+ .mobile #touch{--tap:clamp(32px,11vw,40px)}
+ .mobile #place{max-width:calc(100vw - var(--ml) - var(--mr) - 127px)}
+ .mobile #mag small{max-width:83px}
+}
+@media(max-width:460px){
+ .optic{grid-template-columns:min(21vw,92px) 1fr;gap:12px}
+ .line{font-size:13px}
+}
+@media(min-width:565px){
+ .prefs{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+ .prefs>.line{padding:10px 0}
+ .prefs .optic{grid-column:1/-1}
+ .prefs .optic .line{padding:9px 0}
+ .prefs .line select{max-width:55%}
+}
+@media(max-height:480px) and (min-width:565px){
+ article:has(.prefs){padding:11px 24px 14px}
+ article:has(.prefs) .tag{display:none}
+ article:has(.prefs) h2{margin:0 0 8px;font-size:19px}
+ .prefs .line,.prefs .optic .line{padding:4px 0}
+ .prefs .line select{padding:4px;font-size:14px}
+ .prefs .sample{height:71px}
+ #done{margin-top:7px;height:37px}
+}
+@media(max-width:370px) and (orientation:portrait),(max-width:650px) and (orientation:landscape){
+ .mobile #tech{bottom:calc(var(--mb) + 28px)}
+ .mobile #pose{display:none}
+ .mobile #tech #air{width:9vw}
+}
+
+.mobile #skills{display:flex;border-color:#b88d63;color:#ffdaa3}
+.mobile #skills[aria-pressed=true]{background:#e5b678;color:#182129}
+.mobile .util{gap:4px}
+.mobile .util button{padding:0 8px}
+.mobile #endurance{width:56px}
+@media(orientation:portrait){.mobile #place{max-width:calc(100vw - var(--ml) - var(--mr) - 188px)}}
+@media(max-width:365px){.mobile #place{max-width:calc(100vw - var(--ml) - var(--mr) - 163px)}.mobile .util button{padding:0 5px}}
+/* Portrait phones need the space below the reticle for thumbs and stance. */
+@media(orientation:portrait){
+ .mobile #hud #rackCard{top:calc(50% - min(14vh,136px));transform:translate(-50%,-100%);background:#07191ff5}
+ .mobile #hud.onRack #toast{top:calc(50% + 38px);width:78%;font-size:12px}
+ .mobile #hud.onRack #radar{visibility:hidden}
+}

@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>第九夜 · NINTH NIGHT R17</title><style>/*STYLE*/</style></head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol viewBox="0 0 48 48" id="crest"><path d="M4 18v17l20 10 20-10V18l-6 4v9l-4 2V12l-5 4v20l-5 3V3l-5 6v27l-5-3V16l-5-4v19l-5-3M4 11l4-2m32 0 4 2"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="fort" viewBox="0 0 24 24"><path d="M2 21h20M3 20V5h3v3h3V3h6v5h3V5h3v15M9 21v-6a3 3 0 0 1 6 0v6M12 7v2"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2 6h8l2 2h10v12H2zM5 3h8l2 2h5M6 12h8"/></symbol>
+<symbol id="cog" viewBox="0 0 24 24"><path d="M2 5h5m4 0h11M2 12h12m4 0h4M2 19h4m4 0h12"/><circle cx="9" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="19" r="2"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zM15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+</defs></svg>
+<canvas id="view"></canvas>
+<section id="home">
+<img src="HERO_SRC" id="hero" alt=""><div class="shade"></div><canvas id="rain"></canvas>
+<header><div class="brand"><svg><use href="#crest"/></svg>万 国 城 <b></b><small>FORTRESS IX</small></div>
+<div class="tools"><button id="mute" aria-label="开关声音"><svg><use href="#speaker"/></svg></button><button id="full" aria-label="全屏切换"><svg><use href="#expand"/></svg></button></div></header>
+<main>
+<div class="eyebrow"><i></i> 单 人 战 役 <span>/</span>  生 存 射 击</div>
+<h1>第九夜</h1>
+<div class="english">NINTH NIGHT</div>
+<div id="actions"><button class="go" id="begin"><span>开始行动</span><svg><use href="#next"/></svg></button>
+<button id="collection"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>九层藏品录</button>
+<button id="archive"><svg><use href="#folder"/></svg>行动档案</button>
+<button id="citadel"><svg><use href="#fort"/></svg>城堡全景</button>
+<button id="settings"><svg><use href="#cog"/></svg>游戏设置</button></div>
+</main>
+<footer><div><em></em> 海上孤堡　<span>/</span>　九夜回响　<span>/</span>　九层行动</div><small><span id="stream" role="status"></span>BUILD　17.00</small></footer>
+</section>
+<div id="hud" hidden>
+<canvas id="radar" aria-label="小地图 · 金色方向为建议出口"></canvas><output id="frameMeter" aria-live="off" hidden></output>
+<div id="wash"></div><div id="damage"></div>
+<div id="place"><small id="chapter"></small><div id="hall"></div><div id="task"></div></div>
+<div class="util"><button id="skills" aria-pressed="false" aria-label="切换战术动作">战术</button><button id="lamp" aria-label="战术灯">灯</button><button id="mapKey">地图 <b>M</b></button><button id="pauseKey" aria-label="暂停">Ⅱ</button></div>
+<div id="rank" hidden><span id="enemyName"></span><div><i id="enemyHP"></i></div></div>
+<div id="bearing"><i>◆</i> <span></span></div>
+<div id="reticle" class="sight"><i></i><i></i><i></i><i></i><div></div></div><div id="hit"></div>
+<div id="tech"><span id="pose"></span><div id="endurance" hidden><i></i></div><div id="air"><i></i></div></div>
+<div id="interact"></div><div id="transmit"></div><div id="toast"></div>
+<div id="vitals"><b>✚</b> <strong id="health">100</strong><div><i id="bar"></i></div></div>
+<div id="kit15" hidden><button id="grenade15" aria-label="手榴弹"><kbd>5</kbd>手雷 <b>4</b></button><button id="rocket15" aria-label="火箭筒"><kbd>6</kbd>火箭 <b>2</b></button><button id="mine15" aria-label="布设诱饵雷"><kbd>7</kbd>诱饵雷 <b>3</b></button></div>
+<div id="mag"><div id="action"><span></span><i></i></div><small id="gun"></small><strong id="rounds"></strong><span id="stock"></span></div>
+<div id="touch"><div id="pad"><div></div></div><button id="fire">射击</button><button id="aim">瞄准</button><button id="swap">切枪</button><button id="reload">装填</button><button id="use">互动</button><button id="leftLean">左探</button><button id="rightLean">右探</button><button id="crouch">蹲伏</button><button id="hold">屏息</button></div>
+</div>
+<div id="modal" hidden><article><button id="close" aria-label="返回"><svg><use href="#cross"/></svg></button><div id="body"></div></article></div>
+<div id="load" hidden><svg><use href="#crest"/></svg><div id="wait"></div><span><i id="loadProgress"></i></span><small role="status" id="stage"></small></div>
+<script>/*PROGRAM*/</script></body></html>

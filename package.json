@@ -1,0 +1,22 @@
+{
+  "name": "ninth-night",
+  "private": true,
+  "version": "17.0.0",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.180.0"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "bash tests/run17.sh",
+    "verify": "node tests/verify.mjs",
+    "r8": "node --expose-gc tests/archive8.mjs && node --expose-gc tests/brass8.mjs && node --expose-gc tests/probe8.mjs && node --expose-gc tests/squad8.mjs && node --expose-gc tests/actor8.mjs && node --expose-gc tests/skin8.mjs && node --expose-gc tests/light8.mjs",
+    "test:r11": "node tests/gallery11.mjs --hashes && node tests/threat11.mjs && node tests/destruction11.mjs && node tests/stream11.mjs && node tests/run.mjs --tactics",
+    "test:r12": "node tests/sight12.mjs && node tests/stream11.mjs && node tests/solids12.mjs && node tests/fracture12.mjs && node tests/destruction11.mjs && node tests/gallery11.mjs && node tests/threat11.mjs",
+    "test:r13": "node tests/quality13.mjs && node tests/pacing13.mjs && node tests/retune13.mjs && node tests/stream13.mjs && node tests/section13.mjs && node tests/character13.mjs && npm run test:r12",
+    "test:r14": "bash tests/run14.sh",
+    "legacy": "node tests/climb7.mjs && node tests/brace7.mjs && node tests/face7.mjs && node tests/glove7.mjs && node tests/falls7.mjs && node tests/preload7.mjs && node tests/moves6.mjs && node tests/streams.mjs && node tests/arms6.mjs && node tests/stride6.mjs && npm run r8",
+    "test:r17": "bash tests/run17.sh"
+  }
+}

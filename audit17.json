@@ -1,0 +1,922 @@
+{
+  "build": "R17",
+  "base": "R16",
+  "baseSha256": "9bbf6f830306685d36db137c7fdb5ad73df3ef70b343baec7b4f7113eac3d526",
+  "campaigns": [
+    {
+      "difficulty": "easy",
+      "frames": 272180,
+      "sameAsR16": true,
+      "seconds": [
+        2614.53,
+        1849.03,
+        72.77
+      ],
+      "allCues": 9,
+      "transitions": 210,
+      "minExplore": 0.783,
+      "floors": [
+        {
+          "f": 1,
+          "seconds": [
+            261.37,
+            188.37,
+            3.53
+          ],
+          "transitions": 23,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 2,
+          "seconds": [
+            307.72,
+            214.6,
+            2.82
+          ],
+          "transitions": 27,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 3,
+          "seconds": [
+            228.12,
+            201.4,
+            2.98
+          ],
+          "transitions": 23,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 4,
+          "seconds": [
+            302.53,
+            214.38,
+            12.57
+          ],
+          "transitions": 22,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 5,
+          "seconds": [
+            281.9,
+            192.3,
+            14.97
+          ],
+          "transitions": 24,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 6,
+          "seconds": [
+            347.2,
+            206.77,
+            9.52
+          ],
+          "transitions": 28,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 7,
+          "seconds": [
+            296.98,
+            235.38,
+            3.8
+          ],
+          "transitions": 22,
+          "shortestMidLevelExplore": 2.033
+        },
+        {
+          "f": 8,
+          "seconds": [
+            302.67,
+            182.17,
+            17.92
+          ],
+          "transitions": 21,
+          "shortestMidLevelExplore": 0.783
+        },
+        {
+          "f": 9,
+          "seconds": [
+            256.75,
+            213.67,
+            4.67
+          ],
+          "transitions": 20,
+          "shortestMidLevelExplore": 3.216
+        },
+        {
+          "f": 10,
+          "seconds": [
+            29.3,
+            0.0,
+            0.0
+          ],
+          "transitions": 0,
+          "shortestMidLevelExplore": null
+        }
+      ]
+    },
+    {
+      "difficulty": "normal",
+      "frames": 277177,
+      "sameAsR16": true,
+      "seconds": [
+        2755.03,
+        1821.02,
+        43.57
+      ],
+      "allCues": 9,
+      "transitions": 194,
+      "minExplore": 3,
+      "floors": [
+        {
+          "f": 1,
+          "seconds": [
+            286.55,
+            164.45,
+            3.0
+          ],
+          "transitions": 22,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 2,
+          "seconds": [
+            350.87,
+            202.05,
+            5.6
+          ],
+          "transitions": 32,
+          "shortestMidLevelExplore": 3
+        },
+        {
+          "f": 3,
+          "seconds": [
+            223.57,
+            208.78,
+            3.38
+          ],
+          "transitions": 18,
+          "shortestMidLevelExplore": 3.216
+        },
+        {
+          "f": 4,
+          "seconds": [
+            324.13,
+            204.3,
+            5.02
+          ],
+          "transitions": 20,
+          "shortestMidLevelExplore": 3.216
+        },
+        {
+          "f": 5,
+          "seconds": [
+            287.77,
+            205.72,
+            4.28
+          ],
+          "transitions": 26,
+          "shortestMidLevelExplore": 3.217
+        },
+        {
+          "f": 6,
+          "seconds": [
+            379.7,
+            217.03,
+            4.07
+          ],
+          "transitions": 23,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 7,
+          "seconds": [
+            292.62,
+            240.1,
+            3.57
+          ],
+          "transitions": 16,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 8,
+          "seconds": [
+            314.43,
+            180.35,
+            7.88
+          ],
+          "transitions": 17,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 9,
+          "seconds": [
+            266.1,
+            198.23,
+            6.77
+          ],
+          "transitions": 20,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 10,
+          "seconds": [
+            29.3,
+            0.0,
+            0.0
+          ],
+          "transitions": 0,
+          "shortestMidLevelExplore": null
+        }
+      ]
+    },
+    {
+      "difficulty": "hard",
+      "frames": 276321,
+      "sameAsR16": true,
+      "seconds": [
+        2841.3,
+        1706.33,
+        57.72
+      ],
+      "allCues": 9,
+      "transitions": 181,
+      "minExplore": 2.866,
+      "floors": [
+        {
+          "f": 1,
+          "seconds": [
+            280.42,
+            167.2,
+            3.05
+          ],
+          "transitions": 23,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 2,
+          "seconds": [
+            322.92,
+            200.9,
+            2.93
+          ],
+          "transitions": 27,
+          "shortestMidLevelExplore": 2.866
+        },
+        {
+          "f": 3,
+          "seconds": [
+            316.68,
+            190.85,
+            3.32
+          ],
+          "transitions": 16,
+          "shortestMidLevelExplore": 3.217
+        },
+        {
+          "f": 4,
+          "seconds": [
+            343.73,
+            175.95,
+            3.57
+          ],
+          "transitions": 22,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 5,
+          "seconds": [
+            299.75,
+            172.83,
+            18.42
+          ],
+          "transitions": 19,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 6,
+          "seconds": [
+            353.87,
+            201.33,
+            5.45
+          ],
+          "transitions": 22,
+          "shortestMidLevelExplore": 3.216
+        },
+        {
+          "f": 7,
+          "seconds": [
+            293.47,
+            234.13,
+            4.0
+          ],
+          "transitions": 24,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 8,
+          "seconds": [
+            328.68,
+            165.05,
+            11.12
+          ],
+          "transitions": 12,
+          "shortestMidLevelExplore": 7.266
+        },
+        {
+          "f": 9,
+          "seconds": [
+            272.48,
+            198.08,
+            5.87
+          ],
+          "transitions": 16,
+          "shortestMidLevelExplore": 3.2
+        },
+        {
+          "f": 10,
+          "seconds": [
+            29.3,
+            0.0,
+            0.0
+          ],
+          "transitions": 0,
+          "shortestMidLevelExplore": null
+        }
+      ]
+    }
+  ],
+  "slots": {
+    "templates": 15,
+    "shots": 60,
+    "hits": 60,
+    "reloads": 60,
+    "transfers": 60,
+    "stows": 60,
+    "supplies": 3
+  },
+  "models": {
+    "frames": 3315,
+    "peakADS": 1.1014636881154464e-16,
+    "pinGap": 2.0026854743534788e-16,
+    "wristGap": 2.237726045655905e-16,
+    "uniqueBytes": 56849845,
+    "details": [
+      {
+        "key": 4,
+        "draws": 2,
+        "tris": 114060,
+        "tip": "-0.837"
+      },
+      {
+        "key": 5,
+        "draws": 2,
+        "tris": 124692,
+        "tip": "-1.014"
+      },
+      {
+        "key": 6,
+        "draws": 2,
+        "tris": 98252,
+        "tip": "-0.646"
+      },
+      {
+        "key": 7,
+        "draws": 2,
+        "tris": 97772,
+        "tip": "-0.575"
+      },
+      {
+        "key": 8,
+        "draws": 2,
+        "tris": 115052,
+        "tip": "-0.867"
+      },
+      {
+        "key": 9,
+        "draws": 2,
+        "tris": 113680,
+        "tip": "-1.052"
+      },
+      {
+        "key": 10,
+        "draws": 2,
+        "tris": 113396,
+        "tip": "-0.763"
+      },
+      {
+        "key": 11,
+        "draws": 2,
+        "tris": 108440,
+        "tip": "-0.656"
+      },
+      {
+        "key": 12,
+        "draws": 2,
+        "tris": 132360,
+        "tip": "-1.025"
+      },
+      {
+        "key": 13,
+        "draws": 2,
+        "tris": 131952,
+        "tip": "-1.103"
+      },
+      {
+        "key": 14,
+        "draws": 2,
+        "tris": 146504,
+        "tip": "-1.182"
+      },
+      {
+        "key": 0,
+        "draws": 1,
+        "tris": 124296,
+        "tip": "-0.794"
+      },
+      {
+        "key": 1,
+        "draws": 1,
+        "tris": 88664,
+        "tip": "-0.581"
+      },
+      {
+        "key": 2,
+        "draws": 1,
+        "tris": 105628,
+        "tip": "-0.924"
+      },
+      {
+        "key": 3,
+        "draws": 1,
+        "tris": 102424,
+        "tip": "-0.719"
+      }
+    ]
+  },
+  "stations": {
+    "stands": 27,
+    "hits": 189,
+    "geomHits": 189,
+    "entry": 63,
+    "offsets": 378,
+    "pitch": [
+      11.09,
+      32.26
+    ],
+    "entryTurn": [
+      24,
+      27
+    ],
+    "ranges": [
+      2.81,
+      4.42
+    ],
+    "averageTriangles": 13761,
+    "indices": [
+      [
+        18,
+        31,
+        42
+      ],
+      [
+        21,
+        38,
+        48
+      ],
+      [
+        15,
+        28,
+        35
+      ],
+      [
+        18,
+        31,
+        42
+      ],
+      [
+        16,
+        29,
+        36
+      ],
+      [
+        18,
+        31,
+        42
+      ],
+      [
+        17,
+        34,
+        43
+      ],
+      [
+        15,
+        30,
+        38
+      ],
+      [
+        16,
+        29,
+        36
+      ]
+    ]
+  },
+  "audioMeasurements": [
+    {
+      "floor": 1,
+      "offsets": [
+        2.41,
+        55.96,
+        105.97
+      ],
+      "rms": [
+        0.022735,
+        0.0437173,
+        0.0447209
+      ],
+      "peak": [
+        0.082788,
+        0.113918,
+        0.15649
+      ]
+    },
+    {
+      "floor": 2,
+      "offsets": [
+        0.35,
+        55.96,
+        105.98
+      ],
+      "rms": [
+        0.0697795,
+        0.0341093,
+        0.0492617
+      ],
+      "peak": [
+        0.15877,
+        0.106914,
+        0.166986
+      ]
+    },
+    {
+      "floor": 3,
+      "offsets": [
+        0.02,
+        55.97,
+        105.98
+      ],
+      "rms": [
+        0.0629844,
+        0.0907057,
+        0.0519103
+      ],
+      "peak": [
+        0.134664,
+        0.213561,
+        0.151293
+      ]
+    },
+    {
+      "floor": 4,
+      "offsets": [
+        2.85,
+        55.98,
+        105.98
+      ],
+      "rms": [
+        0.048322,
+        0.1051119,
+        0.0662201
+      ],
+      "peak": [
+        0.103543,
+        0.235225,
+        0.178288
+      ]
+    },
+    {
+      "floor": 5,
+      "offsets": [
+        0.08,
+        56.38,
+        105.98
+      ],
+      "rms": [
+        0.0172037,
+        0.065179,
+        0.0514416
+      ],
+      "peak": [
+        0.041429,
+        0.155929,
+        0.150672
+      ]
+    },
+    {
+      "floor": 6,
+      "offsets": [
+        1.33,
+        55.98,
+        105.92
+      ],
+      "rms": [
+        0.0154352,
+        0.0151483,
+        0.045084
+      ],
+      "peak": [
+        0.035078,
+        0.044185,
+        0.136483
+      ]
+    },
+    {
+      "floor": 7,
+      "offsets": [
+        2.86,
+        55.96,
+        105.98
+      ],
+      "rms": [
+        0.0030607,
+        0.1007239,
+        0.0739277
+      ],
+      "peak": [
+        0.009342,
+        0.206098,
+        0.201024
+      ]
+    },
+    {
+      "floor": 8,
+      "offsets": [
+        0.02,
+        55.97,
+        105.97
+      ],
+      "rms": [
+        0.0186604,
+        0.0680761,
+        0.0550122
+      ],
+      "peak": [
+        0.046679,
+        0.208116,
+        0.166691
+      ]
+    },
+    {
+      "floor": 9,
+      "offsets": [
+        0.06,
+        56.28,
+        105.97
+      ],
+      "rms": [
+        0.0244224,
+        0.0877897,
+        0.0589148
+      ],
+      "peak": [
+        0.052942,
+        0.219629,
+        0.152728
+      ]
+    },
+    {
+      "floor": 10,
+      "offsets": [
+        0.76
+      ],
+      "rms": [
+        0.0673319
+      ],
+      "peak": [
+        0.124072
+      ]
+    }
+  ],
+  "browserTest": "Chromium, WebGL2 / SwiftShader, 960 x 540, low preset, floor 1. Aimed all seven targets on first rack. Verified 5 swaps via keyboard, ordinary switching, three musical cues and no GL error.",
+  "limits": [
+    "No consumer GPU frame rate certification",
+    "No 8K performance benchmark",
+    "Rack models use separate geometry from first person weapons",
+    "Magazine and sleeve can overlap in projection"
+  ],
+  "touchTest": {
+    "environment": "Chromium virtual touchscreen, actual session and HUD, isolated from graphics",
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        360,
+        720
+      ],
+      [
+        320,
+        568
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        665,
+        300
+      ],
+      [
+        1024,
+        768
+      ]
+    ],
+    "slotTaps": 28
+  },
+  "streamCPU": {
+    "test": "room CPU only with inert texture sinks",
+    "step": 17,
+    "steps": 120,
+    "f": 1,
+    "route": [
+      128,
+      108,
+      109,
+      110,
+      111,
+      112,
+      132
+    ],
+    "roomCpu": {
+      "samples": 731,
+      "p50": 0.974,
+      "p95": 5.167,
+      "p99": 26.356,
+      "max": 81.482,
+      "over16": 17,
+      "over50": 1
+    },
+    "taskIntervals": {
+      "samples": 731,
+      "p50": 17.201,
+      "p95": 25.423,
+      "p99": 45.838,
+      "max": 102.898,
+      "over16": 570,
+      "over50": 4
+    },
+    "inputs": [
+      [
+        1,
+        73,
+        17.954
+      ],
+      [
+        2,
+        24,
+        23.114
+      ],
+      [
+        2,
+        51,
+        9.495
+      ],
+      [
+        2,
+        54,
+        11.389
+      ],
+      [
+        2,
+        61,
+        24.022
+      ],
+      [
+        2,
+        66,
+        26.356
+      ],
+      [
+        2,
+        76,
+        39.946
+      ],
+      [
+        3,
+        1,
+        10.652
+      ],
+      [
+        3,
+        48,
+        22.454
+      ],
+      [
+        3,
+        77,
+        29.111
+      ],
+      [
+        3,
+        86,
+        25.678
+      ],
+      [
+        3,
+        100,
+        24.446
+      ],
+      [
+        4,
+        22,
+        23.634
+      ],
+      [
+        4,
+        23,
+        8.892
+      ],
+      [
+        4,
+        71,
+        36.247
+      ],
+      [
+        5,
+        29,
+        21.583
+      ],
+      [
+        5,
+        65,
+        81.482
+      ],
+      [
+        5,
+        66,
+        18.939
+      ],
+      [
+        5,
+        90,
+        31.167
+      ],
+      [
+        6,
+        8,
+        30.528
+      ],
+      [
+        6,
+        48,
+        48.601
+      ],
+      [
+        6,
+        60,
+        12.3
+      ]
+    ],
+    "result": {
+      "received": 21,
+      "prebuilt": 16,
+      "hydrate": 17,
+      "fallback": 0,
+      "syncBuild": 0,
+      "peakBuildMs": 0,
+      "peakAttachMs": 24.587037999999666,
+      "workerPayloadBytes": 0,
+      "peakPayloadBytes": 19892007,
+      "deferred": 11,
+      "activated": 17,
+      "evicted": 4,
+      "hotAttaches": 1,
+      "peakHotAttachMs": 3.158105999998952,
+      "stagedTextures": 122,
+      "stagedBuffers": 318,
+      "templates": 49,
+      "workerFailures": 0,
+      "approaches": 12,
+      "stageRuns": 576,
+      "stagePeakMs": 53.19883000000118,
+      "lateMeshes": 2,
+      "paneTransfers": 16,
+      "coveredEntries": 6,
+      "entries": 6,
+      "inflight": -1,
+      "prepared": 0,
+      "budget": 13,
+      "cached": 13,
+      "visible": 6,
+      "retired": 0
+    }
+  }
+}

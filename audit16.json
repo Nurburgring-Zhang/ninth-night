@@ -1,0 +1,734 @@
+{
+  "version": "NinthNight R16",
+  "base": "NinthNight R15",
+  "outerMeters": [
+    240,
+    120
+  ],
+  "courtMeters": [
+    120,
+    72
+  ],
+  "sectorsPerFloor": 140,
+  "salonsPerFloor": [
+    70,
+    72,
+    70,
+    72,
+    72,
+    70,
+    70,
+    70,
+    70
+  ],
+  "enemiesWithReinforcements": [
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92
+  ],
+  "campaign": "tests/run16.json",
+  "campaignHz": 60,
+  "contactAndWeather": {
+    "measured": 5039,
+    "styles": [
+      "描金漆屏",
+      "铆钉配电箱",
+      "双门格栅",
+      "铸铁暖气",
+      "风琴管箱",
+      "长凳皮箱",
+      "卷宗柜",
+      "抽屉式图匣",
+      "捆扎画箱",
+      "装帧书车",
+      "软包矮榻",
+      "藤编行囊"
+    ],
+    "shots": 25195,
+    "gone": 5039,
+    "bad": 0,
+    "maxOvershoot": 2.637114633330384e-07,
+    "err": [
+      11,
+      2,
+      51,
+      1
+    ],
+    "tiles": 1251,
+    "storms": 90
+  },
+  "adjacent": {
+    "rooms": 1260,
+    "placements": 3778,
+    "benchCount": 2169,
+    "intersections": 0,
+    "linkedPairs": 13028,
+    "identical": 0,
+    "sameMachineFamily": 0,
+    "rows": [
+      {
+        "floor": 1,
+        "rooms": 140,
+        "placements": 421,
+        "benchCount": 241,
+        "linkedPairs": 1460,
+        "identical": 0,
+        "similarFamily": 12,
+        "sameRoom": 0,
+        "newSubjects": 12,
+        "intersections": 0,
+        "deskFamilies": 48,
+        "deskBodies": 288,
+        "deskCombinations": 1680
+      },
+      {
+        "floor": 2,
+        "rooms": 140,
+        "placements": 420,
+        "benchCount": 241,
+        "linkedPairs": 1443,
+        "identical": 0,
+        "similarFamily": 7,
+        "sameRoom": 0,
+        "newSubjects": 12,
+        "intersections": 0,
+        "deskFamilies": 48,
+        "deskBodies": 288,
+        "deskCombinations": 1680
+      },
+      {
+        "floor": 3,
+        "rooms": 140,
+        "placements": 419,
+        "benchCount": 241,
+        "linkedPairs": 1444,
+        "identical": 0,
+        "similarFamily": 0,
+        "sameRoom": 0,
+        "newSubjects": 18,
+        "intersections": 0,
+        "deskFamilies": 48,
+        "deskBodies": 288,
+        "deskCombinations": 1680
+      },
+      {
+        "floor": 4,
+        "rooms": 140,
+        "placements": 420,
+        "benchCount": 238,
+        "linkedPairs": 1424,
+        "identical": 0,
+        "similarFamily": 9,
+        "sameRoom": 0,
+        "newSubjects": 12,
+        "intersections": 0,
+        "deskFamilies": 48,
+        "deskBodies": 288,
+        "deskCombinations": 1680
+      },
+      {
+        "floor": 5,
+        "rooms": 140,
+        "placements": 420,
+        "benchCount": 241,
+        "linkedPairs": 1462,
+        "identical": 0,
+        "similarFamily": 11,
+        "sameRoom": 0,
+        "newSubjects": 12,
+        "intersections": 0,
+        "deskFamilies": 48,
+        "deskBodies": 288,
+        "deskCombinations": 1680
+      },
+      {
+        "floor": 6,
+        "rooms": 140,
+        "placements": 420,
+        "benchCount": 243,
+        "linkedPairs": 1479,
+        "identical": 0,
+        "similarFamily": 7,
+        "sameRoom": 0,
+        "newSubjects": 12,
+        "intersections": 0,
+        "deskFamilies": 48,
+        "deskBodies": 288,
+        "deskCombinations": 1680
+      },
+      {
+        "floor": 7,
+        "rooms": 140,
+        "placements": 420,
+        "benchCount": 242,
+        "linkedPairs": 1431,
+        "identical": 0,
+        "similarFamily": 13,
+        "sameRoom": 0,
+        "newSubjects": 12,
+        "intersections": 0,
+        "deskFamilies": 48,
+        "deskBodies": 288,
+        "deskCombinations": 1680
+      },
+      {
+        "floor": 8,
+        "rooms": 140,
+        "placements": 419,
+        "benchCount": 239,
+        "linkedPairs": 1435,
+        "identical": 0,
+        "similarFamily": 11,
+        "sameRoom": 0,
+        "newSubjects": 12,
+        "intersections": 0,
+        "deskFamilies": 48,
+        "deskBodies": 288,
+        "deskCombinations": 1680
+      },
+      {
+        "floor": 9,
+        "rooms": 140,
+        "placements": 419,
+        "benchCount": 243,
+        "linkedPairs": 1450,
+        "identical": 0,
+        "similarFamily": 12,
+        "sameRoom": 0,
+        "newSubjects": 12,
+        "intersections": 0,
+        "deskFamilies": 48,
+        "deskBodies": 288,
+        "deskCombinations": 1680
+      }
+    ]
+  },
+  "collection": {
+    "exhibits": {
+      "halls": 1260,
+      "physicalStudies": 15120,
+      "coreShapes": 432,
+      "distinctStudyNames": 2592,
+      "rows": [
+        {
+          "f": 1,
+          "themes": 96,
+          "scans": 8,
+          "inventory": 1730,
+          "studies": 1680,
+          "previous": 514,
+          "current": 1834,
+          "ratio": 3.568,
+          "meanBench": 42422,
+          "peakBench": 70444,
+          "meanAdded": 15898
+        },
+        {
+          "f": 2,
+          "themes": 96,
+          "scans": 10,
+          "inventory": 1741,
+          "studies": 1680,
+          "previous": 526,
+          "current": 1847,
+          "ratio": 3.511,
+          "meanBench": 50249,
+          "peakBench": 72112,
+          "meanAdded": 15366
+        },
+        {
+          "f": 3,
+          "themes": 96,
+          "scans": 10,
+          "inventory": 1734,
+          "studies": 1680,
+          "previous": 516,
+          "current": 1840,
+          "ratio": 3.566,
+          "meanBench": 38807,
+          "peakBench": 62268,
+          "meanAdded": 17102
+        },
+        {
+          "f": 4,
+          "themes": 96,
+          "scans": 8,
+          "inventory": 1748,
+          "studies": 1680,
+          "previous": 527,
+          "current": 1852,
+          "ratio": 3.514,
+          "meanBench": 43771,
+          "peakBench": 65460,
+          "meanAdded": 16372
+        },
+        {
+          "f": 5,
+          "themes": 96,
+          "scans": 7,
+          "inventory": 1730,
+          "studies": 1680,
+          "previous": 511,
+          "current": 1833,
+          "ratio": 3.587,
+          "meanBench": 40978,
+          "peakBench": 59586,
+          "meanAdded": 16533
+        },
+        {
+          "f": 6,
+          "themes": 96,
+          "scans": 6,
+          "inventory": 1729,
+          "studies": 1680,
+          "previous": 510,
+          "current": 1831,
+          "ratio": 3.59,
+          "meanBench": 44769,
+          "peakBench": 68122,
+          "meanAdded": 16304
+        },
+        {
+          "f": 7,
+          "themes": 96,
+          "scans": 9,
+          "inventory": 1724,
+          "studies": 1680,
+          "previous": 506,
+          "current": 1829,
+          "ratio": 3.615,
+          "meanBench": 36668,
+          "peakBench": 57260,
+          "meanAdded": 17332
+        },
+        {
+          "f": 8,
+          "themes": 96,
+          "scans": 8,
+          "inventory": 1740,
+          "studies": 1680,
+          "previous": 521,
+          "current": 1844,
+          "ratio": 3.539,
+          "meanBench": 47860,
+          "peakBench": 70032,
+          "meanAdded": 15856
+        },
+        {
+          "f": 9,
+          "themes": 96,
+          "scans": 8,
+          "inventory": 1732,
+          "studies": 1680,
+          "previous": 515,
+          "current": 1836,
+          "ratio": 3.565,
+          "meanBench": 41598,
+          "peakBench": 63446,
+          "meanAdded": 15354
+        }
+      ]
+    },
+    "adjacent": {
+      "rooms": 1260,
+      "placements": 3778,
+      "benchCount": 2169,
+      "intersections": 0,
+      "linkedPairs": 13028,
+      "identical": 0,
+      "sameMachineFamily": 0,
+      "rows": [
+        {
+          "floor": 1,
+          "rooms": 140,
+          "placements": 421,
+          "benchCount": 241,
+          "linkedPairs": 1460,
+          "identical": 0,
+          "similarFamily": 12,
+          "sameRoom": 0,
+          "newSubjects": 12,
+          "intersections": 0,
+          "deskFamilies": 48,
+          "deskBodies": 288,
+          "deskCombinations": 1680
+        },
+        {
+          "floor": 2,
+          "rooms": 140,
+          "placements": 420,
+          "benchCount": 241,
+          "linkedPairs": 1443,
+          "identical": 0,
+          "similarFamily": 7,
+          "sameRoom": 0,
+          "newSubjects": 12,
+          "intersections": 0,
+          "deskFamilies": 48,
+          "deskBodies": 288,
+          "deskCombinations": 1680
+        },
+        {
+          "floor": 3,
+          "rooms": 140,
+          "placements": 419,
+          "benchCount": 241,
+          "linkedPairs": 1444,
+          "identical": 0,
+          "similarFamily": 0,
+          "sameRoom": 0,
+          "newSubjects": 18,
+          "intersections": 0,
+          "deskFamilies": 48,
+          "deskBodies": 288,
+          "deskCombinations": 1680
+        },
+        {
+          "floor": 4,
+          "rooms": 140,
+          "placements": 420,
+          "benchCount": 238,
+          "linkedPairs": 1424,
+          "identical": 0,
+          "similarFamily": 9,
+          "sameRoom": 0,
+          "newSubjects": 12,
+          "intersections": 0,
+          "deskFamilies": 48,
+          "deskBodies": 288,
+          "deskCombinations": 1680
+        },
+        {
+          "floor": 5,
+          "rooms": 140,
+          "placements": 420,
+          "benchCount": 241,
+          "linkedPairs": 1462,
+          "identical": 0,
+          "similarFamily": 11,
+          "sameRoom": 0,
+          "newSubjects": 12,
+          "intersections": 0,
+          "deskFamilies": 48,
+          "deskBodies": 288,
+          "deskCombinations": 1680
+        },
+        {
+          "floor": 6,
+          "rooms": 140,
+          "placements": 420,
+          "benchCount": 243,
+          "linkedPairs": 1479,
+          "identical": 0,
+          "similarFamily": 7,
+          "sameRoom": 0,
+          "newSubjects": 12,
+          "intersections": 0,
+          "deskFamilies": 48,
+          "deskBodies": 288,
+          "deskCombinations": 1680
+        },
+        {
+          "floor": 7,
+          "rooms": 140,
+          "placements": 420,
+          "benchCount": 242,
+          "linkedPairs": 1431,
+          "identical": 0,
+          "similarFamily": 13,
+          "sameRoom": 0,
+          "newSubjects": 12,
+          "intersections": 0,
+          "deskFamilies": 48,
+          "deskBodies": 288,
+          "deskCombinations": 1680
+        },
+        {
+          "floor": 8,
+          "rooms": 140,
+          "placements": 419,
+          "benchCount": 239,
+          "linkedPairs": 1435,
+          "identical": 0,
+          "similarFamily": 11,
+          "sameRoom": 0,
+          "newSubjects": 12,
+          "intersections": 0,
+          "deskFamilies": 48,
+          "deskBodies": 288,
+          "deskCombinations": 1680
+        },
+        {
+          "floor": 9,
+          "rooms": 140,
+          "placements": 419,
+          "benchCount": 243,
+          "linkedPairs": 1450,
+          "identical": 0,
+          "similarFamily": 12,
+          "sameRoom": 0,
+          "newSubjects": 12,
+          "intersections": 0,
+          "deskFamilies": 48,
+          "deskBodies": 288,
+          "deskCombinations": 1680
+        }
+      ]
+    },
+    "displayTemplates": [
+      {
+        "f": 1,
+        "count": 421,
+        "unique": 96,
+        "subjects": 12,
+        "parts": 120,
+        "broken": 12,
+        "meanNewTriangles": 6190,
+        "addedBytes": 11345918
+      },
+      {
+        "f": 2,
+        "count": 420,
+        "unique": 96,
+        "subjects": 12,
+        "parts": 300,
+        "broken": 12,
+        "meanNewTriangles": 7930,
+        "addedBytes": 14192007
+      },
+      {
+        "f": 3,
+        "count": 419,
+        "unique": 96,
+        "subjects": 18,
+        "parts": 144,
+        "broken": 18,
+        "meanNewTriangles": 4726,
+        "addedBytes": 8786858
+      },
+      {
+        "f": 4,
+        "count": 420,
+        "unique": 96,
+        "subjects": 12,
+        "parts": 96,
+        "broken": 12,
+        "meanNewTriangles": 6495,
+        "addedBytes": 11556338
+      },
+      {
+        "f": 5,
+        "count": 420,
+        "unique": 96,
+        "subjects": 12,
+        "parts": 144,
+        "broken": 12,
+        "meanNewTriangles": 5917,
+        "addedBytes": 10727386
+      },
+      {
+        "f": 6,
+        "count": 420,
+        "unique": 96,
+        "subjects": 12,
+        "parts": 96,
+        "broken": 12,
+        "meanNewTriangles": 8130,
+        "addedBytes": 14881392
+      },
+      {
+        "f": 7,
+        "count": 420,
+        "unique": 96,
+        "subjects": 12,
+        "parts": 144,
+        "broken": 12,
+        "meanNewTriangles": 5784,
+        "addedBytes": 10551646
+      },
+      {
+        "f": 8,
+        "count": 419,
+        "unique": 96,
+        "subjects": 12,
+        "parts": 120,
+        "broken": 12,
+        "meanNewTriangles": 8600,
+        "addedBytes": 15624518
+      },
+      {
+        "f": 9,
+        "count": 419,
+        "unique": 96,
+        "subjects": 12,
+        "parts": 120,
+        "broken": 12,
+        "meanNewTriangles": 5107,
+        "addedBytes": 8925679
+      }
+    ],
+    "mechanismsWebGL": {
+      "engine": "Chromium SwiftShader",
+      "image": "192x192",
+      "models": 96,
+      "errors": 0,
+      "visiblePixels": [
+        7001,
+        12982
+      ]
+    }
+  },
+  "roomsOnlyCpu": {
+    "test": "room CPU only with inert texture sinks",
+    "step": 17,
+    "steps": 120,
+    "f": 1,
+    "route": [
+      128,
+      108,
+      109,
+      110,
+      111,
+      112,
+      132
+    ],
+    "roomCpu": {
+      "samples": 731,
+      "p50": 0.798,
+      "p95": 3.271,
+      "p99": 15.481,
+      "max": 58.325,
+      "over16": 6,
+      "over50": 1
+    },
+    "taskIntervals": {
+      "samples": 731,
+      "p50": 17.052,
+      "p95": 20.582,
+      "p99": 44.36,
+      "max": 74.374,
+      "over16": 552,
+      "over50": 4
+    },
+    "inputs": [
+      [
+        1,
+        1,
+        17.215
+      ],
+      [
+        1,
+        56,
+        17.548
+      ],
+      [
+        3,
+        55,
+        16.591
+      ],
+      [
+        3,
+        57,
+        8.549
+      ],
+      [
+        3,
+        69,
+        23.218
+      ],
+      [
+        3,
+        100,
+        18.607
+      ],
+      [
+        4,
+        1,
+        9.691
+      ],
+      [
+        4,
+        41,
+        58.325
+      ],
+      [
+        5,
+        19,
+        10.328
+      ],
+      [
+        5,
+        33,
+        27.069
+      ],
+      [
+        5,
+        53,
+        8.03
+      ],
+      [
+        5,
+        70,
+        15.481
+      ]
+    ],
+    "result": {
+      "received": 24,
+      "prebuilt": 16,
+      "hydrate": 18,
+      "fallback": 0,
+      "syncBuild": 0,
+      "peakBuildMs": 0,
+      "peakAttachMs": 18.77742599999965,
+      "workerPayloadBytes": 0,
+      "peakPayloadBytes": 19892007,
+      "deferred": 5,
+      "activated": 18,
+      "evicted": 5,
+      "hotAttaches": 2,
+      "peakHotAttachMs": 3.8334369999975024,
+      "stagedTextures": 121,
+      "stagedBuffers": 316,
+      "templates": 49,
+      "workerFailures": 0,
+      "approaches": 12,
+      "stageRuns": 584,
+      "stagePeakMs": 18.83089000000018,
+      "lateMeshes": 4,
+      "paneTransfers": 17,
+      "coveredEntries": 6,
+      "entries": 6,
+      "inflight": -1,
+      "prepared": 0,
+      "budget": 13,
+      "cached": 13,
+      "visible": 6,
+      "retired": 0
+    }
+  },
+  "limits": [
+    "CPU timing excludes GPU submission and rendering",
+    "No sustained 60 FPS certification",
+    "No interactive 8K hardware test",
+    "Garden and shore are observation sites, outside the combat map"
+  ],
+  "additionalChecks": {
+    "imageCacheMax": 64,
+    "boundEvictionErrors": 0,
+    "cpuLightTileTests": 1251,
+    "glLightTileUploads": 139,
+    "glAtlasByteMismatches": 0,
+    "glWindowFrames": 5,
+    "glWindowErrors": 0,
+    "visitPoints": 7,
+    "routeArcDeg": 180,
+    "indoorWindows": 92,
+    "directionalTraversalsBy3Radii": 8748
+  }
+}

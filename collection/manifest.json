@@ -1,0 +1,815 @@
+{
+  "Camera_01": {
+    "url": "https://polyhaven.com/a/Camera_01",
+    "triangles": 26987,
+    "original": 26987,
+    "textures": 9,
+    "size": 1799948,
+    "sha256": "a3ca5da4bebedd20083681aecfdb9f11a13810b53699fad290aa6c9f28f40cba",
+    "authors": {
+      "Rajil Jose Macatangay": "All"
+    }
+  },
+  "CashRegister_01": {
+    "url": "https://polyhaven.com/a/CashRegister_01",
+    "triangles": 9927,
+    "original": 9927,
+    "textures": 6,
+    "size": 797420,
+    "sha256": "5f6c09d5f98c341fb80622a58e935495fe90b72aa7859c30b3062359d19f80bb",
+    "authors": {
+      "Joe Seabuhr": "All"
+    }
+  },
+  "Megaphone_01": {
+    "url": "https://polyhaven.com/a/Megaphone_01",
+    "triangles": 15814,
+    "original": 15814,
+    "textures": 3,
+    "size": 481468,
+    "sha256": "a32ebe171cb2b273e3e9ed632511542de398158f1905fc9bc057f1d1c6acacc3",
+    "authors": {
+      "Ethan Simon-Law": "All"
+    }
+  },
+  "Ukulele_01": {
+    "url": "https://polyhaven.com/a/Ukulele_01",
+    "triangles": 8912,
+    "original": 8912,
+    "textures": 3,
+    "size": 569040,
+    "sha256": "264f1576b79e90d27be5ae068f7410530e1fac3df9ca40a7bff0aaa476db119b",
+    "authors": {
+      "Joseph Burgan": "All"
+    }
+  },
+  "adjustable_wrench": {
+    "url": "https://polyhaven.com/a/adjustable_wrench",
+    "triangles": 5390,
+    "original": 5390,
+    "textures": 3,
+    "size": 2502512,
+    "sha256": "d1110ab043711c9672fa4bdc5a6137461a8fe318a3a328c0d77adabdb3227594",
+    "authors": {
+      "Mateusz Sadek": "All"
+    }
+  },
+  "alarm_clock_01": {
+    "url": "https://polyhaven.com/a/alarm_clock_01",
+    "triangles": 8985,
+    "original": 8985,
+    "textures": 6,
+    "size": 2810016,
+    "sha256": "781b38dbb0db52e3135a16cd089d3d8a5f033b8c729ad2ca182ab21f24189ecf",
+    "authors": {
+      "Yann Kervran": "Rigging",
+      "James Ray Cock": "Modeling & Texturing"
+    }
+  },
+  "antique_ceramic_vase_01": {
+    "url": "https://polyhaven.com/a/antique_ceramic_vase_01",
+    "triangles": 9408,
+    "original": 9408,
+    "textures": 3,
+    "size": 364628,
+    "sha256": "340c0694bb122a235e6cd95f9905eda5bcda5c7fbbf196fb4deb00134354746a",
+    "authors": {
+      "James Ray Cock": "All"
+    }
+  },
+  "bananas": {
+    "url": "https://polyhaven.com/a/bananas",
+    "triangles": 46868,
+    "original": 46868,
+    "textures": 3,
+    "size": 1675152,
+    "sha256": "549685389935e44493628dbca19368ccddf33b0fbf15d5a1ac154a991ea23e27",
+    "authors": {
+      "Alexander Shulha": "All"
+    }
+  },
+  "bench_vice_01": {
+    "url": "https://polyhaven.com/a/bench_vice_01",
+    "triangles": 2864,
+    "original": 2864,
+    "textures": 3,
+    "size": 2335832,
+    "sha256": "140f87c106ab7edd30082d7e18775f285146084bc6d2371dee76ca6a1d40ecfe",
+    "authors": {
+      "Yann Kervran": "Rigging",
+      "Antanas Kep": "Modeling & Texturing"
+    }
+  },
+  "binder_notebook": {
+    "url": "https://polyhaven.com/a/binder_notebook",
+    "triangles": 18077,
+    "original": 18077,
+    "textures": 3,
+    "size": 1499792,
+    "sha256": "26df629e68c134a12266586d54432ae505a0a5c23e1ce02ebffde4ad46cc9893",
+    "authors": {
+      "DaDrood": "All"
+    }
+  },
+  "book_encyclopedia_set_01": {
+    "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+    "triangles": 67306,
+    "original": 67306,
+    "textures": 6,
+    "size": 1263612,
+    "sha256": "adb90490688c03b844742533bed085b2aaa6e2b0300ec55a7f5d2ace6d5bb28b",
+    "authors": {
+      "John Malcolm": "All"
+    }
+  },
+  "boombox": {
+    "url": "https://polyhaven.com/a/boombox",
+    "triangles": 10168,
+    "original": 10168,
+    "textures": 5,
+    "size": 2820600,
+    "sha256": "8e13824382194721b5ce392d8e9f4a39c47a314599a7237461c0dfef5480ac01",
+    "authors": {
+      "Thomas Paul Mouilleron": "All"
+    }
+  },
+  "brass_candleholders": {
+    "url": "https://polyhaven.com/a/brass_candleholders",
+    "triangles": 41936,
+    "original": 41936,
+    "textures": 14,
+    "size": 8697436,
+    "sha256": "8e3f60c7cb49682bf102211e26866227824c9653b1f2493a15c933059d135207",
+    "authors": {
+      "Tina": "All"
+    }
+  },
+  "brass_diya_lantern": {
+    "url": "https://polyhaven.com/a/brass_diya_lantern",
+    "triangles": 12742,
+    "original": 12742,
+    "textures": 4,
+    "size": 2154876,
+    "sha256": "08f2ab9aa1713d2eb4a653456e9eb0786dcc3ccede335f3993e6a7f27bbc455f",
+    "authors": {
+      "Bhargav Kubal": "All"
+    }
+  },
+  "brass_goblets": {
+    "url": "https://polyhaven.com/a/brass_goblets",
+    "triangles": 9600,
+    "original": 9600,
+    "textures": 9,
+    "size": 4583788,
+    "sha256": "20b69d4cd952173ebc8bbb1055f8a2306e548fe73cfc734d4f9ff53eae3a4cec",
+    "authors": {
+      "Tina": "All"
+    }
+  },
+  "brass_pot_02": {
+    "url": "https://polyhaven.com/a/brass_pot_02",
+    "triangles": 3344,
+    "original": 3344,
+    "textures": 3,
+    "size": 1349972,
+    "sha256": "6ebc9fd22fe670d47eb72913d29e28919cbeba3069eee5e3bba458f87ff98ea8",
+    "authors": {
+      "Rico Cilliers": "All"
+    }
+  },
+  "brass_vase_01": {
+    "url": "https://polyhaven.com/a/brass_vase_01",
+    "triangles": 21440,
+    "original": 21440,
+    "textures": 3,
+    "size": 462464,
+    "sha256": "d0f5ad144047d8c3fd3db69dc70fd186ac861d7a9f5d4f86387cd0de355159ea",
+    "authors": {
+      "Rico Cilliers": "All"
+    }
+  },
+  "brass_vase_03": {
+    "url": "https://polyhaven.com/a/brass_vase_03",
+    "triangles": 2616,
+    "original": 2616,
+    "textures": 3,
+    "size": 1535200,
+    "sha256": "1fabdcd8b6b0f90caf0abb18999e23f0504cc88c8929e16927182bc3c83d0bfc",
+    "authors": {
+      "Rico Cilliers": "All"
+    }
+  },
+  "bronze_ray_statue": {
+    "url": "https://polyhaven.com/a/bronze_ray_statue",
+    "triangles": 1844,
+    "original": 1844,
+    "textures": 3,
+    "size": 1977492,
+    "sha256": "2522832129409de8e0e0d8feace5c45a85a076925df7f7361b6658479c40d32c",
+    "authors": {
+      "Tina": "All"
+    }
+  },
+  "bronze_shark_statue": {
+    "url": "https://polyhaven.com/a/bronze_shark_statue",
+    "triangles": 7334,
+    "original": 7334,
+    "textures": 3,
+    "size": 1932556,
+    "sha256": "7c0549d13648ffe1347e245c3b86221a5d87e277c0c411a8624e2acf2643851f",
+    "authors": {
+      "Tina": "All"
+    }
+  },
+  "bronze_whale_statue": {
+    "url": "https://polyhaven.com/a/bronze_whale_statue",
+    "triangles": 3816,
+    "original": 3816,
+    "textures": 3,
+    "size": 2117300,
+    "sha256": "59bcd6c2d2c56a590a4bad423af4499e628830d39674994fb5a015ff74fe9a9c",
+    "authors": {
+      "Tina": "All"
+    }
+  },
+  "bull_head": {
+    "url": "https://polyhaven.com/a/bull_head",
+    "triangles": 17148,
+    "original": 17148,
+    "textures": 3,
+    "size": 1727164,
+    "sha256": "0e6e89e14901cfe7dc8edfaccfcf8979cf6bb13422f3377f7414181e89cd3118",
+    "authors": {
+      "Tina": "All"
+    }
+  },
+  "carrot_cake": {
+    "url": "https://polyhaven.com/a/carrot_cake",
+    "triangles": 13790,
+    "original": 13790,
+    "textures": 3,
+    "size": 3090448,
+    "sha256": "ef2e90a4e6ffb229b95a3a76c2afca81193984ca93064caaedcc916d6a565532",
+    "authors": {
+      "Greg Zaal": "photography",
+      "James Ray Cock": "processing"
+    }
+  },
+  "carved_wooden_elephant": {
+    "url": "https://polyhaven.com/a/carved_wooden_elephant",
+    "triangles": 2752,
+    "original": 2752,
+    "textures": 3,
+    "size": 1815348,
+    "sha256": "0cec99c86b4768e0b5b4a6b9d54b517ecdb12d62290f59740f8d9fe15ac87311",
+    "authors": {
+      "Greg Zaal": "All"
+    }
+  },
+  "carved_wooden_plate": {
+    "url": "https://polyhaven.com/a/carved_wooden_plate",
+    "triangles": 2112,
+    "original": 2112,
+    "textures": 3,
+    "size": 1527708,
+    "sha256": "5d2947b27724a3a739e20835e741619ec735cb4751addcd2aa2da0b37d824c97",
+    "authors": {
+      "Jan Martens": "All"
+    }
+  },
+  "cassette_player": {
+    "url": "https://polyhaven.com/a/cassette_player",
+    "triangles": 4830,
+    "original": 4830,
+    "textures": 9,
+    "size": 1248088,
+    "sha256": "64f33cf8a449a8d6d66232250c0febf78d6db650148d120f5ef86d2646b3421e",
+    "authors": {
+      "Oday Abuzaeed": "All"
+    }
+  },
+  "ceramic_vase_03": {
+    "url": "https://polyhaven.com/a/ceramic_vase_03",
+    "triangles": 11136,
+    "original": 11136,
+    "textures": 3,
+    "size": 539736,
+    "sha256": "e6bdb019d5060bb0b2e79ec2173929331d74126aefb6c33b73ca3a01a1d24861",
+    "authors": {
+      "James Ray Cock": "All"
+    }
+  },
+  "chess_set": {
+    "url": "https://polyhaven.com/a/chess_set",
+    "triangles": 76920,
+    "original": 76920,
+    "textures": 9,
+    "size": 5461508,
+    "sha256": "076bd961778d7a55379bcd3ea42c5b32c7d2afd97d55f4e04751e537680a1180",
+    "authors": {
+      "Riley Queen": "All"
+    }
+  },
+  "classic_laptop": {
+    "url": "https://polyhaven.com/a/classic_laptop",
+    "triangles": 14450,
+    "original": 14450,
+    "textures": 3,
+    "size": 1803492,
+    "sha256": "c36379b0306070c8c9c0bb3a1d9a6357ee6c9a1bd6fc164c39f1d4573e630e67",
+    "authors": {
+      "Arrangemonk": "All"
+    }
+  },
+  "clipboard": {
+    "url": "https://polyhaven.com/a/clipboard",
+    "triangles": 6176,
+    "original": 6176,
+    "textures": 3,
+    "size": 1646544,
+    "sha256": "93fa79e7857a1dd77eb12814efd9212e4502c18e795c499a16361efd29aa94d2",
+    "authors": {
+      "ProgrammerOnCoffee": "All"
+    }
+  },
+  "croissant": {
+    "url": "https://polyhaven.com/a/croissant",
+    "triangles": 1990,
+    "original": 1990,
+    "textures": 3,
+    "size": 2067280,
+    "sha256": "5c174a22988bd5e79e3009cce4a27aa209f657c57d203fde0ab5af7fbffd1ba3",
+    "authors": {
+      "Greg Zaal": "Processing",
+      "Dario Barresi": "Scanning"
+    }
+  },
+  "dartboard": {
+    "url": "https://polyhaven.com/a/dartboard",
+    "triangles": 6800,
+    "original": 6800,
+    "textures": 3,
+    "size": 2897560,
+    "sha256": "35e3213715802a9453c6a8fff8eb91a75f268e17854848fcdd32122409ae36a0",
+    "authors": {
+      "Satyaki Mandal": "All"
+    }
+  },
+  "desk_lamp_arm_01": {
+    "url": "https://polyhaven.com/a/desk_lamp_arm_01",
+    "triangles": 24102,
+    "original": 24102,
+    "textures": 3,
+    "size": 2319304,
+    "sha256": "cdfe9a3727e8610be4a141877ee8fd8cb330e6c35aeeab428623054269cf1a10",
+    "authors": {
+      "Yann Kervran": "Rigging",
+      "Kuutti Siitonen": "Modeling & texturing"
+    }
+  },
+  "drill_press_01": {
+    "url": "https://polyhaven.com/a/drill_press_01",
+    "triangles": 58526,
+    "original": 58526,
+    "textures": 3,
+    "size": 2575044,
+    "sha256": "6f735d0cfd482ca1d447a1ecee9e949da91995c5214469846b5233f668baf729",
+    "authors": {
+      "Viktor": "All"
+    }
+  },
+  "filmstrip_projector_8mm": {
+    "url": "https://polyhaven.com/a/filmstrip_projector_8mm",
+    "triangles": 32697,
+    "original": 32697,
+    "textures": 4,
+    "size": 2840432,
+    "sha256": "6700a1294b99bf68969728d3a7d330b10631ec347adf6926694a216cb08b9bdf",
+    "authors": {
+      "PeterM": "All"
+    }
+  },
+  "food_avocado_01": {
+    "url": "https://polyhaven.com/a/food_avocado_01",
+    "triangles": 7743,
+    "original": 7743,
+    "textures": 3,
+    "size": 454344,
+    "sha256": "2c70115f3392509bcac95e75daa575541d3e1259a46ce8564ea45367fe156bf5",
+    "authors": {
+      "Oliver Harries": "All"
+    }
+  },
+  "food_pomegranate_01": {
+    "url": "https://polyhaven.com/a/food_pomegranate_01",
+    "triangles": 8142,
+    "original": 8142,
+    "textures": 3,
+    "size": 468516,
+    "sha256": "4470fe76934b3d87d6a6885d661e39ebeaa930ac2e864478885c518ef4ab5898",
+    "authors": {
+      "Oliver Harries": "All"
+    }
+  },
+  "gamepad": {
+    "url": "https://polyhaven.com/a/gamepad",
+    "triangles": 9546,
+    "original": 9546,
+    "textures": 3,
+    "size": 1128364,
+    "sha256": "15c42eed42a27d5d230cc9d60fe050ba588eefd3ebe2bab25b95722b7082470b",
+    "authors": {
+      "Josh Dean": "All"
+    }
+  },
+  "gaming_console": {
+    "url": "https://polyhaven.com/a/gaming_console",
+    "triangles": 31710,
+    "original": 31710,
+    "textures": 4,
+    "size": 1855112,
+    "sha256": "a1ece77078a03c65f4580b6b365233fce0b158582b7a0b6cab64e3f48eb977f3",
+    "authors": {
+      "Sean Buckley": "All"
+    }
+  },
+  "gothic_statue": {
+    "url": "https://polyhaven.com/a/gothic_statue",
+    "triangles": 27739,
+    "original": 27739,
+    "textures": 3,
+    "size": 3316564,
+    "sha256": "28e1d47d2f75e81667f8461a32b978adfb41cba477073a33a12146da334f40a3",
+    "authors": {
+      "Benny Weimer": "All"
+    }
+  },
+  "hand_plane_no4": {
+    "url": "https://polyhaven.com/a/hand_plane_no4",
+    "triangles": 8220,
+    "original": 8220,
+    "textures": 3,
+    "size": 2384628,
+    "sha256": "75369b73a04934badf59714b1a5ee1c0fee23e32ac3776a7ff1c9c6f4c32ece6",
+    "authors": {
+      "Satyaki Mandal": "All"
+    }
+  },
+  "horse_head": {
+    "url": "https://polyhaven.com/a/horse_head",
+    "triangles": 12068,
+    "original": 12068,
+    "textures": 3,
+    "size": 1551292,
+    "sha256": "e6654939aecf3f2f5746d9ec440554080fb2eeb8cef8fedbdad692f6edd1bf8d",
+    "authors": {
+      "Tina": "All"
+    }
+  },
+  "horse_statue_01": {
+    "url": "https://polyhaven.com/a/horse_statue_01",
+    "triangles": 22388,
+    "original": 22388,
+    "textures": 3,
+    "size": 592420,
+    "sha256": "52158ec659872781af0c189f3b7ddb6be5949879a745c08656158e99c86a51bc",
+    "authors": {
+      "Rico Cilliers": "All"
+    }
+  },
+  "industrial_microscope": {
+    "url": "https://polyhaven.com/a/industrial_microscope",
+    "triangles": 16598,
+    "original": 16598,
+    "textures": 3,
+    "size": 2008628,
+    "sha256": "e4a959e14bef937845542f9c853c4ba0c72ca3b540284800f2ef1dbe7311dcae",
+    "authors": {
+      "Lukas Walzer": "All"
+    }
+  },
+  "industrial_pipe_lamp": {
+    "url": "https://polyhaven.com/a/industrial_pipe_lamp",
+    "triangles": 8626,
+    "original": 8626,
+    "textures": 4,
+    "size": 2198276,
+    "sha256": "1de852051d85158fcc61091ecd30980246476c8dad49c247f27c1c3c9a0d821d",
+    "authors": {
+      "Mateusz Sadek": "All"
+    }
+  },
+  "office_notepads": {
+    "url": "https://polyhaven.com/a/office_notepads",
+    "triangles": 666,
+    "original": 666,
+    "textures": 3,
+    "size": 1316448,
+    "sha256": "5e6817d23bddd39e0a1187d436564b3ab106b5253ce41637ba62c8bf2d81edef",
+    "authors": {
+      "Ulan Cabanilla": "All"
+    }
+  },
+  "old_drill_press": {
+    "url": "https://polyhaven.com/a/old_drill_press",
+    "triangles": 21842,
+    "original": 21842,
+    "textures": 3,
+    "size": 1796624,
+    "sha256": "120440006f2a284b401113cf30b63e56f7f1bd7386c9a438e47e18ba6ccbb973",
+    "authors": {
+      "Harsh Vardhan Singh": "All"
+    }
+  },
+  "ornate_medieval_mace": {
+    "url": "https://polyhaven.com/a/ornate_medieval_mace",
+    "triangles": 14762,
+    "original": 14762,
+    "textures": 3,
+    "size": 2462736,
+    "sha256": "9317723f6d76463c52ee10f367762c43064307ae8d5bc56dbe0e40e5a9d9fd2e",
+    "authors": {
+      "Ulan Cabanilla": "All"
+    }
+  },
+  "pocket_watch": {
+    "url": "https://polyhaven.com/a/pocket_watch",
+    "triangles": 15615,
+    "original": 15615,
+    "textures": 4,
+    "size": 1767692,
+    "sha256": "e4c6fd1c50a1b38435843fd1566eaca8008d2c42f6a0fcf1535ef1bd2e0f7497",
+    "authors": {
+      "PierreB3D": "All"
+    }
+  },
+  "portable_cassette_player": {
+    "url": "https://polyhaven.com/a/portable_cassette_player",
+    "triangles": 13307,
+    "original": 13307,
+    "textures": 4,
+    "size": 2771716,
+    "sha256": "8fdee722bd8a21f1b580490890457da65af844626e285207635f8f48bd9d087c",
+    "authors": {
+      "Mateusz Sadek": "All"
+    }
+  },
+  "potted_plant_01": {
+    "url": "https://polyhaven.com/a/potted_plant_01",
+    "triangles": 176226,
+    "original": 176226,
+    "textures": 6,
+    "size": 2238072,
+    "sha256": "9b3d576a94486837f33178cda681bde6e9ae43ebca8e023e1c6e6c1c0485cd24",
+    "authors": {
+      "Rico Cilliers": "All"
+    }
+  },
+  "round_spectacles": {
+    "url": "https://polyhaven.com/a/round_spectacles",
+    "triangles": 11810,
+    "original": 11810,
+    "textures": 4,
+    "size": 2245320,
+    "sha256": "feb959105392b85976bc98c5f97b15a4d30636939534daeffba5af0a21703105",
+    "authors": {
+      "Sean Buckley": "All"
+    }
+  },
+  "standing_picture_frame_02": {
+    "url": "https://polyhaven.com/a/standing_picture_frame_02",
+    "triangles": 2986,
+    "original": 2986,
+    "textures": 8,
+    "size": 831804,
+    "sha256": "79c2c309e913c1f625586c4798e8033c98f73725926d8d8867450a7af25e8a79",
+    "authors": {
+      "James Ray Cock": "All"
+    }
+  },
+  "stationery_supplies": {
+    "url": "https://polyhaven.com/a/stationery_supplies",
+    "triangles": 4412,
+    "original": 4412,
+    "textures": 3,
+    "size": 1891372,
+    "sha256": "fe6cf77597c56954d9008aa1d0c0878c70d79e5ae67872a800712532adedb7d5",
+    "authors": {
+      "Mateusz Sadek": "All"
+    }
+  },
+  "strawberry_chocolate_cake": {
+    "url": "https://polyhaven.com/a/strawberry_chocolate_cake",
+    "triangles": 27054,
+    "original": 27054,
+    "textures": 3,
+    "size": 2851864,
+    "sha256": "2a886af14d131d2d18d6267514968ea9502f9b23294cfc9584b79e61b03ade80",
+    "authors": {
+      "Kuutti Siitonen": "All"
+    }
+  },
+  "sungka_board": {
+    "url": "https://polyhaven.com/a/sungka_board",
+    "triangles": 7304,
+    "original": 7304,
+    "textures": 3,
+    "size": 1206984,
+    "sha256": "d695ab72dd4483467f11cd70e9725e82e7485ea5db7805006aec07d634853c87",
+    "authors": {
+      "Ulan Cabanilla": "All"
+    }
+  },
+  "tea_set_01": {
+    "url": "https://polyhaven.com/a/tea_set_01",
+    "triangles": 40296,
+    "original": 40296,
+    "textures": 3,
+    "size": 1556360,
+    "sha256": "81690ea6e63d073de76f488959a0e2adb08e887d15e96eaa1682d9f532a8beab",
+    "authors": {
+      "James Ray Cock": "texturing",
+      "Rico Cilliers": "modeling",
+      "Jurita Burger": "graphic design"
+    }
+  },
+  "treasure_chest": {
+    "url": "https://polyhaven.com/a/treasure_chest",
+    "triangles": 103330,
+    "original": 103330,
+    "textures": 3,
+    "size": 3372692,
+    "sha256": "5eab381f8d254566c669e0a0ca25a8745f3fa1278e2ea84e5f4a0941fdbce218",
+    "authors": {
+      "Rico Cilliers": "All"
+    }
+  },
+  "vintage_binocular": {
+    "url": "https://polyhaven.com/a/vintage_binocular",
+    "triangles": 19362,
+    "original": 19362,
+    "textures": 3,
+    "size": 2257060,
+    "sha256": "ca558b72c6ebfb339fc9f6030025c94830947af9894a056f6307eed188bace4f",
+    "authors": {
+      "Luke": "All"
+    }
+  },
+  "vintage_electric_kettle": {
+    "url": "https://polyhaven.com/a/vintage_electric_kettle",
+    "triangles": 14838,
+    "original": 14838,
+    "textures": 4,
+    "size": 2662304,
+    "sha256": "fc811181ba87747116b7b770ddebc0ee53d65b1822dca2b514003bf7bdd6f1f0",
+    "authors": {
+      "SV Garip": "All"
+    }
+  },
+  "vintage_hand_drill": {
+    "url": "https://polyhaven.com/a/vintage_hand_drill",
+    "triangles": 8338,
+    "original": 8338,
+    "textures": 3,
+    "size": 2855800,
+    "sha256": "42fa7ce6aabb9b0d3cbeabdfe227b922e2a0cb2b8ff7b664a9904507c5fd36d5",
+    "authors": {
+      "Yann Kervran": "Rigging",
+      "Benjamin McDonnell": "Modeling & Texturing"
+    }
+  },
+  "vintage_microscope": {
+    "url": "https://polyhaven.com/a/vintage_microscope",
+    "triangles": 20631,
+    "original": 20631,
+    "textures": 4,
+    "size": 2348736,
+    "sha256": "608c8a400db308d167038bdb928e39ede96beb7a450b41a1f12a80773a4b7da3",
+    "authors": {
+      "Luis José Fernández Rodríguez": "All"
+    }
+  },
+  "vintage_oil_lamp": {
+    "url": "https://polyhaven.com/a/vintage_oil_lamp",
+    "triangles": 7208,
+    "original": 7208,
+    "textures": 8,
+    "size": 2025864,
+    "sha256": "2410645d6af8e329697bc88786c51093bf713c218a33159ca93ca3f3132e9d0d",
+    "authors": {
+      "Monsta3D": "All"
+    }
+  },
+  "vintage_pocket_watch": {
+    "url": "https://polyhaven.com/a/vintage_pocket_watch",
+    "triangles": 16098,
+    "original": 16098,
+    "textures": 3,
+    "size": 1644680,
+    "sha256": "da8d98416b470f8604a65b70139f63cc381f4201995f4122936510c6de67db25",
+    "authors": {
+      "Tal Swicegood": "All"
+    }
+  },
+  "vintage_radio_transceiver": {
+    "url": "https://polyhaven.com/a/vintage_radio_transceiver",
+    "triangles": 42350,
+    "original": 42350,
+    "textures": 6,
+    "size": 4977572,
+    "sha256": "01b106ba562cc25b361d47bea69c97f787feb658e4c1664a52ce277ac61daa04",
+    "authors": {
+      "Mateusz Sadek": "All"
+    }
+  },
+  "vintage_spacecraft_instrument": {
+    "url": "https://polyhaven.com/a/vintage_spacecraft_instrument",
+    "triangles": 13279,
+    "original": 13279,
+    "textures": 4,
+    "size": 2719228,
+    "sha256": "8d876466e5ae9db9cb9fd395869d72a95f359dcf5266f3ac4b3b052edac0f9c5",
+    "authors": {
+      "Michał Wiśniewski": "All"
+    }
+  },
+  "vintage_stapler": {
+    "url": "https://polyhaven.com/a/vintage_stapler",
+    "triangles": 4370,
+    "original": 4370,
+    "textures": 3,
+    "size": 2203364,
+    "sha256": "88aa0651d199abd52c3a641a73c5e56aed0ec4094a365a1da8dd861437ce2649",
+    "authors": {
+      "Mateusz Sadek": "All"
+    }
+  },
+  "vintage_suitcase": {
+    "url": "https://polyhaven.com/a/vintage_suitcase",
+    "triangles": 16474,
+    "original": 16474,
+    "textures": 6,
+    "size": 3892120,
+    "sha256": "7cf7ef960a397f710473f4a9023d123ca7eb85249b18203d1729fa62c2d83fd4",
+    "authors": {
+      "Maximilian Schuster": "All"
+    }
+  },
+  "vintage_telephone_wall_clock": {
+    "url": "https://polyhaven.com/a/vintage_telephone_wall_clock",
+    "triangles": 15864,
+    "original": 15864,
+    "textures": 4,
+    "size": 2869432,
+    "sha256": "1120a60136fe4edd02220fadddb60e0a7e5c1d68229afdf30b55537b5c302f3f",
+    "authors": {
+      "Adrian C": "All"
+    }
+  },
+  "vintage_video_camera": {
+    "url": "https://polyhaven.com/a/vintage_video_camera",
+    "triangles": 18682,
+    "original": 18682,
+    "textures": 3,
+    "size": 2178384,
+    "sha256": "434617b3c3e73592d6d8bb3985694232ac9d648161faf3ae9a67d9c24fdc6864",
+    "authors": {
+      "James Ray Cock": "Textures",
+      "Jenelle van Heerden": "Photography & Model"
+    }
+  },
+  "wine_bottles_01": {
+    "url": "https://polyhaven.com/a/wine_bottles_01",
+    "triangles": 28848,
+    "original": 28848,
+    "textures": 13,
+    "size": 3507480,
+    "sha256": "5639655f22f2882f551b9bc808453a84b0f4dbcc7210aabeeff89ecd6e255468",
+    "authors": {
+      "Rico Cilliers": "modeling",
+      "Jurita Burger": "graphic design"
+    }
+  },
+  "wooden_candlestick": {
+    "url": "https://polyhaven.com/a/wooden_candlestick",
+    "triangles": 212992,
+    "original": 212992,
+    "textures": 3,
+    "size": 3267076,
+    "sha256": "37a082fbae63fce53405c5e6da1ccdd672c9ea6c4bc4c28a78f8f8c2a016062c",
+    "authors": {
+      "Josh Dean": "All"
+    }
+  },
+  "wooden_lantern_01": {
+    "url": "https://polyhaven.com/a/wooden_lantern_01",
+    "triangles": 8321,
+    "original": 8321,
+    "textures": 6,
+    "size": 3576116,
+    "sha256": "fe6ed430bf5bba7ae894823b1c111e7a3cb08360cb36eea53c5db74cb0641e89",
+    "authors": {
+      "James Ray Cock": "All"
+    }
+  }
+}
