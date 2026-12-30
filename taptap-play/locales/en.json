@@ -1,0 +1,40 @@
+{
+  "_meta": {
+    "title": "Ninth Night: Gallery Breakout",
+    "desc": "A lightweight Ninth Night R17 slice. Hold the bronze gallery: auto-fire, drag to kite, dash through shots and blast crates and pirates with rockets. Beat Captain Black Sail.",
+    "howto": [
+      "Drag or WASD to move; aim and fire are automatic",
+      "Tap Dash or press Space to slip through shots",
+      "Tap Rocket or press E to blast crates and crowds",
+      "Survive three pirate waves and defeat Captain Black Sail"
+    ],
+    "hint": "Drag to move, auto-fire",
+    "tags": ["Action", "Shooter"]
+  },
+  "ui": {
+    "brand": "Ninth Night",
+    "score": "Score",
+    "wave": "Wave {wave} / {total}",
+    "bossWave": "Boss · Black Sail",
+    "dash": "Dash",
+    "rocket": "Rocket",
+    "dashAria": "Dash",
+    "rocketAria": "Fire rocket",
+    "hint": "WASD / drag to move · auto-fire · Space dash · E rocket",
+    "bossName": "Black Sail · Pirate Captain",
+    "bannerWave": "Wave {wave} · Hold the gallery",
+    "bannerBoss": "Black Sail enters · Take him down",
+    "bannerBossDown": "Black Sail is down · Clear the rest",
+    "dawnKicker": "DAWN BREAKS",
+    "dawnTitle": "Dawn Breaks",
+    "dawnSub": "Black Sail has fallen. The long gallery falls quiet.",
+    "lostKicker": "SIGNAL LOST",
+    "lostTitle": "Signal Lost",
+    "lostSub": "The pirates broke through. Change your angle and hold again.",
+    "again": "Try Again",
+    "resScore": "Score",
+    "resBest": "Best",
+    "healUp": "Health",
+    "rocketUp": "Rocket"
+  }
+}

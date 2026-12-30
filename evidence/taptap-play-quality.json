@@ -1,0 +1,380 @@
+{
+  "capturedAt": "2026-12-31T05:19:45+08:00",
+  "tool": "taptap-play 1.0.0+543ca51717",
+  "command": "quality taptap-play --quick --json",
+  "exitCode": 0,
+  "game": {
+    "title": "第九夜：长廊突围",
+    "ai": true,
+    "inputsDeclared": [
+      "tap",
+      "drag",
+      "keyboard",
+      "mouse"
+    ],
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "orientation": "any",
+    "takeover": "fresh",
+    "files": 7,
+    "bytes": 161739
+  },
+  "summary": {
+    "reviewWouldSendBack": null,
+    "fix": 1,
+    "consider": 0,
+    "note": 3,
+    "browser": true,
+    "sizes": 2,
+    "partial": false,
+    "demoCheck": {
+      "met": 4,
+      "attention": 0,
+      "look": 3,
+      "unverified": 1
+    }
+  },
+  "demoCheck": {
+    "version": 1,
+    "targets": {
+      "firstActionMs": 300,
+      "firstResultMs": 2000,
+      "resumeMs": 100,
+      "inputMs": 200,
+      "restartMs": 1000,
+      "watchMs": 20000,
+      "stillMs": 5000
+    },
+    "clock": "Demo times start when the game receives run: true, or when a scene is first visible if that is later. Player times start at the touch.",
+    "machine": {
+      "cores": 28,
+      "load": 0
+    },
+    "items": [
+      {
+        "id": "ready-frame",
+        "area": "visual",
+        "name": "Ready frame",
+        "target": "subject, scene and camera in place while still paused",
+        "window": "phone",
+        "status": "look",
+        "evidence": "proxy",
+        "finding": "The ready frame is not empty (23.2% largest single colour). Only looking at it can tell whether the subject is there.",
+        "measuredMs": null,
+        "ask": "Look at the \"ready, paused\" picture. Is the thing the player will control visible, in its place, inside the real scene, with the camera where the round starts and nothing covering it?",
+        "fix": "Before sending `ready`, place the objects, run the first camera transform and layout, then draw that scene once. Do not wait a fixed time and do not advance the round while paused.",
+        "retest": "Run `taptap-play quality --quick` again and compare demoCheck.items \"ready-frame\" and shots/phone-demo-check-ready.jpg.",
+        "shots": [
+          "phone-demo-check-ready.jpg"
+        ],
+        "windows": [
+          {
+            "window": "phone",
+            "status": "look",
+            "evidence": "proxy",
+            "finding": "The ready frame is not empty (23.2% largest single colour). Only looking at it can tell whether the subject is there.",
+            "measuredMs": null
+          }
+        ]
+      },
+      {
+        "id": "first-action",
+        "area": "playability",
+        "name": "First demonstrated action",
+        "target": "within 300 ms of run",
+        "window": "phone",
+        "status": "look",
+        "evidence": "proxy",
+        "finding": "Something moved 22 ms after run. That alone does not show an action.",
+        "measuredMs": 22,
+        "ask": "In the demo strip, find the first frame where the demo operates the game (a grab, a turn, a shot, a pour). Is it at +0.3 s or earlier? Camera drift, a countdown, particles and a wobbling button do not count.",
+        "fix": "Start the scripted action from the `run: true` handler. Remove the opening delay, title or count-in, and begin next to the first thing to operate.",
+        "retest": "Run `taptap-play quality --quick` again and compare demoCheck.items \"first-action\" and shots/phone-demo-check-first-seconds.jpg.",
+        "shots": [
+          "phone-demo-check-first-seconds.jpg"
+        ],
+        "windows": [
+          {
+            "window": "phone",
+            "status": "look",
+            "evidence": "proxy",
+            "finding": "Something moved 22 ms after run. That alone does not show an action.",
+            "measuredMs": 22
+          }
+        ]
+      },
+      {
+        "id": "first-result",
+        "area": "playability",
+        "name": "First visible result",
+        "target": "within 2 s of run",
+        "window": "phone",
+        "status": "look",
+        "evidence": "reported",
+        "finding": "The game reported score 0 → 100 by 415 ms. Check in the strip that the demo's action caused it.",
+        "measuredMs": 415,
+        "ask": "In the demo strip, is there a frame by +2 s where the action has changed the situation (paint landed, car turned, piece placed), and can a stranger connect the two?",
+        "fix": "Shorten the first scripted move and pick one whose result is readable at once. Long strategy rounds can show a meaningful step such as a placed unit or a hit.",
+        "retest": "Run `taptap-play quality --quick` again and compare demoCheck.items \"first-result\" and shots/phone-demo-check-first-seconds.jpg.",
+        "shots": [
+          "phone-demo-check-first-seconds.jpg"
+        ],
+        "windows": [
+          {
+            "window": "phone",
+            "status": "look",
+            "evidence": "reported",
+            "finding": "The game reported score 0 → 100 by 415 ms. Check in the strip that the demo's action caused it.",
+            "measuredMs": 415
+          }
+        ]
+      },
+      {
+        "id": "resume",
+        "area": "tech",
+        "name": "Resume from standby",
+        "target": "within 100 ms of run",
+        "window": "phone",
+        "status": "met",
+        "evidence": "actual",
+        "finding": "Time to the first changed picture after run: 22 ms, 17 ms, 13 ms.",
+        "measuredMs": 22,
+        "ask": "After run, is the first new picture the game moving on, not a flash, a blank or a rebuilt scene?",
+        "fix": "Keep the scene, textures and audio graph while paused and restart only the loop on `run: true`. Reset the frame clock so paused time is not replayed. Move rebuilding and shader linking before `ready`.",
+        "retest": "Run `taptap-play quality --quick` again and compare demoCheck.items \"resume\" and shots/phone-demo-check-first-seconds.jpg.",
+        "shots": [
+          "phone-demo-check-first-seconds.jpg"
+        ],
+        "windows": [
+          {
+            "window": "phone",
+            "status": "met",
+            "evidence": "actual",
+            "finding": "Time to the first changed picture after run: 22 ms, 17 ms, 13 ms.",
+            "measuredMs": 22
+          }
+        ]
+      },
+      {
+        "id": "player-input",
+        "area": "controls",
+        "name": "Player input takes effect",
+        "target": "within 200 ms of the touch",
+        "window": "phone",
+        "status": "met",
+        "evidence": "actual",
+        "finding": "The game confirmed a move (activity, changed: true) after 9 ms (tap centre), 1 ms (drag left to right), 9 ms (tap lower left), 0 ms (drag bottom to top).",
+        "measuredMs": 9,
+        "ask": "In the input strip, does the object the finger is on respond, follow the drag and stay where it was released? A ripple, a sound or a pressed button alone does not count.",
+        "fix": "Apply the first valid input in the handler that receives it. On `mode: \"human\"` cancel pending demo moves, then apply `input` on the layout it was aimed at, then the new `safe`. Send `activity` with `changed: true` from the code that applies a move, so this check can time it.",
+        "retest": "Run `taptap-play quality --quick` again and compare demoCheck.items \"player-input\" and shots/phone-demo-check-input.jpg.",
+        "shots": [
+          "phone-demo-check-input.jpg"
+        ],
+        "windows": [
+          {
+            "window": "phone",
+            "status": "met",
+            "evidence": "actual",
+            "finding": "The game confirmed a move (activity, changed: true) after 9 ms (tap centre), 1 ms (drag left to right), 9 ms (tap lower left), 0 ms (drag bottom to top).",
+            "measuredMs": 9
+          }
+        ]
+      },
+      {
+        "id": "restart",
+        "area": "controls",
+        "name": "New round playable",
+        "target": "within 1 s",
+        "window": "phone",
+        "status": "met",
+        "evidence": "actual",
+        "finding": "A move was confirmed 363 ms after the new round was requested, without a reload.",
+        "measuredMs": 363,
+        "ask": "After the new round starts, does the first move count within a second, with no reload, no blank screen and no extra menu?",
+        "fix": "Reset the round in place: reuse the scene, physics world and input handlers, and start the human round directly. Skip title, mode and countdown screens.",
+        "retest": "Run `taptap-play quality --quick` again and compare demoCheck.items \"restart\" and shots/phone-demo-check-input.jpg.",
+        "shots": [
+          "phone-demo-check-input.jpg"
+        ],
+        "windows": [
+          {
+            "window": "phone",
+            "status": "met",
+            "evidence": "actual",
+            "finding": "A move was confirmed 363 ms after the new round was requested, without a reload.",
+            "measuredMs": 363
+          }
+        ]
+      },
+      {
+        "id": "sustained",
+        "area": "playability",
+        "name": "Demo keeps playing",
+        "target": "20 s without idling",
+        "window": "phone",
+        "status": "unverified",
+        "evidence": "none",
+        "finding": "Watched for 6.0 s of 20 s. Longest still picture: 210 ms. Run without --quick for the full time.",
+        "measuredMs": null,
+        "ask": "Look at the 20-second strip. Does the round keep moving forward, or does it wait on a menu, get stuck, or repeat an empty loop?",
+        "fix": "Restart the demo from its opening as soon as a round ends or the script has nothing to do. Give every scripted step a time limit.",
+        "retest": "Run `taptap-play quality --quick` again and compare demoCheck.items \"sustained\" and shots/phone-demo-check-watch.jpg.",
+        "shots": [
+          "phone-demo-check-watch.jpg"
+        ],
+        "windows": [
+          {
+            "window": "phone",
+            "status": "unverified",
+            "evidence": "none",
+            "finding": "Watched for 6.0 s of 20 s. Longest still picture: 210 ms. Run without --quick for the full time.",
+            "measuredMs": null
+          }
+        ]
+      },
+      {
+        "id": "leave",
+        "area": "tech",
+        "name": "Work stops after leaving",
+        "target": "no drawing or heavy work after run: false",
+        "window": "phone",
+        "status": "met",
+        "evidence": "actual",
+        "finding": "No drawing after run: false. The main thread was 1% busy, against 8% while running.",
+        "measuredMs": null,
+        "ask": "After leaving, does anything still need to run?",
+        "fix": "On `run: false` cancel the animation frame, timers, long presses and pending demo moves, pause CSS animations and suspend audio. Nothing should draw until the next `run: true`.",
+        "retest": "Run `taptap-play quality --quick` again and compare demoCheck.items \"leave\".",
+        "shots": [],
+        "windows": [
+          {
+            "window": "phone",
+            "status": "met",
+            "evidence": "actual",
+            "finding": "No drawing after run: false. The main thread was 1% busy, against 8% while running.",
+            "measuredMs": null
+          }
+        ]
+      }
+    ],
+    "shots": [
+      {
+        "file": "phone-demo-check-ready.jpg",
+        "sha256": "d6cea8ad90728ceeb1fc3a497260a4ae483852805ea7b4b151f8485d926b262b"
+      },
+      {
+        "file": "phone-demo-check-first-seconds.jpg",
+        "sha256": "55e704f99b5128ca6f9ab87bb1da06c945432ff150e999986a0c1c24ce414353"
+      },
+      {
+        "file": "phone-demo-check-watch.jpg",
+        "sha256": "20ca80f6211ad8e88941e637cbba598638ffd6fb257d246e4398734aeb370594"
+      },
+      {
+        "file": "phone-demo-check-input.jpg",
+        "sha256": "1a2f81832c47b1a55d827238a14bdabcabff3e08368bddff54a61aa741104ba4"
+      }
+    ]
+  },
+  "sizes": [
+    {
+      "name": "phone",
+      "viewport": null,
+      "errors": {
+        "page": [
+          "Failed to read the 'serviceWorker' property from 'Navigator': Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag."
+        ],
+        "console": [],
+        "game": [],
+        "failedRequests": [],
+        "blockedExternal": 0
+      },
+      "smallTextCount": 0,
+      "smallTargetCount": 0
+    },
+    {
+      "name": "small",
+      "viewport": null,
+      "errors": {
+        "page": [
+          "Failed to read the 'serviceWorker' property from 'Navigator': Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag."
+        ],
+        "console": [],
+        "game": [],
+        "failedRequests": [],
+        "blockedExternal": 0
+      },
+      "smallTextCount": 0,
+      "smallTargetCount": 0
+    }
+  ],
+  "observations": [
+    {
+      "level": "fix",
+      "id": "errors.runtime",
+      "gate": "recommend",
+      "title": "Errors while the game runs",
+      "finding": "2 error(s), first: Failed to read the 'serviceWorker' property from 'Navigator': Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag (phone).",
+      "suggestion": "Fix the first error first. Storage APIs (`localStorage`, `indexedDB`, `document.cookie`) throw inside the sandbox: wrap them in try/catch and save through the host."
+    },
+    {
+      "level": "note",
+      "id": "render.2d-or-dom",
+      "gate": null,
+      "title": "The game draws with a 2D canvas",
+      "finding": "Only a 2D canvas context was requested.",
+      "suggestion": "Real-time 3D with procedurally generated models is the default recommendation for a new game, because depth, light and contact give the scene weight. If 2D is a deliberate choice (and the idea needs it), keep it, and use layering, consistent light and motion feedback for depth. Either way, answer \"real-time-3d-and-procedural\" with a real play screenshot."
+    },
+    {
+      "level": "note",
+      "id": "i18n.additional-languages",
+      "gate": null,
+      "title": "Additional platform languages are missing",
+      "finding": "Missing 12 of 12 additional platform languages: Traditional Chinese (zh-TW), Japanese (ja), Korean (ko), Spanish (es), French (fr), German (de), Brazilian Portuguese (pt-BR), Russian (ru), Indonesian (id), Thai (th), Vietnamese (vi), Arabic (ar). Missing catalog listing languages will be automatically translated by the platform in the background, and author translations always take priority.",
+      "suggestion": "Add locales/<language>.json for all 14 platform languages (at least complete `_meta`, and `ui` where possible). Missing catalog listing languages are automatically translated by the platform in the background, and author translations always take priority."
+    },
+    {
+      "level": "note",
+      "id": "config.model-metadata",
+      "gate": null,
+      "title": "Model credits and token usage are optional extras",
+      "finding": "game.json sets \"devModel\" and \"modelCredits\" without token \"usage\" or \"tokenExceptions\". Missing token counts never block publishing or recommendation.",
+      "suggestion": "Add `modelCredits` (with measured token `usage` when available, or `tokenExceptions` such as `no-counter` / `shared-total`) in `game.json`. Never fabricate counts or include raw logs."
+    }
+  ],
+  "controlExperiment": {
+    "description": "Untouched official TapTap Play starter template under the same local quality harness (Chromium 145 via external playwright-core 1.57.0)",
+    "summary": {
+      "reviewWouldSendBack": null,
+      "fix": 1,
+      "consider": 0,
+      "note": 3,
+      "browser": true,
+      "sizes": 2,
+      "partial": false,
+      "demoCheck": {
+        "met": 3,
+        "attention": 0,
+        "look": 3,
+        "unverified": 2
+      }
+    },
+    "sameServiceWorkerError": true,
+    "sizeErrors": [
+      [
+        "Failed to read the 'serviceWorker' property from 'Navigator': Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag."
+      ],
+      [
+        "Failed to read the 'serviceWorker' property from 'Navigator': Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag."
+      ]
+    ]
+  },
+  "notes": [
+    "Only remaining automatic fix is the harness-injected serviceWorker page error, reproduced on the official starter; game code does not reference serviceWorker.",
+    "No recommendation application was requested or submitted; this was a community publish.",
+    "Full non-quick quality run was not executed; demo was watched for 6 s in quick mode and separately observed for two complete ~17 s auto-demo rounds in the real local sandbox preview."
+  ]
+}

@@ -15,6 +15,7 @@
 [**进入在线体验页**](https://nurburgring-zhang.github.io/ninth-night/) · [**直接开始游戏**](https://nurburgring-zhang.github.io/ninth-night/play/) · [**下载离线 HTML**](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v17.0.0-r17) · [**观看战斗破坏视频**](media/ninth-night-combat-destruction.mp4)
 
 <!-- TAPTAP_STATUS_START -->
+> **发布状态（2026-12-31）**：GitHub Pages 在线体验页、GitHub Release 离线单文件、[TapTap Play 轻量试玩版《第九夜：长廊突围》](https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout) 均已上线。TapTap Play 上架的是为本平台单独适配的轻量俯视射击试玩，**不是**下方 471 MB 完整 R17 单文件；完整版请使用 GitHub Pages 或离线下载。
 <!-- TAPTAP_STATUS_END -->
 
 </div>
@@ -28,6 +29,7 @@
 | **在线体验页** | <https://nurburgring-zhang.github.io/ninth-night/> | 落地页：实机截图、战斗破坏视频、操作说明与下载 |
 | **在线直接游玩** | <https://nurburgring-zhang.github.io/ninth-night/play/> | 与附件逐字节一致的 R17 单文件，在浏览器中直接运行 |
 | **离线单文件** | [Releases · v17.0.0-r17](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v17.0.0-r17) | 下载 `NinthNight-R17.html`，断网双击即可游玩 |
+| **TapTap Play 试玩** | <https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout> | 《第九夜：长廊突围》— 单独的轻量俯视射击切片，约 162 KB，自动演示、触屏与键鼠可玩 |
 | **GitHub 仓库** | <https://github.com/Nurburgring-Zhang/ninth-night> | 源码、测试、站点、取证材料与构建说明 |
 
 > **关于首次加载**：发行版把代码、600 幅馆藏图像、模型、贴图与 10 套配乐全部封在一个 HTML 里，共 **471,134,023 字节（约 471 MB）**。在线版需要先下载完整文件；无论在线还是离线，载入都要读取整份文件并预热首层，请预留时间，不要在加载完成前关闭页面。推荐使用开启硬件加速的桌面浏览器、支持 WebGL 2 与独立显卡。游戏也内置触屏摇杆与按键，但大文件与高画质在手机上的实际表现取决于设备，本次未做真机性能验收。
@@ -43,6 +45,20 @@
 | 内嵌源码包 | `nn-project`（Base64 ZIP，1,058,921 字节，SHA-256 `be6efb54…5af5ee9`） |
 | 源码 / 文档 / 测试 | 324 个文件 |
 | 可从发行文件恢复的开发资源 | 731 项（600 幅画作、图标、10 首配乐、模型与贴图流） |
+
+### TapTap Play 上架的是哪一版？
+
+TapTap Play 的创作分发规则要求游戏在受限沙盒里自动运行一段演示、点一下交给玩家、首屏轻量，并对单文件与整包体积设有限制（单文件 8 MB、整包 32 MB）。附件是一个 471 MB 的单文件 WebGL2 战役，既超过上传限制，也没有平台所需的 `feed` 适配、自动演示与沙盒存档，因此**不能把附件直接改名上传**。
+
+已上线的 [《第九夜：长廊突围》](https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout) 是同一世界观下**独立编写的 TapTap Play 轻量试玩切片**：
+
+- 单房间俯视射击：自动瞄准开火，拖动 / `WASD` 走位，`Space` 或「闪避」穿过弹幕，`E` 或「火箭」引爆木箱与敌群。
+- 三波海盗 + 首领「黑帆」，击倒黑帆即过关；木箱可被双方火力打碎并掉落生命或火箭补给；胜利 / 失败后可立即重开，最佳战果通过平台存储保存。
+- 在信息流里进入后立即自动演示：约 17 秒完成一轮并自动重开；玩家点按接管时开启一轮全新的可玩对局，约 1 秒内可操作。
+- 代码、绘制和音效全部为本切片重新实现，共 7 个文件、161,739 字节；首次传输估算约 59.7 KB，不加载 R17 的 471 MB 素材，也不使用外部 CDN。
+- 完整 R17 的九层战役、15 把枪、3D 场景与 600 幅馆藏图像没有被移植进这个切片；要玩完整版请走上面的 GitHub Pages / Release。
+
+适配版源码与平台说明见 [`taptap-play/README.md`](taptap-play/README.md)，本地预检与自检摘要见 [`evidence/taptap-play-quality.json`](evidence/taptap-play-quality.json)，上线回执见 [`evidence/taptap-play-publish.json`](evidence/taptap-play-publish.json)。
 
 ---
 

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>第九夜</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#07141c;color:#f4eee1;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;touch-action:none}
+:root{--safe-t:0px;--safe-r:0px;--safe-b:0px;--gold:#e9b975;--gold-hi:#ffdfa6;--ink:#07141c;--teal:#8edbd3}
+#app{position:fixed;inset:0;overflow:hidden;background:#07141c}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage{position:absolute;left:0;right:var(--safe-r);top:var(--safe-t);bottom:var(--safe-b);pointer-events:none}
+#hud{position:absolute;inset:0;pointer-events:none;z-index:3}
+.toprow{position:absolute;left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + var(--safe-r));top:calc(9px + var(--safe-t));display:flex;align-items:center;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid rgba(230,235,225,.18);background:linear-gradient(160deg,rgba(10,27,37,.9),rgba(7,20,29,.76));backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.25);white-space:nowrap;min-width:0}
+.chip.brand{padding-left:9px;color:var(--gold);font-family:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif;font-weight:700;letter-spacing:.12em;font-size:15px;border-color:rgba(233,185,117,.36)}
+.chip.brand svg{width:21px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip.brand span{overflow:hidden;text-overflow:ellipsis}
+.chip.wave{margin-left:auto;color:#e9f1ee;font-size:12px;font-weight:600;letter-spacing:.06em}
+.chip.wave .num{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.chip.score{gap:7px;color:#adc2c5;font-size:12px;letter-spacing:.08em}
+.chip.score b{color:var(--gold-hi);font-size:16px;letter-spacing:.02em;font-variant-numeric:tabular-nums;min-width:20px;text-align:right}
+.midrow{position:absolute;left:calc(12px + env(safe-area-inset-left,0px));top:calc(55px + var(--safe-t));display:flex;align-items:center;gap:8px}
+.hp{display:flex;align-items:center;gap:7px;height:28px;padding:0 9px;border:1px solid rgba(142,219,210,.22);background:rgba(6,19,27,.72)}
+.hp .cross{width:14px;height:14px;color:#9fe0d6;font-weight:800;font-size:15px;line-height:1}
+.hp-track{width:80px;height:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.hp-track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#7dd1c1,#d7f3e7);transition:width .16s ease}
+.hp b{font-size:12px;font-variant-numeric:tabular-nums;color:#e6f2ee;min-width:25px;text-align:right}
+.hp.low .cross,.hp.low b{color:#ff9d82}
+.hp.low .hp-track i{background:linear-gradient(90deg,#d64d39,#ff8a6d)}
+#boss{position:absolute;left:50%;top:calc(54px + var(--safe-t));transform:translateX(-50%);width:min(46vw,300px);z-index:4;pointer-events:none;text-align:center}
+#boss[hidden]{display:none}
+.boss-name{font-family:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif;font-size:14px;letter-spacing:.18em;color:#ffd8b0;text-shadow:0 2px 8px #000;margin-bottom:4px}
+.boss-track{height:7px;border:1px solid rgba(255,184,135,.45);background:rgba(8,14,20,.82);overflow:hidden}
+.boss-track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#a52c24,#f16f4f 65%,#ffcf86);transition:width .12s linear}
+#banner{position:absolute;left:50%;top:calc(98px + var(--safe-t));transform:translate(-50%,-6px);z-index:5;pointer-events:none;opacity:0;transition:opacity .22s ease,transform .22s ease;padding:8px 18px;border:1px solid rgba(233,185,117,.42);background:rgba(5,17,24,.84);backdrop-filter:blur(8px);font-family:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif;font-size:15px;font-weight:700;letter-spacing:.12em;color:#ffe1ae;text-align:center;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+#banner.on{opacity:1;transform:translate(-50%,0)}
+.hint{position:absolute;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(15px + var(--safe-b));max-width:min(56vw,360px);padding:7px 10px;border-left:2px solid rgba(233,185,117,.55);background:rgba(5,17,24,.55);font-size:11px;line-height:1.55;letter-spacing:.04em;color:#b5c8c9;text-shadow:0 1px 4px #000}
+.hint b{color:#f1d6a7;font-weight:600}
+#actions{position:absolute;right:calc(14px + var(--safe-r));bottom:calc(15px + var(--safe-b));display:flex;align-items:flex-end;gap:10px;z-index:6;pointer-events:none}
+.act{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:50%;border:1px solid rgba(230,235,225,.34);background:radial-gradient(circle at 35% 28%,rgba(29,62,73,.94),rgba(7,22,31,.92));box-shadow:0 8px 24px rgba(0,0,0,.42),inset 0 0 0 3px rgba(255,255,255,.035);color:#eef4ee;pointer-events:auto;cursor:pointer;touch-action:none;padding:0;transition:transform .07s ease,background .12s ease,border-color .12s ease;-webkit-user-select:none;user-select:none}
+.act *{pointer-events:none}
+.act svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.act .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;line-height:1}
+.act .key{position:absolute;top:7px;right:7px;font:600 9px/1 ui-monospace,Consolas,monospace;letter-spacing:.02em;color:#90a7a9;opacity:.85}
+.act .cnt{position:absolute;left:50%;bottom:6px;transform:translateX(-42px);min-width:19px;height:19px;border-radius:10px;background:var(--gold);color:#16222a;font:800 11px/19px ui-monospace,Consolas,monospace;text-align:center;padding:0 4px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#btnDash{width:66px;height:66px;border-color:rgba(142,219,211,.45)}
+#btnRocket{width:80px;height:80px;border-color:rgba(233,185,117,.55);color:#ffe1ae}
+#btnRocket.empty{opacity:.45}
+#btnRocket.empty .cnt{background:#6f8589;color:#101b22}
+.act:active,.act.pressed{transform:scale(.93);background:radial-gradient(circle at 35% 28%,rgba(64,119,128,.96),rgba(14,38,49,.95));border-color:var(--gold-hi)}
+#btnDash.cool{opacity:.62}
+#joy{position:absolute;width:108px;height:108px;border-radius:50%;border:1px solid rgba(232,240,232,.28);background:radial-gradient(circle,rgba(255,255,255,.06),rgba(8,23,31,.38) 66%);z-index:5;pointer-events:none;opacity:0;transition:opacity .12s ease;left:0;top:0}
+#joy.on{opacity:1}
+#joyKnob{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle at 36% 30%,rgba(226,242,239,.8),rgba(112,163,168,.56) 66%,rgba(33,65,76,.6));box-shadow:0 4px 12px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.34)}
+#ghost{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.28);box-shadow:0 0 18px rgba(255,255,255,.45);z-index:7;pointer-events:none;opacity:0;transition:opacity .08s linear}
+#ghost.on{opacity:.95}
+#result{position:absolute;inset:0;z-index:9;display:grid;place-items:center;padding:calc(18px + var(--safe-t)) calc(18px + var(--safe-r)) calc(18px + var(--safe-b)) 18px;background:radial-gradient(circle at 50% 42%,rgba(4,14,21,.5),rgba(2,8,12,.84));backdrop-filter:blur(5px)}
+#result[hidden]{display:none}
+.res{width:min(86vw,360px);text-align:center;padding:24px 22px 22px;border:1px solid rgba(233,185,117,.4);background:linear-gradient(160deg,rgba(16,37,48,.97),rgba(5,17,24,.97));box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.res .kicker{font:600 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.2em;color:var(--gold);margin-bottom:12px}
+.res h2{font-family:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif;font-size:34px;line-height:1.2;letter-spacing:.08em;color:#f6eddc;margin:0 0 8px}
+.res p{font-size:12.5px;line-height:1.75;color:#a8bbbd;margin:0 0 16px}
+.res-stats{display:flex;justify-content:center;gap:12px;margin:0 0 18px}
+.res-stats div{flex:1;padding:9px 8px;border:1px solid rgba(230,235,225,.12);background:rgba(255,255,255,.035)}
+.res-stats span{display:block;font-size:10px;letter-spacing:.08em;color:#879ea1;margin-bottom:3px}
+.res-stats b{font-size:22px;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+#btnAgain{width:100%;height:52px;border:0;background:linear-gradient(100deg,#ffe0a8,#dfa254);color:#12212a;font-family:inherit;font-weight:800;font-size:15px;line-height:1;letter-spacing:.14em;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);touch-action:manipulation}
+#btnAgain:active{filter:brightness(1.08)}
+body.coarse .act .key{display:none}
+body.coarse .hint{display:none}
+body.mode-ai .hint{display:none}
+@media (max-width:720px){
+ .chip{height:32px;padding:0 9px}.chip.brand{font-size:13px;gap:5px;padding-left:7px}.chip.brand svg{width:18px;height:21px}.chip.wave{font-size:11px;padding:0 8px}.chip.score{font-size:11.5px;padding:0 8px}.chip.score b{font-size:15px}
+ .toprow{gap:6px;left:calc(8px + env(safe-area-inset-left,0px));right:calc(8px + var(--safe-r));top:calc(8px + var(--safe-t))}
+ .midrow{left:9px;top:calc(48px + var(--safe-t))}.hp{height:25px;padding:0 7px;gap:5px}.hp-track{width:62px}
+ .hint{display:none}
+ .act .key{display:none}
+ #actions{right:calc(12px + var(--safe-r));bottom:calc(14px + var(--safe-b));gap:8px}
+ #btnDash{width:62px;height:62px}#btnRocket{width:74px;height:74px}.act svg{width:21px;height:21px}.act .lbl{font-size:12px}.act .cnt{bottom:5px;transform:translateX(-39px);font-size:11px}
+ #boss{top:calc(78px + var(--safe-t));width:min(52vw,270px)}
+ #banner{top:calc(112px + var(--safe-t));font-size:13px;padding:7px 13px}
+}
+@media (max-width:360px){
+ .chip.brand span{max-width:48px}.chip.wave{padding:0 6px}.chip.score .sl{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c" aria-label="第九夜 长廊突围 游戏画面"></canvas>
+  <div id="stage" data-feed-anchor aria-hidden="true"></div>
+  <div id="hud">
+    <div class="toprow">
+      <div class="chip brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18v17l20 10 20-10V18l-6 4v9l-4 2V12l-5 4v20l-5 3V3l-5 6v27l-5-3V16l-5-4v19l-5-3M4 11l4-2m32 0 4 2"/></svg><span id="tBrand">第九夜</span></div>
+      <div class="chip wave" id="waveChip"><span id="tWave"></span></div>
+      <div class="chip score"><span class="sl" id="tScore"></span><b id="vScore">0</b></div>
+    </div>
+    <div class="midrow"><div class="hp" id="hpBox"><span class="cross">+</span><div class="hp-track"><i id="hpFill"></i></div><b id="vHp">100</b></div></div>
+  </div>
+  <div id="boss" hidden><div class="boss-name" id="tBoss"></div><div class="boss-track"><i id="bossFill"></i></div></div>
+  <div id="banner" role="status" aria-live="polite"></div>
+  <div id="joy"><div id="joyKnob"></div></div>
+  <div id="ghost" aria-hidden="true"></div>
+  <div class="hint" id="hint"></div>
+  <div id="actions">
+    <button class="act" id="btnDash" type="button" aria-label="闪避"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h10M9 6l6 6-6 6M15 6l6 6-6 6m0-12 6 6-6 6" transform="translate(-1.5 0)"/></svg><span class="lbl" id="tDash"></span><span class="key">Space</span></button>
+    <button class="act" id="btnRocket" type="button" aria-label="火箭弹"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4c3 1 5 3 6 6l-4 4-2-2-6 6-3 3-1-5 2-2 6-6-2-2 4-2zM4 20l3-3m6-11 5 5"/></svg><span class="lbl" id="tRocket"></span><span class="cnt" id="vRocket">2</span><span class="key">E</span></button>
+  </div>
+  <div id="result" hidden>
+    <div class="res" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+      <div class="kicker" id="resKicker"></div>
+      <h2 id="resTitle"></h2>
+      <p id="resSub"></p>
+      <div class="res-stats">
+        <div><span id="tResScore"></span><b id="resScore">0</b></div>
+        <div><span id="tResBest"></span><b id="resBest">0</b></div>
+      </div>
+      <button id="btnAgain" type="button"><span id="tAgain"></span></button>
+    </div>
+  </div>
+</div>
+<script src="xd-i18n.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

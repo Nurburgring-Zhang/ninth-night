@@ -372,6 +372,14 @@ h2 { font-family: var(--serif); font-size: clamp(36px, 4.6vw, 56px); font-weight
 .play-copy .kicker { margin-bottom: 18px; }
 .play-copy > p { margin-top: 24px; color: #adbec0; font-size: 15px; line-height: 1.95; }
 .play-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.platform-note {
+  margin-top: 18px; padding: 14px 16px;
+  border-left: 2px solid rgba(233, 185, 117, .55);
+  background: rgba(230, 181, 116, .055);
+  font-size: 12.5px; line-height: 1.85; color: #9db0b2;
+}
+.platform-note a { color: var(--gold-bright); border-bottom: 1px solid rgba(230, 181, 116, .35); }
+.platform-note a:hover { border-color: var(--gold-bright); color: #fff0d6; }
 .check-list { margin-top: 34px; display: grid; gap: 0; border-top: 1px solid var(--line); }
 .check-list li { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.85; }
 .check-list b { color: var(--gold); font-weight: 500; letter-spacing: .06em; }

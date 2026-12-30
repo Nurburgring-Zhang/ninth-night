@@ -1,0 +1,29 @@
+{
+  "title": "第九夜：长廊突围",
+  "desc": "《第九夜》轻量试玩：自动开火、走位闪避，用火箭炸开木箱，击倒海盗首领黑帆。",
+  "category": "action",
+  "tags": ["Action", "Shooter", "Arcade"],
+  "howto": [
+    "拖动或 WASD 移动，自动瞄准开火",
+    "点闪避或按空格穿过弹幕",
+    "点火箭或按 E 炸开木箱与敌群",
+    "撑过三波海盗，击倒首领黑帆即可过关"
+  ],
+  "hint": "拖动走位，自动开火",
+  "inputs": ["tap", "drag", "keyboard", "mouse"],
+  "platforms": ["mobile", "desktop"],
+  "orientation": "any",
+  "cover": "cover.webp",
+  "poster": "#07141c",
+  "mark": "🌙",
+  "ai": true,
+  "takeover": "fresh",
+  "devModel": "deepseek-v4-flash",
+  "modelCredits": [
+    {
+      "model": "deepseek-v4-flash",
+      "role": "original",
+      "work": "Design, code, canvas art, synthesized sound and bilingual copy for this TapTap Play slice"
+    }
+  ]
+}
