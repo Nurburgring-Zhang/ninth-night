@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-30T21:25:24.154Z",
+  "startedAt": "2026-12-31T05:50:39.376Z",
   "urls": {
     "landing": "https://nurburgring-zhang.github.io/ninth-night/",
     "play": "https://nurburgring-zhang.github.io/ninth-night/play/",
@@ -12,13 +12,13 @@
       "ok": true,
       "detail": {
         "status": 200,
-        "loadMs": 4151
+        "loadMs": 8480
       }
     },
     {
       "name": "landing-title",
       "ok": true,
-      "detail": "第九夜 · NINTH NIGHT R17 — 在线游玩"
+      "detail": "第九夜 · NINTH NIGHT R19 — 在线游玩"
     },
     {
       "name": "landing-main-images-loaded",
@@ -37,15 +37,31 @@
           "ok": true
         },
         {
-          "src": "assets/img/04-wood-destruction.jpg",
+          "src": "assets/img/04-rocket-explosion.jpg",
           "ok": true
         },
         {
-          "src": "assets/img/05-rocket-explosion.jpg",
+          "src": "assets/img/05-aftermath.jpg",
           "ok": true
         },
         {
-          "src": "assets/img/06-aftermath.jpg",
+          "src": "assets/img/06-garden-path.jpg",
+          "ok": true
+        },
+        {
+          "src": "assets/img/07-tide-harp.jpg",
+          "ok": true
+        },
+        {
+          "src": "assets/img/08-peacock.jpg",
+          "ok": true
+        },
+        {
+          "src": "assets/img/09-citadel-estuary.jpg",
+          "ok": true
+        },
+        {
+          "src": "assets/img/06-garden-path.jpg",
           "ok": true
         }
       ]
@@ -82,16 +98,16 @@
       "ok": true,
       "detail": {
         "status": 200,
-        "domMs": 31363
+        "domMs": 120589
       }
     },
     {
       "name": "play-home-visible-original-build",
       "ok": true,
       "detail": {
-        "homeMs": 31394,
+        "homeMs": 120607,
         "homeState": {
-          "title": "第九夜 · NINTH NIGHT R17",
+          "title": "第九夜 · NINTH NIGHT R19",
           "lab": "undefined",
           "suites": 10,
           "paintings": 600,
@@ -104,7 +120,11 @@
             "collection",
             "archive",
             "citadel",
-            "settings"
+            "settings",
+            "reportLaunch"
+          ],
+          "auditEntry": [
+            "R19　开发审计"
           ]
         }
       }
@@ -113,8 +133,8 @@
       "name": "play-entered-first-floor-online",
       "ok": true,
       "detail": {
-        "enterMs": 51783,
-        "totalMs": 83717,
+        "enterMs": 116792,
+        "totalMs": 237985,
         "game": {
           "hudVisible": true,
           "hall": "青铜车马馆",
@@ -149,7 +169,7 @@
       "ok": true,
       "detail": {
         "frameInfo": {
-          "src": "https://games.tap.dev/u-89fzshy7b7/11b8c04ca24db8f12ba1/?lang=en&_xd_input=1",
+          "src": "https://games.tap.dev/u-89fzshy7b7/645fa06799d57720a09a/?lang=en&_xd_input=1",
           "sandbox": "allow-scripts"
         },
         "frameState": {
@@ -168,11 +188,11 @@
     }
   ],
   "play": {
-    "homeMs": 31394,
-    "enterMs": 51783,
-    "totalMs": 83717,
+    "homeMs": 120607,
+    "enterMs": 116792,
+    "totalMs": 237985,
     "homeState": {
-      "title": "第九夜 · NINTH NIGHT R17",
+      "title": "第九夜 · NINTH NIGHT R19",
       "lab": "undefined",
       "suites": 10,
       "paintings": 600,
@@ -185,7 +205,11 @@
         "collection",
         "archive",
         "citadel",
-        "settings"
+        "settings",
+        "reportLaunch"
+      ],
+      "auditEntry": [
+        "R19　开发审计"
       ]
     },
     "game": {
@@ -210,7 +234,7 @@
   "taptap": {
     "title": "TapTap Play · Tap Into Great Games",
     "frameInfo": {
-      "src": "https://games.tap.dev/u-89fzshy7b7/11b8c04ca24db8f12ba1/?lang=en&_xd_input=1",
+      "src": "https://games.tap.dev/u-89fzshy7b7/645fa06799d57720a09a/?lang=en&_xd_input=1",
       "sandbox": "allow-scripts"
     },
     "frameState": {
@@ -227,7 +251,7 @@
     },
     "pageErrors": []
   },
-  "finishedAt": "2026-12-30T21:27:01.870Z",
+  "finishedAt": "2026-12-31T05:54:54.340Z",
   "passed": 13,
   "total": 13
 }

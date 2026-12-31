@@ -410,7 +410,17 @@ OUT=release/NinthNight-R19.html node tests/verify.mjs
 | R18/R19 外景观景 | 同一 R19 测试构建中从主菜单进入「城堡全景」→「入园」，依次切换至 14 处观景位并保存「花径晨露」「潮汐竖琴」「孔雀开屏」「溯源」等截图；无页面异常 |
 | TapTap Play 轻量版 | 更新后的切片 `live`，快照 `645fa06799d57720a09a`，平台检查 `passed`，7 文件 / 166,140 字节；本地真实沙盒两轮 Demo 约 19 秒、17.5 秒获胜并重开，人类接管/拖动/火箭/结算/再战实测通过，无页面异常；`quality --quick` 退出码 0，`consider = 0`，`demoCheck` 4 met / 0 attention；仅剩官方 Starter 同复现的宿主 `serviceWorker` 报错。本轮没有把 R19 的完整 3D 外景移植为 2D 切片内容。证据：[`evidence/taptap-play-quality.json`](evidence/taptap-play-quality.json)、[`evidence/taptap-play-publish.json`](evidence/taptap-play-publish.json) |
 
-<!-- LIVE_VERIFY_R19 -->
+### 公网更新后复验（2026-12-31）
+
+部署完成后由独立脚本 `research/verify-live.mjs`（不随仓库分发，使用 Playwright Firefox 无头）对公网实际页面复测，**13/13 项通过**，机器可读记录与截图见 [`evidence/live-verification.json`](evidence/live-verification.json)、[`evidence/live-landing.jpg`](evidence/live-landing.jpg)、[`evidence/live-play-home.jpg`](evidence/live-play-home.jpg)、[`evidence/live-play-ingame.jpg`](evidence/live-play-ingame.jpg)、[`evidence/live-taptap-play.jpg`](evidence/live-taptap-play.jpg)。
+
+| 目标 | 公网实测 |
+| --- | --- |
+| GitHub Pages 体验页 | HTTP 200，标题「第九夜 · NINTH NIGHT R19 — 在线游玩」；**10 张**实机/外景图片全部加载成功；4 个 `/play/` 内链、3 个 TapTap Play 链接、`#garden` 花径新景区块、`assets/combat.mp4` 视频源均存在；1440×900 无横向溢出；控制台错误 0 |
+| 公网在线完整版 `/play/` | HTTP 200；运行的是 R19 附件原版（`window.lab === undefined`、10 套配乐、600 幅画作）；导航后约 **120.6 秒**出现标题菜单，标题为「第九夜 · NINTH NIGHT R19」，菜单识别到「R19　开发审计」入口；点击设置→选画质档 1/渲染比例 1→开始→进入后约 **116.8 秒**进入第一层（全程约 **238.0 秒**）；HUD 显示「青铜车马馆 / 击败黑帆 · 41 区 / Lv.1 1 / K-18 卡宾枪」，WebGL 上下文未丢失，页面异常 0 |
+| TapTap Play 公网页 | HTTP 200；实际运行中的沙盒 iframe 地址为 `https://games.tap.dev/u-89fzshy7b7/645fa06799d57720a09a/?lang=en&_xd_input=1`（正是本次更新快照）；iframe 内 `Ninth Night: Gallery Breakout` 正在自动运行，`Wave 1 / 4`、`Score 100`，Canvas 798×766；页面卡片简介已显示 R19 轻量试玩新版本文案 |
+
+说明：公网完整版首次载入耗时明显长于本地（R19 含 471 MB 单文件与大量首层预热）；上述 120.6 秒与 116.8 秒来自本次测试网络环境，不代表其他地区、设备或后续访问的速度。复验时采用的是 Firefox；未在 Chromium 中完成同样的公网全流程。
 
 ### 必须在交付时说明的限制
 

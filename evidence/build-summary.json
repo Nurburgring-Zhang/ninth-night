@@ -86,5 +86,24 @@
     "3 shader-reflection tests not passed on Windows",
     "Full offline19.py Chromium test not executed in this verification",
     "No full nine-floor manual playthrough or real-hardware FPS test"
-  ]
+  ],
+  "liveVerification": {
+    "completedAt": "2026-12-31T05:54:54.340Z",
+    "passed": 13,
+    "total": 13,
+    "browser": "Playwright Firefox headless",
+    "landingHttpStatus": 200,
+    "landingMainImagesLoaded": 10,
+    "playHttpStatus": 200,
+    "playHomeMs": 120607,
+    "playEnterFirstFloorMs": 116792,
+    "playTotalMs": 237985,
+    "gameHud": "青铜车马馆 / 击败黑帆 · 41 区 / Lv.1 1 / K-18 卡宾枪",
+    "webglContextLost": false,
+    "pageErrors": 0,
+    "taptapEmbeddedSnapshot": "645fa06799d57720a09a",
+    "taptapFrameWave": "Wave 1 / 4",
+    "taptapFrameScore": 100,
+    "evidence": "evidence/live-verification.json"
+  }
 }
