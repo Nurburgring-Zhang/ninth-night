@@ -62,7 +62,7 @@ export function rackHud(session,mobile){
   hint.hidden=!!hit||!r||a.t>until||!!a.near||a.stagger>.18||a.aim>.4
   if(!hint.hidden){
    const angle=s.p.yaw-Math.atan2(s.p.x-r.x,s.p.z-r.z),turn=Math.atan2(Math.sin(angle),Math.cos(angle))
-   const txt=(Math.abs(turn)<.19?'↑':turn>0?'↗':'↖')+'  武器架 0'+(r.rack+1)+'　抬头瞄准架上装备'
+   const txt=(Math.abs(turn)<.19?'↑':turn>0?'↗':'↖')+(!mobile&&innerHeight<=240?' 武器架 · 抬枪瞄准':'  武器架 0'+(r.rack+1)+'　抬头瞄准架上装备')
    if(hint.textContent!==txt)hint.textContent=txt
   }
   if(!hit){last='';return false}

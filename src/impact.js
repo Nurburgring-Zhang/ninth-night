@@ -1,3 +1,4 @@
+import {attackResponse} from './attack19.js'
 import {debris} from './fracture.js'
 import {preserveAlpha} from './contact.js'
 import * as T from 'three'
@@ -43,7 +44,13 @@ function sprites(scene,capacity){
     vec3 v=mat3(modelViewMatrix)*speed;
     vec2 axis=vec2(cos(params.w),sin(params.w));
     vec2 size=vec2(params.z);
-    if(params.x>.5&&params.x<1.5){
+    if(params.x>3.5){
+     vec2 path=v.xy-eye.xy*v.z/min(-.05,eye.z);
+     float d=length(path);
+     if(d>.0001)axis=path/d;
+     size.y=max(.0054,-eye.z*.00155);
+     size.x=max(1.6*size.y,params.z*min(d,1.));
+    }else if(params.x>.5&&params.x<1.5){
      vec2 velocity=v.xy-eye.xy*v.z/min(-.05,eye.z);
      float dist=length(velocity);
      if(dist>.001)axis=velocity/dist;
@@ -62,7 +69,11 @@ function sprites(scene,capacity){
     vec3 c=rgba.rgb;
     float a=rgba.a,r=dot(q,q);
     if(r>=1.)discard;
-    if(mode.x<.5){
+    if(mode.x>3.5){
+     float edge=1.-smoothstep(.04,1.,r);
+     a*=edge*(.58+.38*q.x);
+     c*=.38+1.9*exp(-11.*q.y*q.y);
+    }else if(mode.x<.5){
      vec2 uv=q*2.7+mode.y*8.;
      float n=mist(uv)+.47*mist(uv*2.61)+.21*mist(uv*5.33);
      a*=smoothstep(.02,.86,(1.-r)*n)*(1.-r);
@@ -81,7 +92,9 @@ function sprites(scene,capacity){
      float radius=sqrt(r)/(1.+1.32*vents);
      float gas=1.-smoothstep(.07,.49,radius+.23*(.8-n));
      float core=exp(-36.*r);
-     c*=vec3(1.,.33+.38*core,.043+.29*core);
+     float jet=pow(max(0.,cos(5.*angle+2.*n)),12.)*(1.-r);
+     gas+=jet*.46;
+     c*=vec3(1.,.32+.57*core,.039+.55*core);
      a*=(1.-r)*(.073+.72*gas+.19*core);
     }
     gl_FragColor=vec4(c,a);
@@ -102,7 +115,9 @@ function sprites(scene,capacity){
    if(s.life<=0)continue
    const {p,v,type,color}=s,age=1-s.life/s.total
    let w=s.width,a=s.opacity,rotation=s.spin
-   if(type===0){
+   if(type===4){
+    a*=(1-age)**1.7;w*=1-.45*age
+   }else if(type===0){
     a*=(1-age)**1.63
     w*=.32+.93*Math.sqrt(age)
     rotation+=age*.19
@@ -115,7 +130,7 @@ function sprites(scene,capacity){
     if(type===2)rotation+=age*11
     a*=1-age**2
    }
-   p.addScaledVector(v,dt)
+   if(type!==4)p.addScaledVector(v,dt)
    if(p.y<0&&type!==0&&type!==3){
     p.y=.003;v.y=Math.abs(v.y)*.32;v.x*=.61;v.z*=.61
    }
@@ -124,7 +139,9 @@ function sprites(scene,capacity){
    s.life-=dt
   }
   mesh.visible=n>0;g.instanceCount=n
-  if(n)for(const a of [centre,speed,params,rgb])a.needsUpdate=true
+  if(n)for(const a of [centre,speed,params,rgb]){
+   a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true
+  }
  }
  function reset(){for(const p of list)p.life=0;mesh.visible=false;g.instanceCount=0}
  return {emit,update,reset}
@@ -273,9 +290,10 @@ function shapeOf(event,kind,name){
  if(/纸|书|票|信|册|卷|谱|页/.test(name))return 'paper'
  return kind
 }
-export function impactCloud(scene,world,f){
+export function impactCloud(scene,world,f,soundAt){
  const probe=surfaceProbe(scene,world,f),mark=marks(scene),pool=sprites(scene,320)
  const pieces=debris(scene,world,rand)
+ const attacks=attackResponse(scene,pool,rand,soundAt)
  const reflected=new T.Vector3()
  const direct={point:new T.Vector3(),normal:new T.Vector3(),out:new T.Vector3()}
  const objects=world?.solids&&f<=9?dynamicObjects(scene,world,f,(event)=>hit(event),mark.clear):null
@@ -304,6 +322,8 @@ export function impactCloud(scene,world,f){
   // Collapsing a bench may free dozens of small fittings in one step.
   // Each keeps structural pieces. Emit dust once for the parent only.
   if(event.cascade)return {point,kind,name,shape,broken}
+  attacks.contact(event,point)
+  attacks.strike(point,kind==='metal',shape==='lamp'&&broken)
   if(kind!=='body')pieces.burst(point,normal,out,shape,broken,object)
   reflected.copy(out).negate().reflect(normal)
   const steel=kind==='metal',soft=kind==='cloth'||kind==='body'
@@ -328,9 +348,11 @@ export function impactCloud(scene,world,f){
   }
   return {point,kind,name,shape,broken}
  }
- const stats=()=>({...pieces.stats,wreckage:pieces.heap?{...pieces.heap.stats,byShape:{...pieces.heap.stats.byShape}}:null,byShape:{...pieces.stats.byShape},impacts,marks:mark.count(),sparks:ignitions})
+ const stats=()=>({...pieces.stats,attacks:{...attacks.stats},wreckage:pieces.heap?{...pieces.heap.stats,byShape:{...pieces.heap.stats.byShape}}:null,byShape:{...pieces.stats.byShape},impacts,marks:mark.count(),sparks:ignitions})
  scene.userData.impactStats=stats
- return {hit,stats,draw(dt,height,p,t){objects?.tick(dt,p,t);pool.update(dt);pieces.update(dt,p)}}
+ return {hit,stats,tracer:attacks.tracer,actorHit:attacks.actorHit,draw(dt,height,p,t,s,camera,muzzle,handCamera,reflex){
+  objects?.tick(dt,p,t);attacks.draw(dt,t,s,camera,muzzle,handCamera,reflex);pool.update(dt);pieces.update(dt,p)
+ }}
 }
 export function muzzleCloud(hands){
  const pool=sprites(hands,48),tip=new T.Vector3(),offset=new T.Vector3(),orientation=new T.Quaternion()
@@ -338,12 +360,19 @@ export function muzzleCloud(hands){
  function pop(id){pending=id;heat=Math.min(1,heat+.16)}
  function draw(dt,gun,aim=0,sx=0,sy=0){
   if(pending>=0){
-   const id=pending,scale=[1,.68,1.34,.76][id]*(1+.12*rand())
+   const id=pending,heavy=!!gun.userData.heavy,scale=(heavy?1.29:[1,.68,1.34,.76][id])*(1+.12*rand())
    pending=-1
    const socket=gun.userData.muzzle
    socket.getWorldPosition(tip);socket.getWorldQuaternion(orientation)
    tip.add(offset.set(0,0,-.034).applyQuaternion(orientation))
-   const flare=pool.emit(tip,3,fire,.043,.313*scale,1-.31*aim)
+   const flare=pool.emit(tip,3,fire,id===2||heavy?.054:.043,.313*scale,1-.31*aim)
+   // Short lateral jets leave the actual muzzle socket. Bright, fine
+   // ejecta separate the flash from the slower gases, even while aiming.
+   const count=heavy?8:id===2?7:id===1?2:4
+   for(let i=0;i<count;i++){
+    const q=pool.emit(tip,1,hot,.055+.019*rand(),.0038+.0014*rand(),.69-.29*aim)
+    q.v.set(rand()*.85,rand()*.84,-2.2+rand()*.94).multiplyScalar(scale).applyQuaternion(orientation)
+   }
    flare.v.set(0,0,-1.35).applyQuaternion(orientation)
    for(let i=0;i<4;i++){
     const q=pool.emit(tip,0,smoke,.34+.18*heat+.1*rand(),(.177+.04*rand())*scale,(.113+.052*heat)*(1-.43*aim))

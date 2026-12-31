@@ -1,9 +1,10 @@
+import {pageBounds,prime} from './ballisticSurface.js'
 import {addFittings} from './fittings16.js'
 // Geometry which used to be built the first time a player spun into a doorway.
 // No DOM, lighting or WebGL state is transferred to a worker.
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {fillet} from './surfaces.js'
+import {fillet,framePatina,contactShade} from './surfaces.js'
 import {furnishingStand} from './fittings.js'
 import {catalog} from './catalog.js'
 import {surface} from './propsWorkshop.js'
@@ -48,19 +49,42 @@ export function frameGeometry(w,h){
   box(j*(w/2+t),0,.008,d,h+t*2+.02,.043,c)
   box(0,j*(h/2+t),.008,w+2*t+.02,d,.043,c)
  }
- return mergeGeometries(pieces)
+ // Scalloped gilt shell with six curved petals cut into each mitre.
+ // One indexed corner rosette is reused, preserving the existing frame
+ // collision mesh, material slots and draw-call count.
+ const petal=new T.SphereGeometry(1,12,6),pos=petal.attributes.position
+ for(let i=0;i<pos.count;i++){
+  const x=pos.getX(i),y=pos.getY(i),v=.035+.008*Math.cos(Math.atan2(y,x)*6)
+  pos.setXYZ(i,x*v,y*v,pos.getZ(i)*.014)
+ }
+ petal.computeVertexNormals()
+ for(const a of [-1,1])for(const b of [-1,1]){
+  const g=petal.clone().translate(a*(w*.5+.046),b*(h*.5+.046),.032)
+  const colors=new Float32Array(3*pos.count)
+  for(let j=0;j<pos.count;j++){
+   const k=.8+.22*pos.getZ(j)/.014
+   colors[3*j]=.86*k;colors[3*j+1]=.47*k;colors[3*j+2]=.16*k
+  }
+  g.setAttribute('color',new T.BufferAttribute(colors,3));pieces.push(g)
+ }
+ const g=mergeGeometries(pieces)
+ return contactShade(g,48)
 }
 export function frameMesh(packet,w,h){
- return new T.Mesh(packet?unpackGeometry(packet):frameGeometry(w,h),
-  new T.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:.18}))
+ const m=new T.Mesh(packet?unpackGeometry(packet):frameGeometry(w,h),
+  framePatina(new T.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:.18})))
+ m.receiveShadow=true
+ return m
 }
-function packGeometry(g,transfer){
+function packGeometry(g,transfer,prepareShots=true){
  if(!g.boundingSphere)g.computeBoundingSphere()
  if(!g.boundingBox)g.computeBoundingBox()
  const attrs=Object.entries(g.attributes).map(([k,a])=>[k,a.array,a.itemSize,a.normalized])
  for(const [,array] of attrs)transfer.push(array.buffer)
  transfer.push(g.index.array.buffer)
- return {attrs,index:g.index.array,userData:g.userData,
+ const shots=prepareShots&&g.index.count>=192?pageBounds(g):null
+ if(shots)transfer.push(shots.buffer)
+ return {shots,attrs,index:g.index.array,userData:g.userData,
   sphere:[...g.boundingSphere.center.toArray(),g.boundingSphere.radius],box:[...g.boundingBox.min.toArray(),...g.boundingBox.max.toArray()]}
 }
 export function unpackGeometry(q){
@@ -68,6 +92,7 @@ export function unpackGeometry(q){
  for(const [k,a,n,norm] of q.attrs)g.setAttribute(k,new T.BufferAttribute(a,n,norm))
  g.setIndex(new T.BufferAttribute(q.index,1))
  g.userData=q.userData
+ prime(g,q.shots)
  g.boundingSphere=new T.Sphere(new T.Vector3().fromArray(q.sphere),q.sphere[3])
  g.boundingBox=new T.Box3(new T.Vector3().fromArray(q.box),new T.Vector3().fromArray(q.box,3))
  return g
@@ -108,7 +133,7 @@ export function unpackBarriers(r,parts,mats,exclusive){
  }
 }
 export function packBench(root,transfer){
- const g=root.children[0].geometry,q=packGeometry(g,transfer)
+ const g=root.children[0].geometry,q=packGeometry(g,transfer,false)
  return {...q,pieces:g.userData.pieces,inventory:root.userData.inventory,name:root.name}
 }
 export function unpackBench(q){

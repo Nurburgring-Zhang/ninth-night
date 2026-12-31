@@ -27,17 +27,19 @@ export function pacing(gl){
 }
 // Pace the export separately. A 16-tile photo must not enqueue sixteen
 // frames of command buffers, shadow maps and canvas copies on one tick.
-export async function finishTile(gl,wait,cancelled){
+export async function finishTile(gl,wait,cancelled,timeout=90000){
  if(!gl.fenceSync||!gl.clientWaitSync)return
  const fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
  if(!fence)return
  try{
+  const start=performance.now()
   gl.flush()
   for(;;){
    const result=gl.clientWaitSync(fence,0,0)
    if(result===gl.WAIT_FAILED||gl.isContextLost())throw Error('图形设备连接中断')
    if(result!==gl.TIMEOUT_EXPIRED)break
    if(cancelled?.())throw Error('已取消')
+   if(performance.now()-start>=timeout)throw Error('图形处理超时，请关闭其他占用显存的应用后重试')
    await wait()
   }
  }finally{gl.deleteSync(fence)}

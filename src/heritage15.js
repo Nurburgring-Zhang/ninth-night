@@ -1,3 +1,4 @@
+import {gilding} from './chisel19.js'
 import * as T from 'three'
 
 
@@ -101,6 +102,7 @@ const displayGLSL=`
  }
 `
 function stoneShader(uniforms,inside=false){
+ if(!inside)gilding(uniforms)
  return new T.ShaderMaterial({
   uniforms,side:T.DoubleSide,
   vertexShader:`
@@ -123,7 +125,7 @@ function stoneShader(uniforms,inside=false){
     float l=.66+.31*abs(n.y)+.09*n.x+.07*n.z;
     outputRGB(paint.rgb*(paint.a<5.5?1.:l));
    }`:`
-   uniform sampler2D atlas,brick,normalMap,arm;
+   uniform sampler2D atlas,brick,normalMap,arm,relief19;
    uniform float photogram;
    uniform float cut,storm,rain;uniform vec3 frameOffset;uniform float noon;
    varying vec3 world;
@@ -176,13 +178,62 @@ function stoneShader(uniforms,inside=false){
     light=light*(1.-.19*rain)+vec3(.58,.75,1.1)*storm;
     float foot=1.-smoothstep(-13.,20.,p.y);
     light*=1.-.26*foot;
+    if(k<.5){
+      float tide=1.-smoothstep(-12.92,-8.15,p.y+2.2*(weather-.5)+fleck);
+      float trail=texture2D(atlas,uv*vec2(.293,.031)).b;
+      float wash=smoothstep(.43,.82,.52*trail+.39*weather+.12*fleck);
+      albedo*=mix(vec3(1.),vec3(.68,.72,.63),wash*(.41+.38*foot));
+      albedo=mix(albedo,albedo*vec3(.34,.54,.58),tide);
+      float ledge=mod(p.y,6.4);
+      float cavity=smoothstep(5.31,6.39,ledge)*step(.0,p.y)*step(p.y,57.6);
+      light*=1.-.21*cavity;
+    }
     float rim=pow(max(0.,1.-abs(dot(n,view))),3.);
     vec3 col=albedo*light*relief+vec3(.18,.24,.28)*(wet*(polish+weather)+.21*rim);
     if(k>3.5&&k<5.5){
       col=paint.rgb;
-      if(k<4.5)col*=.87+.11*sin(p.y*3.)+.14*tex.a+.13*weather;
+      if(k<4.5){
+       // Daylight on the leaded panes is view dependent. Warm rooms retain
+       // their lamp colour at dusk while clear panes pick up the sky.
+       vec3 ray=reflect(-view,n);
+       float direct=smoothstep(.35,.68,paint.r);
+       float up=smoothstep(-.41,.33,ray.y+.14*(weather-.52));
+       float fresnel=.21+.66*rim;
+       vec3 sky=mix(vec3(.087,.173,.194),vec3(.597,.745,.821),up)*(.38+.62*noon);
+       vec2 cell=vec2(uv.x*.85+uv.y,uv.x*.85-uv.y);
+       vec2 span=fwidth(cell);
+       vec2 lead=1.-smoothstep(vec2(.013),vec2(.036)+span,abs(fract(cell)-.5));
+       float lattice=max(lead.x,lead.y)*(1.-smoothstep(.11,.58,max(span.x,span.y)));
+       float pleat=.07*cos(uv.x*7.25+weather*2.)*(1.-smoothstep(.14,.94,span.x));
+       vec3 room=paint.rgb*(.78+.14*weather+.05*tex.a+pleat);
+       col=mix(room,sky,fresnel*(1.-.56*direct)+.14*(1.-direct));
+       col*=1.-.44*lattice;
+       col+=vec3(1.,.84,.59)*.36*pow(max(0.,dot(ray,moon)),81.)*noon;
+       col+=storm*vec3(.27,.41,.67);
+      }
     }
-    if(k>6.5)col=paint.rgb*(.94+.15*n.y+.19*dot(n,moon))*(.8+.41*fleck);
+    if(k>27.5&&k<31.5){
+      // Relief remains locked to bay axes. Pilasters, eaves, medallions
+      // and the gold brocade have distinct repeat scales and cut depths.
+      float side=abs(n.x)>abs(n.z)?p.z:p.x;
+      vec3 tangent=abs(n.x)>abs(n.z)?vec3(0.,0.,1.):vec3(1.,0.,0.);
+      vec2 design=vec2(side,uv.y);
+      if(k<28.5)design=vec2(side+.5,uv.y*.59);
+      else if(k<29.5)design=vec2(side*1.25,(mod(uv.y+.91,6.4)-.28)/.299);
+      else if(k<30.5)design=vec2(side+.5,mod(uv.y+7.035,14.07)-6.535);
+      else design=vec2(side*.61,uv.y*.67);
+      vec4 stamp=texture2D(relief19,design);
+      vec3 bevel=normalize(n+(stamp.r-.5)*tangent*1.48+vec3(0.,(stamp.g-.5)*1.48,0.));
+      float occlusion=.17+stamp.b*1.03;
+      float gilt=stamp.a*(k>30.5?.75:.51);
+      vec3 pigment=mix(paint.rgb,vec3(.92,.664,.241),gilt);
+      vec3 sky=vec3(.36,.457,.575)*(.92+.23*bevel.y);
+      vec3 l=vec3(.83,.76,.618)*max(0.,dot(bevel,moon));
+      vec3 shade=mix(sky*.59,sky+l,.39+.61*noon)+vec3(.11,.16,.172)*max(0.,dot(bevel,key));
+      float glint=pow(max(0.,dot(bevel,normalize(view+moon))),38.);
+      col=pigment*shade*occlusion*(.83+.29*fleck)+vec3(.86,.72,.41)*gilt*glint;
+      col*=1.-.17*rain+.52*storm;
+    }else if(k>6.5)col=paint.rgb*(.94+.15*n.y+.19*dot(n,moon))*(.8+.41*fleck);
     else if(k>5.5)col=paint.rgb*(.82+.23*tex.r)*(.69+.31*abs(n.y));
     float dist=distance(cameraPosition,world);
     float haze=1.-exp(-max(0.,dist-125.)*.0012);
@@ -242,10 +293,10 @@ function aperture(B,G,R,P,x,y,z,w,h,gothic,light,lux=1){
   a.push(P(x-r-d,y-d,z+v))
   return a
  }
- const tint=light?shade(R()<.2?0xffd590:0xff9d44,.73+R()*.52):shade(0x24333c,.55+R()*.63)
+ const tint=light?shade(R()<.2?0xffd590:0xff9d44,.73+R()*.52):shade(0x244050,.72+R()*.46)
  const glass=contour(0,.07)
- B.strip(glass,glass.map(()=>P(x,spring-.01,z+.07)),tint,light?GLASS:METAL)
- B.quad(P(x-r,y,z+.07),P(x+r,y,z+.07),P(x+r,spring,z+.07),P(x-r,spring,z+.07),tint,light?GLASS:METAL)
+ B.strip(glass,glass.map(()=>P(x,spring-.01,z+.07)),tint,GLASS)
+ B.quad(P(x-r,y,z+.07),P(x+r,y,z+.07),P(x+r,spring,z+.07),P(x-r,spring,z+.07),tint,GLASS)
  B.strip(glass,contour(rim*.67,.24),ink,METAL,0x4b4742)
  B.strip(contour(rim*.67,.24),contour(rim*1.25,.18),trim,METAL,granite)
  B.strip(contour(rim*1.25,.18),contour(rim*1.65,-.05),granite,METAL,ink)

@@ -1,22 +1,20 @@
 <div align="center">
 
-<img src="media/screenshots/01-title.jpg" alt="第九夜 · NINTH NIGHT R17 标题画面" width="100%">
+<img src="media/screenshots/01-title.jpg" alt="第九夜 · NINTH NIGHT R19 标题画面" width="100%">
 
 # 第九夜 · NINTH NIGHT
 
-### R17「九夜回响」— 单人第一人称战役 · 生存射击 · WebGL 2
+### R19 — 单人第一人称战役 · 生存射击 · WebGL 2
 
-九层海上孤堡，十首原创组曲，十五把可选枪械，一间真的会被打碎的展厅。
+九层海上孤堡，十四处花径与海堤。十首原创组曲，十五把可选枪械，一间真的会被打碎的展厅。
 
-[![在线游玩](https://img.shields.io/badge/PLAY%20ONLINE-GitHub%20Pages-e6b574?style=for-the-badge&labelColor=07141c)](https://nurburgring-zhang.github.io/ninth-night/)
-[![离线单文件](https://img.shields.io/badge/DOWNLOAD-471%20MB%20HTML-8fd8d2?style=for-the-badge&labelColor=07141c)](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v17.0.0-r17)
+[![在线游玩](https://img.shields.io/badge/PLAY%20ONLINE-R19-e6b574?style=for-the-badge&labelColor=07141c)](https://nurburgring-zhang.github.io/ninth-night/)
+[![离线单文件](https://img.shields.io/badge/DOWNLOAD-471%20MB%20HTML-8fd8d2?style=for-the-badge&labelColor=07141c)](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v19.0.0-r19)
 [![视频](https://img.shields.io/badge/WATCH-战斗与破坏-ef7b5a?style=for-the-badge&labelColor=07141c)](media/ninth-night-combat-destruction.mp4)
 
-[**进入在线体验页**](https://nurburgring-zhang.github.io/ninth-night/) · [**直接开始游戏**](https://nurburgring-zhang.github.io/ninth-night/play/) · [**下载离线 HTML**](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v17.0.0-r17) · [**观看战斗破坏视频**](media/ninth-night-combat-destruction.mp4)
+[**进入在线体验页**](https://nurburgring-zhang.github.io/ninth-night/) · [**直接开始游戏**](https://nurburgring-zhang.github.io/ninth-night/play/) · [**下载 R19 离线 HTML**](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v19.0.0-r19) · [**观看战斗破坏视频**](media/ninth-night-combat-destruction.mp4)
 
-<!-- TAPTAP_STATUS_START -->
-> **发布状态（2026-12-31）**：GitHub Pages 在线体验页、GitHub Release 离线单文件、[TapTap Play 轻量试玩版《第九夜：长廊突围》](https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout) 均已上线。TapTap Play 上架的是为本平台单独适配的轻量俯视射击试玩，**不是**下方 471 MB 完整 R17 单文件；完整版请使用 GitHub Pages 或离线下载。
-<!-- TAPTAP_STATUS_END -->
+> **当前发布**：GitHub Pages 在线版与 Release 离线版已更新到 **R19**（BUILD 19.00），R17 保留为[上一版 Release](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v17.0.0-r17)。[TapTap Play 轻量试玩版《第九夜：长廊突围》](https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout) 保持在线；它是独立的 2D 俯视切片，**不是** R19 完整版，也不包含 R18/R19 的花径与海堤外景。
 
 </div>
 
@@ -26,45 +24,49 @@
 
 | 入口 | 地址 | 说明 |
 | --- | --- | --- |
-| **在线体验页** | <https://nurburgring-zhang.github.io/ninth-night/> | 落地页：实机截图、战斗破坏视频、操作说明与下载 |
-| **在线直接游玩** | <https://nurburgring-zhang.github.io/ninth-night/play/> | 与附件逐字节一致的 R17 单文件，在浏览器中直接运行 |
-| **离线单文件** | [Releases · v17.0.0-r17](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v17.0.0-r17) | 下载 `NinthNight-R17.html`，断网双击即可游玩 |
-| **TapTap Play 试玩** | <https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout> | 《第九夜：长廊突围》— 单独的轻量俯视射击切片，约 162 KB，自动演示、触屏与键鼠可玩 |
+| **在线体验页** | <https://nurburgring-zhang.github.io/ninth-night/> | 落地页：R19 实机截图、花径与海堤外景、战斗破坏视频、操作说明与下载 |
+| **在线直接游玩 R19** | <https://nurburgring-zhang.github.io/ninth-night/play/> | 与 R19 附件逐字节一致的完整单文件，在浏览器中直接运行 |
+| **离线单文件 R19** | [Releases · v19.0.0-r19](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v19.0.0-r19) | 下载 `NinthNight-R19.html`，断网双击即可游玩 |
+| **上一版 R17** | [Releases · v17.0.0-r17](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v17.0.0-r17) | 旧版离线文件保留；在线入口已切换到 R19 |
+| **TapTap Play 试玩** | <https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout> | 《第九夜：长廊突围》— 约 162 KB 的轻量俯视射击切片，自动演示、触屏与键鼠可玩 |
 | **GitHub 仓库** | <https://github.com/Nurburgring-Zhang/ninth-night> | 源码、测试、站点、取证材料与构建说明 |
 
-> **关于首次加载**：发行版把代码、600 幅馆藏图像、模型、贴图与 10 套配乐全部封在一个 HTML 里，共 **471,134,023 字节（约 471 MB）**。在线版需要先下载完整文件；无论在线还是离线，载入都要读取整份文件并预热首层，请预留时间，不要在加载完成前关闭页面。推荐使用开启硬件加速的桌面浏览器、支持 WebGL 2 与独立显卡。游戏也内置触屏摇杆与按键，但大文件与高画质在手机上的实际表现取决于设备，本次未做真机性能验收。
+> **关于首次加载**：R19 把代码、600 幅馆藏图像、模型、贴图与 10 套配乐全部封在一个 HTML 里，共 **471,393,188 字节（约 471 MB）**。在线版需要先下载完整文件；R19 将预热带按字节量与主线程耗时分批，并在低内存或软件渲染环境限制首批房间数量，但首次载入仍可能需要较长时间，请预留时间并在加载完成前不要关闭页面。推荐使用开启硬件加速的桌面浏览器、支持 WebGL 2 与独立显卡。
 
 ### 版本与校验
 
 | 项目 | 值 |
 | --- | --- |
 | 项目名 | 第九夜（NINTH NIGHT） |
-| 版本 | R17「九夜回响」 / BUILD 17.00 |
-| 发行文件 | `NinthNight-R17.html` · 471,134,023 字节 |
-| SHA-256 | `235a03d640d32d0e4232bf3d96493c491e4b9f339d52de5941fe68f13037222b` |
-| 内嵌源码包 | `nn-project`（Base64 ZIP，1,058,921 字节，SHA-256 `be6efb54…5af5ee9`） |
-| 源码 / 文档 / 测试 | 324 个文件 |
+| 版本 | **R19** / BUILD 19.00（基线 R18「花径与海堤」） |
+| 发行文件 | `NinthNight-R19.html` · **471,393,188 字节** |
+| SHA-256 | `c9850d8f4a9204ffec71e1162725f8a0d3037bc6adf7c4b10fcf263f97e73c3f` |
+| 内嵌源码包 | `nn-project`（Base64 ZIP，1,153,316 字节，SHA-256 `087f8acee00068c338abd7f18d400c988d5d0d5de35d153fb9fe5b2c7973d9c7`） |
+| 源码 / 文档 / 测试 | 354 个文件（`src/` 147、`tests/` 153、`docs/` 35 及清单/工具/审计等） |
 | 可从发行文件恢复的开发资源 | 731 项（600 幅画作、图标、10 首配乐、模型与贴图流） |
+
+### 从 R17 到 R19：本次更新了什么
+
+- **R18「花径与海堤」**：在九层战役与「城堡全景」之外加入可游的城堡内庭、花径、海堤、岛岸、瀑布与山谷。新增 14 种花卉（单花直径 9–105 毫米，近景模板合计约 51,070 朵）、庭院 14 个陈设点与外海 30 座石座；所有新增景物与城堡共用岸线、地表高度与水体质感。九层室内也继续补充机械铭牌、釉面与金属高光、屏风铰链、织物缝边、书脊、盆景与花器细节，原有碰撞与破坏流程继续生效。
+- **R19 启动与穿门**：把室外、角色与武器等预热工作分批提交，按字节量与主线程耗时切片；低内存/软件渲染环境限制首批房间数量与贴图数量；穿门前后优先预取两端房间与即将进入的可见空间，反向返回时优先复用缓存；不通过自动降低贴图来掩盖显存压力。
+- **R19 画面与反馈**：题匾加入九种楼层题字、金属饰边、双侧花押与印章；挂画背板、角花与镶边合入原画框网格；按物体类型补充局部遮蔽、方向深度、原始法线与材质响应；开火点跟随武器骨骼，并限制贴墙时把光源放到墙后。主菜单新增「R19 开发审计」入口，可直接在游戏内查看各项验收目标、实测结果与仍待验证的部分。
+- **R19 已知开放项**：`audit19.json` 明确把同一块独立显卡上的三次冷启动/穿门急转、超过 50 ms 的长帧排查，以及暗部层次、远景陈设延迟、雨夜逆光、攻击特效叠加与 8K 导出留给下一轮；本仓库不把这些项目宣称为已验收完成。
 
 ### TapTap Play 上架的是哪一版？
 
-TapTap Play 的创作分发规则要求游戏在受限沙盒里自动运行一段演示、点一下交给玩家、首屏轻量，并对单文件与整包体积设有限制（单文件 8 MB、整包 32 MB）。附件是一个 471 MB 的单文件 WebGL2 战役，既超过上传限制，也没有平台所需的 `feed` 适配、自动演示与沙盒存档，因此**不能把附件直接改名上传**。
-
-已上线的 [《第九夜：长廊突围》](https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout) 是同一世界观下**独立编写的 TapTap Play 轻量试玩切片**：
+TapTap Play 的信息流游戏运行在受限沙盒中，要求自动演示、点按接管、状态心跳、平台存储，并限制单文件不超过 8 MB、整包不超过 32 MB。R19 附件为 471 MB 的完整单文件，不能直接上传到该平台；上线的 [《第九夜：长廊突围》](https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout) 是同一世界观下独立编写的轻量 2D 俯视射击切片，本轮未移植 R18/R19 新内容：
 
 - 单房间俯视射击：自动瞄准开火，拖动 / `WASD` 走位，`Space` 或「闪避」穿过弹幕，`E` 或「火箭」引爆木箱与敌群。
-- 三波海盗 + 首领「黑帆」，击倒黑帆即过关；木箱可被双方火力打碎并掉落生命或火箭补给；胜利 / 失败后可立即重开，最佳战果通过平台存储保存。
-- 在信息流里进入后立即自动演示：约 17 秒完成一轮并自动重开；玩家点按接管时开启一轮全新的可玩对局，约 1 秒内可操作。
-- 代码、绘制和音效全部为本切片重新实现，共 7 个文件、161,739 字节；首次传输估算约 59.7 KB，不加载 R17 的 471 MB 素材，也不使用外部 CDN。
-- 完整 R17 的九层战役、15 把枪、3D 场景与 600 幅馆藏图像没有被移植进这个切片；要玩完整版请走上面的 GitHub Pages / Release。
-
-适配版源码与平台说明见 [`taptap-play/README.md`](taptap-play/README.md)，本地预检与自检摘要见 [`evidence/taptap-play-quality.json`](evidence/taptap-play-quality.json)，上线回执见 [`evidence/taptap-play-publish.json`](evidence/taptap-play-publish.json)。
+- 三波海盗 + 首领「黑帆」，击倒黑帆即过关；木箱可被双方火力打碎并掉落生命或火箭补给；胜利/失败后可立即重开，最佳战果经平台存储保存。
+- 信息流内自动演示约 17 秒完成一轮并自动重开；点按接管时开启一轮全新的可玩对局，约 1 秒内可操作。
+- 7 个文件、161,739 字节，首次传输估算约 59.7 KB，无外部 CDN；首次上线快照 `11b8c04ca24db8f12ba1`，当前仍为 `live`。
+- 适配版源码与平台说明见 [`taptap-play/README.md`](taptap-play/README.md)，自检摘要见 [`evidence/taptap-play-quality.json`](evidence/taptap-play-quality.json)，上线回执见 [`evidence/taptap-play-publish.json`](evidence/taptap-play-publish.json)。
 
 ---
 
 ## 游戏简介
 
-> 暴雨锁住海面，九层展馆在孤堡里次第亮起。你是林舟，循着失踪妹妹的呼救，穿过万国城的九夜回响。
+> 暴雨锁住海面，九层展馆在孤堡里次第亮起。你是林舟，循着失踪妹妹的呼救，穿过万国城的九夜回响——如今，长廊之外的花园与海堤也已开放。
 
 《第九夜》是一款可以离线运行的中文单人第一人称射击游戏。战场是一座名为**万国城**的海上博物馆：从「群像长廊」的古典雕塑与油画开始，一层层走过夜宴厅、工场、乐园、书院、剧场、总部、秘藏与寝宫，最后在天台登上救援直升机「海燕号」。
 
@@ -85,14 +87,23 @@ TapTap Play 的创作分发规则要求游戏在受限沙盒里自动运行一�
 | 09F | 众梦寝宫 | 僵尸王 | 九夜终焉 | 金属、哥特、交响、暗色电子 |
 | RF | 天台 · 撤离 | 登机撤离 | 海上破晓 | 登机后一次性播放的尾声 |
 
+### 花径与海堤 · 十四处观景
+
+主菜单进入「城堡全景」，模型加载后点「入园」。用 `[` `]` 或右侧「下一景」前后切换，`0` 或 `G` 返回全景；拖动旋转、滚轮缩放。十四处观景位依次为：
+
+**听泉亭 · 亭上听泉 · 玉璧莲座 · 白鹤亮翅 · 双耳青花尊 · 星轨 · 花径晨露 · 莲前春色 · 潮汐竖琴 · 孔雀开屏 · 逐浪金帆 · 海堤藏珍 · 瀑下听潮 · 溯源**
+
+在战役中，内庭的窗会看到同一座花园，外窗朝向岛岸与瀑布；天台撤离使用同一套空间坐标。另有九层室内题匾、挂画装裱、局部遮蔽与材质响应在 R19 中继续细化。
+
 ### 核心特色
 
 - **九层孤堡，一场完整的撤离**：每层 140 个编号分区，12 米见方的分区以宽拱、折角与交错门洞相连；击败首领后返回蓝色升降台，第九夜之后在天台靠近「海燕号」互动登机。
+- **十四处花园与山水观景**：从内庭花径、莲池玉璧、青铜竖琴到孔雀、瀑布、海堤石座与溯源河谷；14 种花卉按花茎、花径、花瓣与叶形分别建模，远景自动合并细节。
 - **十五把枪，四个槽位**：每个战斗楼层有三座蓝色悬挂武器架，按 `1–4` 把任意型号装入槽位。旧枪保留剩余弹药，同一把枪换位时弹匣与备弹一起移动。
 - **九位机制不同的首领**：连发、横移、护甲、折返、蓄力、增援、召唤……每一层都要求不同的走位与换弹时机。
 - **材质化的破坏系统**：木作、石材、金属、玻璃、陶瓷、纸张与织物有各自的碎裂表现；破片受重力、墙面反弹、堆叠与承重关系约束，可以继续打穿、翻越或踩上去。打碎灯具会让房间变暗。
 - **会观察与倾听的敌人**：守卫依赖视线与听觉，枪声、疾跑、换弹与玻璃碎裂都会被听见；失去目标后，他们会去你最后暴露的位置搜索。
-- **电影感记录仪与 8K 摄影**：`F6` 进入摄影模式，可单击对焦、拖动取景、滚轮变焦；设备允许时可分块输出 7680 × 4320 静帧。`F8` 显示实时帧时间、P95 与渲染负载。
+- **记录仪、摄影与审计**：`F6` 进入摄影模式，可单击对焦、拖动取景、滚轮变焦；`F8` 显示实时帧时间与渲染负载；主菜单「R19 开发审计」列出 24 项验收目标与实测记录。设备允许时可分块输出 7680 × 4320 静帧。
 - **十套原创器乐组曲**：每层一套，含探索、追击、首领战三个可循环乐段，共 48 kHz 立体声 MP3，随单文件离线提供；设置内可按层试听。
 
 #### 十五把枪械
@@ -109,13 +120,13 @@ TapTap Play 的创作分发规则要求游戏在受限沙盒里自动运行一�
 
 ## 实机画面
 
-以下画面均由 **R17 引擎实时渲染**，来自本次重建与取证运行（非概念图、非后期拼接）。点击体验页中的图片可放大查看。
+以下画面均由 **R19 引擎实时渲染**，来自本次重建与取证运行（非概念图、非后期拼接）。点击体验页中的图片可放大查看。
 
 ### 01 · 标题画面
 
-<img src="media/screenshots/01-title.jpg" alt="标题画面：暴雨与海浪中的海上孤堡，救援直升机掠过城堡上空" width="100%">
+<img src="media/screenshots/01-title.jpg" alt="R19 标题画面：暴雨与海浪中的海上孤堡，救援直升机掠过城堡上空，右下角有 R19 开发审计按钮" width="100%">
 
-*标题画面。菜单包含开始行动、九层藏品录、行动档案、城堡全景与游戏设置。*
+*R19 标题画面。菜单包含开始行动、九层藏品录、行动档案、城堡全景与游戏设置；右下角可直接打开「R19 开发审计」。*
 
 ### 02 · 第一层入口 · 青铜车马馆
 
@@ -129,29 +140,47 @@ TapTap Play 的创作分发规则要求游戏在受限沙盒里自动运行一�
 
 *举镜下的 K-18：准星中是海盗守卫，枪口焰在瞄准镜里亮起。首发射击命中胸口，守卫生命从 65 降到 31；HUD 生命值从 100 降到 93。*
 
-### 04 · 木质掩体被击碎
+### 04 · 火箭弹爆破
 
-<img src="media/screenshots/04-wood-destruction.jpg" alt="红色木柜被子弹击碎：木板倾斜飞出、木屑四散，地面落着弹壳" width="100%">
-
-*木质障碍在前几发子弹中先被打出弹孔，随后整块板件倾斜飞出。画面中可见飞散的木板、木屑、弹壳与枪口火星。*
-
-### 05 · 火箭弹爆破
-
-<img src="media/screenshots/05-rocket-explosion.jpg" alt="火箭弹在展厅中爆炸：橙黄色火球升腾，石雕与木板碎片被抛向空中" width="100%">
+<img src="media/screenshots/04-rocket-explosion.jpg" alt="火箭弹在展厅中爆炸：橙黄色火球升腾，石雕与木板碎片被抛向空中" width="100%">
 
 *一枚火箭弹直接命中木质掩体：爆炸冲击波同时掀翻木作、石雕、展柜与台面小件，屏幕边缘出现受击红晕。*
 
-### 06 · 余波
+### 05 · 余波
 
-<img src="media/screenshots/06-aftermath.jpg" alt="爆炸后的展厅：破碎的石雕基座、木框和散落板件堆在地板上" width="100%">
+<img src="media/screenshots/05-aftermath.jpg" alt="爆炸后的展厅：破碎的石雕基座、木框和散落板件堆在地板上" width="100%">
 
 *爆炸结束后，残骸留在地板上继续碰撞、滑动和堆叠。没有“一键清理”，也没有把布景换回完好状态。*
+
+### 06 · 花径晨露（R18 起新增观景位）
+
+<img src="media/screenshots/06-garden-path.jpg" alt="花径晨露：近景红色郁金香、羽扇豆与水仙，中景亭子与鹿形雕塑，背景为万国城拱窗" width="100%">
+
+*从「城堡全景 → 入园」进入的第 7 处观景位。近景模板按品种布置郁金香、羽扇豆与水仙，花园的同一片区域也会在战役内庭窗外出现。*
+
+### 07 · 潮汐竖琴
+
+<img src="media/screenshots/07-tide-harp.jpg" alt="潮汐竖琴：内庭水畔的青铜卷边竖琴、琴弦与弦柱，背景有树木、亭台与城堡拱窗" width="100%">
+
+*青铜卷边、琴弦、弦柱与青色釉面，位于内庭水畔。*
+
+### 08 · 孔雀开屏
+
+<img src="media/screenshots/08-peacock.jpg" alt="孔雀开屏：蓝绿色孔雀展开层层尾翎，立于海堤石座，背后是山崖瀑布与海面帆船" width="100%">
+
+*三层尾翎、眼斑、颈羽与冠羽；背景是山崖瀑布、海堤石座与帆船。*
+
+### 09 · 溯源
+
+<img src="media/screenshots/09-citadel-estuary.jpg" alt="溯源：从高山湖与河谷上方俯瞰万国城北侧，城堡建筑群、瀑布、青色水道与山体相连" width="100%">
+
+*从高山湖回望城堡北侧：岛屿、山谷、水体与建筑群共用同一片岸线与高度场。*
 
 ---
 
 ## 战斗与破坏视频
 
-[![战斗与破坏实机视频预览](media/combat-destruction-preview.gif)](media/ninth-night-combat-destruction.mp4)
+[![R19 战斗与破坏实机视频预览](media/combat-destruction-preview.gif)](media/ninth-night-combat-destruction.mp4)
 
 > **点击上方动图或右侧链接观看完整 MP4：** [`media/ninth-night-combat-destruction.mp4`](media/ninth-night-combat-destruction.mp4)  
 > 也可在 [在线体验页](https://nurburgring-zhang.github.io/ninth-night/#video) 直接播放。
@@ -159,11 +188,11 @@ TapTap Play 的创作分发规则要求游戏在受限沙盒里自动运行一�
 | 项目 | 实测值 |
 | --- | --- |
 | 时长 / 帧率 | 10.43 秒 · 30 fps · 313 帧 |
-| 分辨率 / 编码 | 1280 × 720 · H.264 High · AAC 音频 · MP4 |
-| 文件大小 | 11,392,155 字节（约 10.9 MiB） |
+| 分辨率 / 编码 | 1280 × 720 · H.264 · AAC 音频 · MP4 |
+| 文件大小 | 11,641,562 字节（约 11.1 MiB） |
 | 配乐 | 第一层原创组曲《铜像初醒》第二乐段节选，带淡入淡出 |
 | 渲染环境 | Firefox 无头模式（Playwright）；WebGL 报告为 ANGLE NVIDIA GeForce GTX 980 D3D11 |
-| 截图与视频来源 | R17 源码 + 原发行文件还原资源的测试构建（仅多出 `__TEST__` 调试钩子） |
+| 截图与视频来源 | R19 源码 + 从 R19 发行文件还原资源的测试构建（仅多出 `__TEST__` 调试钩子） |
 
 ### 视频里发生了什么
 
@@ -174,26 +203,25 @@ TapTap Play 的创作分发规则要求游戏在受限沙盒里自动运行一�
 | 0:03.5 | 第二发命中，守卫倒下，`击杀 = 1`，`命中 / 射击 = 2 / 2` |
 | 0:03.6 – 0:05.2 | 击杀后的短暂停留，转向木质掩体 |
 | 0:05.6 | 使用火箭筒（`Game.useGadget('rocket')`），道具计数 2 → 1 |
-| 0:05.9 – 0:06.0 | 爆炸命中；`broken` 从 1 升到 22，木作、石雕、展柜一起解体；玩家被自己的近距爆炸波及，生命 93 → 59 |
-| 0:06.0 – 0:10.4 | 慢移镜头查看废墟；破片继续下落、碰撞、堆叠 |
+| 0:05.9 | 爆炸命中：`broken` 从 0 升到 22、`shattered` 升到 3、`moved` 升到 26；玩家被近距爆炸波及，生命 93 → 59 |
+| 0:06.0 – 0:10.4 | 慢移镜头查看废墟；破片继续下落、碰撞、堆叠，最终 `debrisSpawned = 471`，同时活跃峰值 288 片 |
 
 **整段取证汇总（来自 [`media/capture-meta.json`](media/capture-meta.json)）：**
 
 - 玩家开火 **3 发**，命中 **2 发**，击倒 **1** 名守卫（第三发为火箭筒，计入 `shots` 但不计入枪械命中）
 - 玩家生命 **100 → 59**（守卫命中一次，火箭近距爆炸自伤）
-- 被破坏陈设 **23 件**（其中 1 件在交火中被击坏，22 件毁于火箭爆炸）
-- 被掀翻或移位 **26 件**；玻璃类物件碎裂 **4 件**（全程合计）
-- 破片累计生成 **491 片**，同时活跃峰值 **288 片**
-- 破片在爆炸后继续下落、反弹与堆叠；`debrisActive` 在爆炸后数帧达到容量上限 288，并随沉降逐步回落
+- 被破坏陈设 **22 件**（全部发生在火箭爆炸后，0 件在之前交手中被击坏）；被掀翻或移位 **26 件**；玻璃类物件碎裂 **3 件**
+- 破片累计生成 **471 片**，同时活跃峰值 **288 片**
+- 取证逐帧计数：`debrisActive` 在爆炸后数帧达到 288，随后随破片沉降逐步回落
 
 ### 取证说明（请先读）
 
-这段视频证明的是**真实战斗与破坏规则在 R17 引擎里实际运行**，不是完整通关录像，也不是实时帧率测试：
+这段视频证明的是**真实战斗与破坏规则在 R19 引擎里实际运行**，不是完整通关录像，也不是实时帧率测试：
 
-1. **取景为测试编排，不是自然游玩录像。** 取证使用 R17 源码构建的 `__TEST__` 测试版本（`window.lab` 调试钩子），与发行版的区别只在调试入口；资源、渲染、武器、伤害、AI、物理与音乐代码相同。为了让 10 秒内能稳定看到交战与爆破，测试把首层其余 59 名敌人标记为已击倒，将 1 名海盗守卫放到起始展厅窗边，并把玩家放回真正的第一层出生点、重置生命与弹药。
+1. **取景为测试编排，不是自然游玩录像。** 取证使用 R19 源码构建的 `__TEST__` 测试版本（`window.lab` 调试钩子），与发行版的区别只在调试入口；资源、渲染、武器、伤害、AI、物理与音乐代码相同。为了让 10 秒内能稳定看到交战与爆破，测试把首层其余 59 名敌人标记为已击倒，将 1 名海盗守卫放到起始展厅窗边，并把玩家放回真正的第一层出生点、重置生命与弹药。
 2. **镜头与输入是脚本驱动的真实调用。** 镜头朝向由逐帧脚本控制；射击经真实 `input.shoot` 与 `game.step`，守卫按真实 AI 视线、开火与伤害规则行动，火箭弹经真实 `Game.useGadget('rocket')` 发射并走完整弹道与爆炸，不使用预设动画或合成特效。
 3. **逐帧录制。** 以固定 30 fps 时间步推进 313 帧并逐帧保存画面，再用 FFmpeg 编码；因此**不能据此推断真机帧率**。片中的配乐是游戏内置原创组曲；由于逐帧截图不采集声卡输出，视频**没有人声、枪声与爆炸的原声**，也没有另行合成假枪声。
-4. **只证明这一段。** 这次取证验证了首层 HUD、瞄准、守卫发现与还击、伤害、生命、死亡、武器计数、火箭弹、材质碎裂、残骸碰撞与配乐资源加载；没有在这次取证里完整通关九层，也没有在浏览器中逐一试射全部 15 把枪。
+4. **只证明这一段。** 这次取证验证了首层 HUD、瞄准、守卫发现与还击、伤害、生命、死亡、武器计数、火箭弹、材质碎裂、残骸碰撞与配乐资源加载；没有在这次取证里完整通关九层，也没有在浏览器中逐一试射全部 15 把枪或走完全部 14 处观景位（外景另行截图）。
 
 ---
 
@@ -215,6 +243,8 @@ TapTap Play 的创作分发规则要求游戏在受限沙盒里自动运行一�
 | 闪避 / 跳跃 | `Z` 配合 `A` 或 `D` / `Space` |
 | 楼层地图 / 行动档案 | `M` / `I` |
 | 摄影模式 / 实时性能 / 暂停 | `F6` / `F8` / `P` 或 `Esc` |
+| 全景观景：上一景 / 下一景 / 返回全景 | `[` / `]` / `0` 或 `G`（也可点右侧「下一景」） |
+| R19 开发审计 | 主菜单右下角「R19 开发审计」 |
 
 浏览器无法锁定鼠标指针时：按住鼠标左键拖动，或用方向键转向；按住鼠标左键或 `Y` 射击。完整键位与机制说明也可在游戏内暂停菜单的「操作说明」中查看。
 
@@ -224,10 +254,11 @@ TapTap Play 的创作分发规则要求游戏在受限沙盒里自动运行一�
 - 右侧按键提供射击、瞄准、切枪、装填、互动、左探、右探、蹲伏与屏息。
 - 点「战术」切换为闪避、卧倒、格挡、贴靠、近战、攀越、登上等动作；点武器信息卡上的槽位可把悬架武器装入枪位。
 - 手雷、火箭弹、诱饵雷按钮可直接使用。
+- 城堡全景的观景工具条在触屏下提供放大、缩小、复位、环绕与「入园 / 下一景」按钮。
 
 ### 存档与备份
 
-进度与设置写入当前浏览器的本地存储，不同浏览器、隐私窗口、文件路径或访问地址可能彼此隔离。主菜单「行动档案 → 备份与恢复」可把当前进度导出为 JSON，或在另一路径下预览后恢复；恢复会替换最近存档，并取已开放楼层与已收集档案的并集。
+进度与设置写入当前浏览器的本地存储，不同浏览器、隐私窗口、文件路径或访问地址可能彼此隔离。r18 的 9 个旧存档槽保留迁移，R19 继续验证换枪、读档与楼层连续性。主菜单「行动档案 → 备份与恢复」可把当前进度导出为 JSON，或在另一路径下预览后恢复；恢复会替换最近存档，并取已开放楼层与已收集档案的并集。
 
 ---
 
@@ -235,23 +266,32 @@ TapTap Play 的创作分发规则要求游戏在受限沙盒里自动运行一�
 
 ### 一个单文件，也是一份可还原的工程
 
-发行版 HTML 里有一段 `<script type="application/zip" id="nn-project">`，装着完整的源码、文档、测试、清单与 `tools/index17.json`。其余二进制素材（600 幅 JPEG、图标、10 首 MP3、73 个 GLB、47 张贴图/HDRI 等）按页面编码分块存放。`tools/restore17.py` 会按清单把 **731 项资源逐项恢复并校验 SHA-256**，之后就能用锁定的 npm 依赖重新构建出与发行文件**逐字节相同**的 HTML。
+发行版 HTML 里有一段 `<script type="application/zip" id="nn-project">`，装着完整的源码、文档、测试、清单与 `tools/index19.json`。其余二进制素材（600 幅 JPEG、图标、10 首 MP3、73 个 GLB、47 张贴图/HDRI 等）按页面编码分块存放。`tools/restore19.py` 会按清单把 **731 项资源逐项恢复并校验 SHA-256**，之后就能用锁定的 npm 依赖重新构建出与 R19 发行文件**逐字节相同**的 HTML。
 
 本次在 Windows、Node **v25.2.1**、npm **11.18.0**、Python 3.12 下实测：
 
 ```text
-python -X utf8 tools/restore17.py release/NinthNight-R17.html
+python -X utf8 tools/restore19.py release/NinthNight-R19.html
 Verified and restored 731 assets
 
 npm ci --no-audit --no-fund
 added 3 packages in 1s
 
 OUT=... node build.mjs
-Built ...NinthNight-R17.html 471134023
+Built ...rebuilt-R19.html 471393188
 
-原始文件 SHA-256: 235a03d640d32d0e4232bf3d96493c491e4b9f339d52de5941fe68f13037222b
-重建文件 SHA-256: 235a03d640d32d0e4232bf3d96493c491e4b9f339d52de5941fe68f13037222b
-→ 完全一致
+R19 附件    SHA-256: c9850d8f4a9204ffec71e1162725f8a0d3037bc6adf7c4b10fcf263f97e73c3f
+重建产物    SHA-256: c9850d8f4a9204ffec71e1162725f8a0d3037bc6adf7c4b10fcf263f97e73c3f
+→ 完全一致（471,393,188 字节）
+```
+
+`tests/verify.mjs`（`OUT=release/NinthNight-R19.html`）退出码 0：
+
+```text
+PASS 10 embedded suites
+PASS 120 channels 416 pages 282798241 raw bytes
+PASS combat reports, 600 embedded artworks, artwork, 9 distinct tactic labels, prop bounds, offline asset URLs and release checks.
+c9850d8f4a9204ffec71e1162725f8a0d3037bc6adf7c4b10fcf263f97e73c3f
 ```
 
 ### 从头复现
@@ -262,64 +302,55 @@ Built ...NinthNight-R17.html 471134023
 git clone https://github.com/Nurburgring-Zhang/ninth-night.git
 cd ninth-night
 
-# 1. 把 Release 资产放到 release/ 目录（或直接使用你自己的发行文件路径）
-gh release download v17.0.0-r17 --pattern NinthNight-R17.html --dir release
+# 1. 把 R19 Release 资产放到 release/ 目录（或使用你自己的发行文件路径）
+gh release download v19.0.0-r19 --pattern NinthNight-R19.html --dir release
 
 # 2. 从发行文件恢复全部开发资源（逐项校验 SHA-256）
-python -X utf8 tools/restore17.py release/NinthNight-R17.html
+python -X utf8 tools/restore19.py release/NinthNight-R19.html
 
 # 3. 安装锁定依赖并重新构建
 npm ci
 $env:OUT = "rebuilt.html"; node build.mjs
 
-# 4. 核对：应输出 471134023 字节与相同的 SHA-256
+# 4. 核对：应输出 471393188 字节与相同的 SHA-256
 Get-Item rebuilt.html | Select-Object Length
 Get-FileHash -Algorithm SHA256 rebuilt.html
 
 # 5. 资源与发行文件校验
-$env:OUT = "release/NinthNight-R17.html"; node tests/verify.mjs
+$env:OUT = "release/NinthNight-R19.html"; node tests/verify.mjs
 ```
 
 Linux / macOS 等价命令：
 
 ```bash
-python3 tools/restore17.py release/NinthNight-R17.html
+python3 tools/restore19.py release/NinthNight-R19.html
 npm ci
 OUT=rebuilt.html node build.mjs
 sha256sum rebuilt.html
-OUT=release/NinthNight-R17.html node tests/verify.mjs
+OUT=release/NinthNight-R19.html node tests/verify.mjs
 ```
 
-> `build.mjs` 默认直接输出 `NinthNight-R17.html`。为避免覆盖刚下载的原始文件，上面用 `OUT` 输出到 `rebuilt.html`。`tools/restore17.py` 恢复出的二进制资源目录（`assets/*.jpg`、`collection/*.glb`、`textures/*`、`music/*.mp3` 等）已被 `.gitignore` 排除，不占用 Git 仓库空间。
+> `build.mjs` 默认直接输出 `NinthNight-R19.html`。为避免覆盖刚下载的原始文件，上面用 `OUT` 输出到 `rebuilt.html`。`tools/restore19.py` 恢复出的二进制资源目录（`assets/*.jpg`、`collection/*.glb`、`textures/*`、`music/*.mp3` 等）已被 `.gitignore` 排除，不占用 Git 仓库空间。
 
 ### 回归测试
 
-`package.json` 的 `npm test` 调用 `bash tests/run17.sh`。本次 Windows 环境里的 Git Bash 包装器找不到 `node`，因此直接在工作目录逐个运行了 `run17.sh` 中的 23 个 Node 回归脚本，**23/23 退出码 0**；完整输出保存在 [`evidence/run17.log`](evidence/run17.log)。在 Linux/macOS 或 Node 正常位于 PATH 的 Git Bash 中可以直接运行：
+`package.json` 的 `npm test` 调用 `bash tests/run19.sh`。本次在 Windows 上直接按 `run19.sh` 的顺序执行了 **27 个 Node 进程**，其中 **24 个退出码 0**，完整输出保存在 [`evidence/run19.log`](evidence/run19.log)。**3 个进程失败，原因不是游戏断言失败，而是 Windows 无法运行 POSIX 专用的着色器反射脚本**：
 
-```bash
-npm test
-```
-
-本次运行覆盖：
-
-| 范围 | 脚本（节选） | 结果 |
+| 脚本 | 结果 | 原因 |
 | --- | --- | --- |
-| 武器与枪架 | `armory17`（15 把枪 × 4 槽位 = 60 次配对开火/换弹/转移/补给完整报告）、`guns17`、`racks17`、`score17`、`intensity17` | 全部退出 0；`armory17` 输出 `shots:60, hits:60, reloads:60, transfers:60, stows:60` |
-| 武器手感与交互 | `handling15`、`transfer16`、`fit15`、`bench16` | 全部退出 0 |
-| 展陈、破坏与显示 | `displays16`、`exhibits16`、`studyShapes16`、`stock16`、`gadgets16` | 全部退出 0；`gadgets16` 确认火箭/手雷爆炸、玻璃波次与诱饵雷触发 |
-| 建筑与导航 | `walls16`、`landscape15`、`doors16`、`nav16`、`team16`、`adjacent16` | 全部退出 0；`doors16` 报告 `gates:2916, routes:8748, fail:0` |
-| 存档与回放 | `quality13`、`turn16`、`replay16` | 全部退出 0；`replay16` 完成三档难度全流程脚本回放 |
+| `frame19`、`salvageShaders14`、`inside18` | 退出码 1（未通过） | 测试经 `tests/reflect.py → tests/mesa.py` 调用 Python `resource` 模块，Windows 无该 POSIX 模块；属于测试环境限制，未计为通过 |
 
-`node tests/verify.mjs`（`OUT=release/NinthNight-R17.html`）退出码 0，输出见 [`evidence/verify.log`](evidence/verify.log)：
+其余 **24 个进程全部退出 0**，包括：
 
-```text
-PASS 10 embedded suites
-PASS 120 channels 416 pages 282798241 raw bytes
-PASS combat reports, 600 embedded artworks, artwork, 9 distinct tactic labels, prop bounds, offline asset URLs and release checks.
-235a03d640d32d0e4232bf3d96493c491e4b9f339d52de5941fe68f13037222b
-```
+| 范围 | 脚本 | 结果摘录 |
+| --- | --- | --- |
+| R19 专项 | `junction19`、`budget19`、`perf19`、`tactics19`、`attack19`、`exterior19`、`carving19` | 全部退出 0；`exterior19` 通过；`budget19`/`perf19` 输出实测预算与帧时记录 |
+| 流式与声音 | `stream19`（`CHECK_BEAM=1` 与 `ROUTE_ONLY=1` 两种模式） | 两种模式均退出 0 |
+| R18 外景与室内 | `craft18`、`botany18`、`fjord18` | 全部退出 0；植物、山水、工艺检查通过 |
+| 武器与手感 | `armory17`、`guns17`、`racks17`、`score17`、`intensity17`、`fit15`、`handling15`、`quality13` | 全部退出 0；`armory17` 报告 15 把枪 × 4 槽位 = 60 次配对流程；`handling15` 覆盖 270 次换弹/逐发入膛周期 |
+| 其他 | `pacing13`、`retune13`、`wreckage14`、`replay19` | 全部退出 0；`replay19` 完成三档难度全流程脚本回放 |
 
-完整机器可读摘要见 [`evidence/build-summary.json`](evidence/build-summary.json)。
+在有 Linux 或 WSL 的环境中，建议运行完整的 `npm test` 以补齐 3 个着色器反射测试；本次 Windows 结果不宣称 `run19.sh` 全绿。机器可读摘要见 [`evidence/build-summary.json`](evidence/build-summary.json)。
 
 ### 仓库结构
 
@@ -327,37 +358,38 @@ PASS combat reports, 600 embedded artworks, artwork, 9 distinct tactic labels, p
 .
 ├─ README.md                      本文件
 ├─ build.mjs / packing.mjs        单文件构建与资源打包计划
-├─ package.json / package-lock.json
-├─ src/                           134 个游戏、渲染、物理、AI 与界面模块
-├─ assets/                        画作与展品清单（JSON）；二进制图像由 restore17.py 恢复
+├─ package.json / package-lock.json  v19.0.0（esbuild 0.28.2、three 0.180.0）
+├─ src/                          147 个游戏、渲染、物理、AI、外景与界面模块
+├─ assets/                        画作与展品清单（JSON）；二进制图像由 restore19.py 恢复
 ├─ collection/ textures/ music/   模型/贴图/配乐的资源清单；二进制资源不入 Git
-├─ tests/                         132 个回归、模拟、画面与浏览器测试脚本
-├─ tools/                         资源恢复、归档、构建辅助脚本
-├─ docs/                          规格、设计、来源与第三方许可说明
-├─ site/                          GitHub Pages 在线体验页（落地页 + 视频 + 截图）
-├─ .github/workflows/pages.yml    Release 验证 → Pages 部署工作流
+├─ tests/                        153 个回归、模拟、画面与浏览器测试脚本（含 run19.sh、offline19.py、tour18.py）
+├─ tools/                         restore19.py、archive19.py、index19.json 等
+├─ docs/                         SPEC-R17/R18/R19 等 35 份规格、设计与许可文档
+├─ audit19.json / report19.mjs   R19 的开发审计数据与游戏内审计页
+├─ site/                         GitHub Pages 在线体验页（落地页 + 视频 + 截图）
+├─ .github/workflows/pages.yml   Release 验证 → Pages 部署工作流
 ├─ media/
-│  ├─ screenshots/                6 张 README / 落地页实机截图
+│  ├─ screenshots/               9 张 R19 实机截图（5 张室内/标题 + 4 张花径与海堤）
 │  ├─ ninth-night-combat-destruction.mp4
 │  ├─ combat-destruction-preview.gif
 │  ├─ poster.jpg
-│  └─ capture-meta.json           313 帧取证元数据
-├─ evidence/                      重建、校验与回归日志
-├─ release/README.md              发行文件说明（471MB HTML 作为 Release 资产）
-└─ taptap-play/                   TapTap Play 平台适配试玩（如已发布，见该目录说明）
+│  └─ capture-meta.json          313 帧 R19 取证元数据
+├─ evidence/                      R19 重建、校验、回归、公网复验与 TapTap Play 记录
+├─ release/                       发行说明（471 MB HTML 作为 Release 资产）
+└─ taptap-play/                  TapTap Play 轻量试玩《第九夜：长廊突围》
 ```
 
 ### GitHub Pages 工作流
 
 `.github/workflows/pages.yml` 在 `release: published` 或手动触发时运行：
 
-1. 检出仓库里的 `site/`（落地页、截图、视频）；
-2. 用 `gh release download v17.0.0-r17` 取回 `NinthNight-R17.html`；
-3. 核对字节数 `471134023` 与 SHA-256 `235a03d6…37222b`；
+1. 检出仓库里的 `site/`（落地页、R19 截图、视频）；
+2. 用 `gh release download v19.0.0-r19` 取回 `NinthNight-R19.html`；
+3. 核对字节数 `471393188` 与 SHA-256 `c9850d8f…f97e73c3f`；
 4. 重命名为 `site/play/index.html`，与落地页一起打包上传；
 5. 部署到 GitHub Pages，得到 `/` 体验页与 `/play/` 在线游戏。
 
-这样既绕开了 GitHub 普通 Git 单文件 100 MiB 的限制，又保证线上运行的正是附件本身，不是重新剪裁的精简版。
+这样既绕开了 GitHub 普通 Git 单文件 100 MiB 的限制，又保证线上运行的正是 R19 附件本身，不是重新剪裁的精简版。R17 的旧版 Release 保留，但 Pages 在线版随本流程切换到 R19。
 
 ---
 
@@ -367,24 +399,26 @@ PASS combat reports, 600 embedded artworks, artwork, 9 distinct tactic labels, p
 
 | 验证项 | 证据 |
 | --- | --- |
-| 附件一致 | 原附件与 `release/NinthNight-R17.html` 均为 471,134,023 字节，SHA-256 `235a03d6…37222b` |
-| 源码还原与重建 | 恢复 731 项资源；`npm ci` 后重建输出字节数与 SHA-256 与原附件完全一致（[`evidence/build-summary.json`](evidence/build-summary.json)） |
-| 发行文件校验 | `OUT=release/NinthNight-R17.html node tests/verify.mjs` 退出码 0，校验 10 套配乐、120 条资源通道、416 个分页、282,798,241 原始字节、600 幅画作与发行检查（[`evidence/verify.log`](evidence/verify.log)） |
-| Node 回归 | `run17.sh` 中 21 个脚本 + `turn16` + `replay16` 共 23 个进程全部退出 0（[`evidence/run17.log`](evidence/run17.log)） |
-| 真实浏览器进入首层 | Firefox 无头 + 本地 HTTP + 测试构建，1280×720，画质档 1、渲染比例 1；从点击「进入万国城」到 `lab.mode === 'play'` 与 HUD 可见约 **51.0 秒**（含测试环境素材预热） |
-| 实机战斗与破坏 | 313 帧取证：真实射击 3 发、击杀 1、爆炸破坏 23 件、移位 26 件、玻璃类碎裂 4 件、峰值活跃破片 288（[`media/capture-meta.json`](media/capture-meta.json)） |
-| 落地页 | Firefox 桌面 1440×900 与移动 390×844 渲染检查：页面无横向溢出、6 张图片全部加载、无控制台异常；公网落地页 HTTP 200，内链含 `/play/` 与 TapTap Play，视频源 `assets/combat.mp4` 正常 |
-| **公网在线版实玩（未使用测试钩子）** | 对 `https://nurburgring-zhang.github.io/ninth-night/play/` 独立访问：Firefox 载入附件原版（`window.lab === undefined`，10 套配乐、600 幅画作）；导航后约 **31.4 秒**出现标题菜单，点击设置→开始→进入后约 **51.8 秒**进入第一层，总计约 **83.7 秒**；HUD 显示「青铜车马馆 / 击败黑帆 · 41 区 / Lv.1 1 / K-18 卡宾枪」，WebGL 上下文未丢失，页面异常 0。证据：[`evidence/live-verification.json`](evidence/live-verification.json)、[`evidence/live-play-ingame.jpg`](evidence/live-play-ingame.jpg) |
-| **TapTap Play 上线与复验** | `taptap-play publish` 退出码 0：游戏 `u-89fzshy7b7`、快照 `11b8c04ca24db8f12ba1`、状态 `live`、快照检查 `passed`、7 文件 / 161,739 字节（[`evidence/taptap-play-publish.json`](evidence/taptap-play-publish.json)）。公网页面 HTTP 200，沙盒 iframe 正在运行 Wave 1、分数 100、Canvas 798×766（[`evidence/live-taptap-play.jpg`](evidence/live-taptap-play.jpg)）。`check` 0 阻断；`quality --quick` 退出码 0，`consider = 0`，唯一自动 `fix` 为自检宿主注入的 `serviceWorker` 异常（官方 Starter 同环境复现；[`evidence/taptap-play-quality.json`](evidence/taptap-play-quality.json)） |
+| 附件一致 | `D:\第九夜\NinthNight-R19.html` 与 `release/NinthNight-R19.html` 均为 **471,393,188 字节**，SHA-256 `c9850d8f…f97e73c3f` |
+| 源码还原与重建 | `tools/restore19.py` 恢复 **731 项**资源；`npm ci` 后重建输出字节数与 SHA-256 与 R19 附件完全一致（[`evidence/build-summary.json`](evidence/build-summary.json)） |
+| 发行文件校验 | `OUT=release/NinthNight-R19.html node tests/verify.mjs` 退出码 0，校验 10 套配乐、120 条资源通道、416 个分页、282,798,241 原始字节、600 幅画作与发行检查（[`evidence/verify-r19.log`](evidence/verify-r19.log)） |
+| Node 回归 | 27 个进程中 24 个退出 0；`frame19`、`salvageShaders14`、`inside18` 因 Windows 缺少 POSIX `resource` 模块未通过，未计为通过（[`evidence/run19.log`](evidence/run19.log)） |
+| 真实浏览器进入首层 | Firefox 无头 + 本地 HTTP + R19 测试构建，1280×720，画质档 1、渲染比例 1；从点击「进入万国城」到 `lab.mode === 'play'` 与 HUD 可见约 **115.9 秒**（R19 预热量较 R17 增加；R17 同条件约 51 秒） |
+| 实机战斗与破坏 | 313 帧取证：真实开火 3 发、击杀 1、爆炸破坏 22 件、移位 26 件、玻璃类碎裂 3 件、累计破片 471、峰值活跃 288（[`media/capture-meta.json`](media/capture-meta.json)） |
+| R18/R19 外景观景 | 同一 R19 测试构建中从主菜单进入「城堡全景」→「入园」，依次切换至 14 处观景位并保存「花径晨露」「潮汐竖琴」「孔雀开屏」「溯源」等截图；无页面异常 |
+| TapTap Play 轻量版 | 上轮发布的切片仍为 `live`（快照 `11b8c04ca24db8f12ba1`，7 文件 / 161,739 字节）；本轮未修改切片代码，未移植 R18/R19 新内容；自检与公网运行记录见 [`evidence/taptap-play-quality.json`](evidence/taptap-play-quality.json) 与 [`evidence/live-verification.json`](evidence/live-verification.json) |
+
+<!-- LIVE_VERIFY_R19 -->
 
 ### 必须在交付时说明的限制
 
-1. **Chromium 本机自动化异常**：本次在 Windows 上尝试用 Edge 134 / Chromium 159 无头或前台加载 R17，页面在启动数秒内被关闭。捕获到的浏览器日志为 `Network service crashed or was terminated, restarting service`。因此本次实机取证改用 Firefox；没有在 Chromium 中完成本版本的复验，也不能把该现象单独归因于游戏代码或浏览器。原工程文档面向桌面 Chromium，建议实际游玩时优先尝试开启硬件加速的最新版 Chrome / Edge / Firefox。
-2. **在线版与体验页**：公网验收在 Firefox 无头模式下完成，13/13 项检查通过（见 [`evidence/live-verification.json`](evidence/live-verification.json)）：落地页 HTTP 200、6 张实机图加载、导航与 TapTap Play 链接存在；公网完整版无调试钩子并实际进入第一层，TapTap Play 公网沙盒帧自动运行。首次在线加载受网络影响（本次公网导航到菜单 31.4 秒，进入首层又需 51.8 秒）；本机自动化不能替代真实用户网络、其他浏览器与真机体验。
-3. **未做的验证**：本次没有重新人工通关九层，没有逐一在浏览器中试射 15 把枪，没有做真机触屏帧率、8K 输出、音乐听感或长时间稳定性测试。既有 Node 测试覆盖了完整战役逻辑回放（三档难度）与大量几何/配置检查，但这与实机体验不等价。
+1. **R19 审计自身列出的开放项**：`audit19.json` 的 `next` 明确要求下一轮在同一块独立显卡上测试三次冷启动与穿门急转、排查超过 50 ms 的帧，并继续检查暗部层次、远景陈设延迟、雨夜逆光、攻击特效叠加与 8K 导出。本次发布没有把这些项目补测为“已通过”。
+2. **浏览器范围**：本次 R19 的本地取证与公网验收使用 Firefox；未在 Chromium 自动化中完成 R19 全流程复验。原工程文档面向桌面 Chromium；R17 发布时本机 Edge/Chromium 自动化曾出现 `Network service crashed`。因此不宣称 R19 已在所有浏览器验证。
+3. **3 个回归脚本未在 Windows 通过**：见上表；它们依赖 POSIX `resource` 模块，需要在 Linux / WSL 中复跑才能补齐。`tests/offline19.py` 的完整 Chromium 离线流程也未在本机执行。
 4. **视频不是实时 FPS 证据**：视频以固定 30 fps 逐帧步进生成，且是单房间编排取景，无枪声原声。请勿从视频时长或帧率推断游戏在特定硬件上的实时帧率。
-5. **手机浏览器**：游戏确有触屏界面与响应式 HUD，但 471 MB 的文件体量与高档位渲染对移动设备不友好；在线玩建议使用桌面设备。TapTap Play 上的试玩版本是单独的轻量适配版，不是这个 471 MB 单文件的缩小版或完整版。
-6. **素材与授权**：原始源码包没有附带覆盖整个项目的 `LICENSE` 文件，因此本仓库不擅自新增开源许可证。Three.js 与 meshoptimizer 的 MIT 许可保留在 [`docs/THREE-LICENSE.txt`](docs/THREE-LICENSE.txt)、[`docs/MESHOPT-LICENSE.md`](docs/MESHOPT-LICENSE.md) 及发行 HTML 注释中；绘画来源记录在 `assets/art.json`，馆藏参考与制作说明在 `docs/`。除明文许可的第三方组件外，源码、美术、音乐与文本的权利归原权利人；公开转发、商用或再分发前请先确认你拥有相应授权。
+5. **未做的验证**：本次没有重新人工通关九层，没有逐一在浏览器中试射 15 把枪，没有做真机触屏帧率、8K 输出、音乐听感或长时间稳定性测试；14 处观景位虽逐一切换并截图部分景点，但未对每个景点的全部细节逐项验收。
+6. **TapTap Play 是独立切片**：约 162 KB 的 2D 俯视试玩不是这个 471 MB 完整 R19 的缩小版，也不包含 R18/R19 的花径与海堤外景；其自检里仍有一条官方 Starter 也可复现的自检宿主 `serviceWorker` 注入报错（详见 [`evidence/taptap-play-quality.json`](evidence/taptap-play-quality.json)）。
+7. **素材与授权**：原始源码包没有附带覆盖整个项目的 `LICENSE` 文件，因此本仓库不擅自新增开源许可证。Three.js 与 meshoptimizer 的 MIT 许可保留在 [`docs/THREE-LICENSE.txt`](docs/THREE-LICENSE.txt)、[`docs/MESHOPT-LICENSE.md`](docs/MESHOPT-LICENSE.md) 及发行 HTML 注释中；绘画来源记录在 `assets/art.json`，馆藏参考与制作说明在 `docs/`。除明文许可的第三方组件外，源码、美术、音乐与文本的权利归原权利人；公开转发、商用或再分发前请先确认你拥有相应授权。
 
 ---
 
@@ -393,12 +427,12 @@ PASS combat reports, 600 embedded artworks, artwork, 9 distinct tactic labels, p
 - 引擎与基础库：Three.js r180（MIT）、meshoptimizer / glTF Transform（MIT，见 `docs/MESHOPT-LICENSE.md`）。
 - 建筑与艺术参考：香波堡、大都会修道院分馆、The Met Open Access 等，详见 `docs/production.md`、`docs/exterior.md` 与 `assets/art.json` 的逐件出处。游戏内关卡、人物、舞台与故事为独立制作。
 - 原创配乐：十套器乐组曲，具体起点/循环点/增益记录在 `src/movements17.js`，随单文件离线提供。
-- R17 规格与回归资料：`docs/SPEC-R17.md`、`docs/SPEC-R16.md`、`docs/gameplay.md`、`docs/combat.md`、`docs/production.md`。
+- R17–R19 规格与回归资料：`docs/SPEC-R17.md`、`docs/SPEC-R18.md`、`docs/SPEC-R19.md`、`audit19.json`、`docs/gameplay.md`、`docs/combat.md`、`docs/production.md`。
 
 <div align="center">
 
 **今晚，第九夜。**
 
-[在线游玩](https://nurburgring-zhang.github.io/ninth-night/play/) · [下载离线版](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v17.0.0-r17) · [返回顶部](#第九夜--ninth-night)
+[在线游玩 R19](https://nurburgring-zhang.github.io/ninth-night/play/) · [下载 R19 离线版](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v19.0.0-r19) · [返回顶部](#第九夜--ninth-night)
 
 </div>

@@ -1,3 +1,4 @@
+import {contactGrid} from './contactGrid19.js'
 import {cell as loc15} from './grid15.js'
 // Long-lived, load-bearing fragments, separate from the short-lived shower.
 // A floor owns a fixed number of pieces. No mesh cloning or texture readback
@@ -159,8 +160,12 @@ const fragment=light+`
   vec3 n=normalize(cross(dFdx(wp),dFdy(wp)));
   float type=paint.w,k=style.x,s=style.y;
   vec3 b=paint.rgb;
-  float grain=sin(piece.z*125.+s+2.3*sin(5.*piece.x+piece.z*8.));
+  // Attenuate subpixel grain and printing during camera motion. All
+  // patterns are locked to the fragment, including exposed end rings.
+  float detail=1.-smoothstep(.006,.054,length(fwidth(piece)));
+  float grain=detail*sin(piece.z*125.+s+2.3*sin(5.*piece.x+piece.z*8.));
   float pits=fract(sin(dot(floor(piece*187.),vec3(13.,41.,73.)))*145.65);
+  pits=mix(.5,pits,detail);
   float m=0.,polish=.14,alpha=1.;
   if(type<.5){
    float fiss=dot(piece,vec3(7.,-3.28,4.1));
@@ -168,11 +173,14 @@ const fragment=light+`
    b*=.88+.20*pits-.14*pow(abs(vein),17.);polish=.29;
   }else if(type<1.5){
    b*=.91+.118*grain+.072*pits;
-   b=mix(b,vec3(.62,.324,.109)*(.49+.47*pits+.09*grain),edge*.82);polish=.32;
+   float ring=sin(82.*length(piece.zy*vec2(.84,1.41)+vec2(.13,.47))+.7*grain+s);
+   b=mix(b,vec3(.62,.324,.109)*(.52+.42*pits+.11*detail*ring),edge*.82);polish=.32;
   }else if(type<2.5){
    m=.83;polish=.67+.1*grain;
    b*=.83+.21*pits+.12*grain;
-   b+=.29*edge;
+   float crease=1.-smoothstep(.0,.065,abs(piece.x+.08));
+   b+=.29*edge+crease*.085*(1.-step(.5,abs(k-2.)));
+   polish-=.23*edge;
    if(k>5.5&&k<6.5)b*=.83+.17*sin(piece.z*43.);
   }else if(type<3.5){
    float f=pow(1.-clamp(abs(dot(n,normalize(cameraPosition-wp))),0.,1.),3.);
@@ -180,15 +188,18 @@ const fragment=light+`
   }else if(type<4.5){
    float glaze=smoothstep(.43,.5,abs(piece.z));
    float stripe=1.-smoothstep(.016,.058,abs(piece.z-.28));
-   b=mix(b,vec3(.09,.165,.41),stripe*.71);
+   float ribbon=abs(piece.z+.14-.078*sin(24.*piece.x+s));
+   float underglaze=(1.-smoothstep(.012,.033,ribbon))*detail;
+   b=mix(b,vec3(.09,.165,.41),max(stripe*.71,underglaze*.77));
    float exposed=max(edge,glaze);
    b=mix(b,vec3(.51,.342,.169)*(.89+.21*pits),exposed);
    polish=.91-.8*exposed;
   }else if(k>6.5){
-   if(abs(piece.y)<.41||edge>.5)b=vec3(.823,.733,.528)*(.8+.18*sin(126.*piece.y));
+   if(abs(piece.y)<.41||edge>.5)b=vec3(.823,.733,.528)*(.8+.18*detail*sin(126.*piece.y));
    else b*=.84+.21*grain;
   }else {
-   float row=step(.74,fract(piece.x*18.+s));
+   float line=floor(piece.x*18.+s);
+   float row=detail*step(.74,fract(piece.x*18.+s))*step(piece.z,.16+.14*fract(sin(line)*72.3));
    b*=.91+.12*pits-.39*row*step(abs(piece.z),.3)*step(abs(piece.x),.383);
   }
   vec3 c=lit(wp,n,b,m,polish);
@@ -368,7 +379,8 @@ export function wreckage(scene,world,uniforms,shadowFactory){
  const relics=Array.from({length:3},()=>relic(scene,uniforms,()=>{waking=true}))
  const slots=Array.from({length:capacity},()=>({p:new T.Vector3(),v:new T.Vector3(),size:new T.Vector3()}))
  const pose=new T.Object3D()
- const stats={capacity,active:0,visible:0,settled:0,created:0,contacts:0,stacks:0,unseated:0,peak:0,reused:0,surfaces:0,drawnSections:0,byShape:{}}
+ const grid=contactGrid(capacity)
+ const stats={capacity,broadChecks:0,scanBudget:0,active:0,visible:0,settled:0,created:0,contacts:0,stacks:0,unseated:0,peak:0,reused:0,surfaces:0,drawnSections:0,byShape:{}}
  let opened=0,serial=0,cursor=0,turn=0,seed=1,waking=false,lastX=NaN,lastZ=NaN,previousRevision=-1
  const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1}
  function start(o,shape,normal,source,secondary=false){
@@ -457,16 +469,9 @@ export function wreckage(scene,world,uniforms,shadowFactory){
   if(v.y>0||p.y-r>top+min(.49,s.sizeKey*.37))return
   // Check nearby sleepers only on descent, within the maximum pile
   // height. No broad-phase or texture upload work once the pile rests.
-  let support=null
-  for(let i=0;i<opened;i++){
-   const q=slots[i]
-   if(!q.rest||q.block?.destroyed||q.layer>4||q.root!==s.root)continue
-   const dy=q.p.y+q.radius*.83
-   if(dy<=top||dy>bottom+.018||dy>q.root+min(.47,s.sizeKey*.36))continue
-   const reach=s.flatRadius+q.flatRadius,dx=q.p.x-p.x
-   if(abs(dx)>reach||dx*dx+(q.p.z-p.z)**2>reach*reach)continue
-   top=dy;support=q
-  }
+  stats.scanBudget+=opened
+  const support=grid.support(slots,s,bottom,top,stats)
+  if(support)top=support.p.y+support.radius*.83
   s.top=top
   if(p.y>top+r)return
   stats.contacts++;s.hits++
@@ -494,11 +499,13 @@ export function wreckage(scene,world,uniforms,shadowFactory){
   lastX=ex;lastZ=ez;previousRevision=revision
   const d=clamp(dt,0,.09),steps=max(1,Math.ceil(d*90))
   hard.mesh.count=glass.mesh.count=shadows.count=0
+  grid.reset()
+  for(let i=0;i<opened;i++)grid.add(i,slots[i])
   let atRest=0
   for(let i=0;i<opened;i++){
    const s=slots[i]
    for(let j=0;j<steps;j++){applyGravity(s,d/steps);if(s.rest)break}
-   if(s.rest)atRest++
+   if(s.rest){atRest++;grid.add(i,s)}
    const {p}=s
    if(eye&&(p.x-eye.x)**2+(p.z-eye.z)**2>30*30)continue
    const group=s.family===3?glass:hard,idx=group.mesh.count++

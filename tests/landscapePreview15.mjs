@@ -5,7 +5,7 @@ import {landscape} from '../src/scene15.js'
 import {makeRoof} from '../src/roof.js'
 let scene,cam,tick,mode
 const gl=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true})
-gl.setSize(512,288)
+gl.setSize(736,414)
 function clear(){
  if(!scene)return
  const materials=new Set(),geometry=new Set()
@@ -37,9 +37,14 @@ window.show=async shot=>{
  }
  cam.fov=70;cam.updateProjectionMatrix()
  if(f===10){cam.position.set(.6,1.67,7.86);cam.lookAt(0,1.68,-4);tick(t+5,t,cam)}
+ else if(f===0&&t){
+  if(t===1){cam.position.set(133,79,-165);cam.lookAt(113,54,-120)}
+  if(t===2){cam.position.set(140,88,-91);cam.lookAt(113,47,-136)}
+  cam.fov=t===1?61:51;cam.updateProjectionMatrix();tick.tick(5,cam)
+ }
  else if(f===0){cam.position.set(255,189,316);cam.lookAt(114,31,54);tick.tick(5,cam)}
  else if(shot.startsWith('c')){
-  const shots=[[110,3.67,35,114,4.23,54],[115.12,2.75,51.28,122,1.1,34.6],[90,2.44,24,84,2.51,31],[79,2.11,25,75,2,18],[96,3.77,-12,109,2.11,-19]]
+  const shots=[[110,3.67,35,114,4.23,54],[115.12,2.75,51.28,122,1.1,34.6],[90,2.44,24,84,2.51,31],[79,2.11,25,75,2,18],[96,3.77,-12,109,2.11,-19],[97.4,4,-13.25,96,3.03,-21.8],[103.64,3.24,83.7,102,2.65,76],[195,5,-15,198,4,-24],[144,3,71,148,2.54,78],[108,1.5,18,113,1.5,29],[140,88,-91,113,47,-136],[148,98,-153,114,41,-121],[133,79,-165,113,45,-136]]
   const p=shots[t];cam.position.set(...p.slice(0,3));cam.lookAt(...p.slice(3))
   cam.fov=51;cam.updateProjectionMatrix();tick.tick(5,cam)
  }

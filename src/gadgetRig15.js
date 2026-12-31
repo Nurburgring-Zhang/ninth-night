@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {Batch} from './rig.js'
+import {preserveAlpha} from './contact.js'
 
 const gray=[0x57616a,.72,.31,0],dark=[0x1a1e23,.42,.43,0],rubber=[0x26262a,.025,.81,0],leather=[0x4b453b,.04,.56,0]
 const olive=[0x575b3d,.27,.58,0],tan=[0xb4a98a,.07,.62,0],yellow=[0xc7993e,.36,.39,0],orange=[0xff9732,.06,.28,1.28],red=[0xbc4024,.36,.46,0],blue=[0x5795a3,.57,.19,.13]
@@ -84,24 +85,55 @@ function aerosol(){
  const pos=new T.InstancedBufferAttribute(new Float32Array(n*4),4)
  const col=new T.InstancedBufferAttribute(new Float32Array(n*4),4)
  g.setAttribute('centre',pos);g.setAttribute('tint',col)
- const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,
-  vertexShader:`attribute vec4 centre,tint; varying vec4 shade;varying vec2 st;
+ const state=new T.InstancedBufferAttribute(new Float32Array(n*3),3)
+ for(const a of [state,pos,col])a.setUsage(T.DynamicDrawUsage)
+ g.setAttribute('plume',state)
+ const mat=new T.ShaderMaterial({...preserveAlpha(),transparent:true,depthWrite:false,
+  vertexShader:`attribute vec4 centre,tint; attribute vec3 plume; varying vec3 shape; varying vec4 shade;varying vec2 st;
   void main(){vec4 v=modelViewMatrix*vec4(centre.xyz,1.);
-   v.xy+=centre.w*position.xy;gl_Position=projectionMatrix*v; st=uv*2.-1.; shade=tint;}`,
-  fragmentShader:`varying vec4 shade;varying vec2 st;
-  void main(){float d=dot(st,st);if(d>1.)discard;float f=1.-d;
-   gl_FragColor=vec4(shade.rgb,shade.a*f*f);
+   v.xy+=centre.w*position.xy;gl_Position=projectionMatrix*v; st=uv*2.-1.; shade=tint; shape=plume;}`,
+  fragmentShader:`varying vec4 shade;varying vec2 st;varying vec3 shape;
+  float grain(vec2 p){
+   vec3 q=fract(p.xyx*vec3(.1031,.1099,.0923));
+   q+=dot(q,q.yzx+33.33);
+   return fract((q.x+q.y)*q.z);
+  }
+  float cloudNoise(vec2 p){
+   vec2 k=floor(p),uv=fract(p);
+   uv=uv*uv*(3.-2.*uv);
+   return mix(mix(grain(k),grain(k+vec2(1.,0.)),uv.x),mix(grain(k+vec2(0.,1.)),grain(k+1.),uv.x),uv.y);
+  }
+  void main(){
+   float d=dot(st,st);if(d>1.)discard;
+   float f=1.-d,alpha=f*f;
+   vec3 col=shade.rgb;
+   if(shape.x>.5){
+    vec2 p=st*2.73+vec2(shape.z,-shape.y*1.93);
+    float n=cloudNoise(p)+.39*cloudNoise(p*2.4+shape.z);
+    float density=smoothstep(.01,.75,(.39+n)*f);
+    alpha=density*f;
+    if(shape.x<1.5){
+     col*=.62+.49*n+.24*st.y;
+    }else{
+     float hot=smoothstep(.09,.88,n*f-.51*shape.y);
+     col*=vec3(.59+.78*hot,.46+1.38*hot,.49+1.35*hot);
+     col+=vec3(1.73,1.09,.42)*hot*hot;
+    }
+   }
+   gl_FragColor=vec4(col,shade.a*alpha);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
   }`})
  const mesh=new T.Mesh(g,mat);mesh.frustumCulled=false;mesh.renderOrder=5;g.instanceCount=0
  let at=0
- return {mesh,puff(x,y,z,size,r,g,b,a){
+ return {mesh,puff(x,y,z,size,r,g,b,a,mode=0,age=0,seed=0){
   if(at>=n||a<=0)return
-  pos.setXYZW(at,x,y,z,size);col.setXYZW(at,r,g,b,a);at++
+  pos.setXYZW(at,x,y,z,size);col.setXYZW(at,r,g,b,a);state.setXYZ(at,mode,age,seed);at++
  },finish(){
   mesh.visible=at>0;g.instanceCount=at
-  if(at){pos.needsUpdate=col.needsUpdate=true}
+  if(at)for(const a of [state,pos,col]){
+   a.clearUpdateRanges();a.addUpdateRange(0,at*a.itemSize);a.needsUpdate=true
+  }
   at=0
  },dispose(){g.dispose();mat.dispose();q.dispose()}}
 }
@@ -162,12 +194,14 @@ export function gadgetRig(scene,hands,s){
      if(v.age<h)break
      const x=v.x-v.vx*h,y=v.y-v.vy*h,z=v.z-v.vz*h
      if(j<3)puff(x,y,z,.27-j*.02,6.1,2.01,.41,.93)
-     else puff(x,y,z,.21+j*.034,.56,.51,.48,.57-.033*j)
+     else puff(x,y,z,.21+j*.034,.56,.51,.48,.57-.033*j,1,v.age,j*.41)
     }
    }else if(v.type==='grenade'){
     if(!v.rest)o.rotation.set(v.age*11,.71,v.age*5.7)
+    const burn=max(0,min(1,v.age/v.fuse))
+    if(burn>.37)puff(v.x,v.y+.046,v.z,.063+.034*burn,3.14,.883,.133,.44+.32*cos(24*v.age+18*burn*burn))
    }else{
-    const a=.6+.38*cos(9.1*now)
+    const a=.19+.8*Math.exp(-14*max(0,v.age-((v.pulse??2.12)-2.12)))
     puff(v.x,v.y+.064,v.z,.18,3.3,.34,.031,a)
    }
   }
@@ -185,10 +219,21 @@ export function gadgetRig(scene,hands,s){
   }
   for(const v of box.flashes){
    const a=v.age,sc=v.r*.21
+   // The luminous front precedes the rolling soot. Debris density and
+   // rise differ between a flat mine charge and an airborne rocket.
+   const mine=v.type==='mine',ember=v.type==='ember',rocket=v.type==='rocket'
+   if(a<.115){
+    const k=1-a/.115
+    puff(v.x,v.y+.12,v.z,sc*(2.28+3.1*a),14,8.54,3.13,k*.92,2,a,1.7)
+   }
+   if(mine&&a<.44)for(let j=0;j<12;j++){
+    const b=j*2.39996,d=(.04+3.89*a)*sc
+    puff(v.x+d*cos(b),.078+a*.21,v.z+d*sin(b),sc*(.35+a*.76),.52,.41,.31,.46-a,1,a,b)
+   }
    for(let j=0;j<27;j++){
     const b=j*2.39996+(v.id??0),c=sin(b*8.7),h=a*min(1,.83-a*.36),d=(1+c*.42)*h*2.51*sc
-    const x=v.x+cos(b)*d,y=max(.08,v.y+(1.31+c*1.35)*h),z=v.z+sin(b)*d
-    puff(x,y,z,sc*(.66+.24*c+1.78*a),.119+.03*c,.105+.025*c,.087+.018*c,min(.39,a*6)*max(0,1-a*.739))
+    const x=v.x+cos(b)*d,y=max(.08,v.y+(1.31+c*1.35)*h*(mine?.72:rocket?1.35:1)),z=v.z+sin(b)*d
+    puff(x,y,z,sc*(.66+.24*c+1.78*a),.119+.03*c,.105+.025*c,.087+.018*c,min(.38,a*6)*max(0,1-a*.739),1,a,b)
    }
    if(a<.76)for(let j=0;j<43;j++){
     const b=j*2.39996+(v.id??0),c=sin(j*1.37),h=a*(.53+.16*c),d=(6.4+c*3)*h*sc
@@ -197,7 +242,7 @@ export function gadgetRig(scene,hands,s){
    }
    if(a<.38)for(let j=0;j<11;j++){
     const d=a*(2.41+sin(j)*1.31)*sc,b=j*1.91
-    puff(v.x+cos(b)*d,v.y+.06+a*(1+sin(j*3.7)),v.z+sin(b)*d,sc*(1.39-.72*a),8.2-13*a,1.96-3.4*a,.061,max(0,1-a*2.7))
+    puff(v.x+cos(b)*d,v.y+.06+a*(1+sin(j*3.7)),v.z+sin(b)*d,sc*(1.39-.72*a),8.2-13*a,(ember?.83:1.96)-1.85*a,.061,max(0,1-a*2.7),2,a,b)
    }
   }
   cloud.finish()

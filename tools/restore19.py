@@ -11,7 +11,7 @@ def save(entry,payload):
         if dest.read_bytes()!=payload:raise FileExistsError(str(dest))
     else:
         with dest.open("xb") as fp: fp.write(payload)
-index=json.loads((root/'tools/index16.json').read_text())
+index=json.loads((root/'tools/index19.json').read_text())
 with open(sys.argv[1],'rb') as fd, mmap.mmap(fd.fileno(),0,access=mmap.ACCESS_READ) as page:
     def recover(marker,after=0):
         start=page.find(marker,after)
@@ -19,12 +19,16 @@ with open(sys.argv[1],'rb') as fd, mmap.mmap(fd.fileno(),0,access=mmap.ACCESS_RE
         return start+len(marker)
     pos=recover(b'<script type="application/zip" id="nn-project">')
     pack=base64.b64decode(page[pos:page.find(b'<',pos)])
-    archive=root/'source16.zip'
+    archive=root/'source19.zip'
     if not archive.exists():archive.write_bytes(pack)
     else:assert archive.read_bytes()==pack
     for entry in index['media']:
         pos=recover(b'data:image/'+(b'png' if entry['path'].endswith('png') else b'jpeg')+b';base64,',pos)
         end=page.find(b'"',pos)
+        save(entry,base64.b64decode(page[pos:end],validate=True));pos=end
+    for i,entry in enumerate(index['music'],1):
+        pos=recover(f'<script type="audio/mpeg" id="nn-suite-{i}">'.encode(),pos)
+        end=page.find(b'</script>',pos)
         save(entry,base64.b64decode(page[pos:end],validate=True));pos=end
     for entry in index['streams']:
         payload=bytearray()
@@ -33,4 +37,4 @@ with open(sys.argv[1],'rb') as fd, mmap.mmap(fd.fileno(),0,access=mmap.ACCESS_RE
             pos=recover(marker.encode(),pos);end=page.find(b'</script>',pos)
             payload.extend(base64.b64decode(page[pos:end],validate=True));pos=end
         save(entry,payload)
-print('Verified and restored',len(index['media'])+len(index['streams']),'assets')
+print('Verified and restored',len(index['media'])+len(index['streams'])+len(index['music']),'assets')

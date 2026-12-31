@@ -1,3 +1,4 @@
+import {reliefPanel} from './carving19.js'
 import {near} from './grid15.js'
 import {portalDetail,lampDetail} from './stonework14.js'
 import {hanging,paired} from './hanging11.js'
@@ -491,16 +492,7 @@ export function construct(f,id,walls,name,boss,entrance){
    attach('painting',x,y,z,{width,height,index:nextWork()})
    return
   }
-  const serial=id*19+slot*7+f,r=min(width,height)*.335
-  const tone=[0x8c683b,0x9b7640,0xb69b62,0x786744][serial%4]
-  const petals=4+(serial%6),phase=(id+slot)*.51
-  for(let j=0;j<2;j++)sweep('brass',tone,56,t=>{
-   const a=t*tau,rad=r*(j===0?1:.66+.235*cos(a*petals+phase))
-   return [x+rad*cos(a),y+rad*sin(a),z+.014*j]
-  },.009,6)
-  const stone=[0x514038,0x214643,0x5c3530,0x283b50][(serial>>2)%4]
-  slab(timber,stone,x,y,z-.033,r*1.58,r*1.58,.041,.009,PI/4)
-  for(let k=0;k<4;k++)slab('brass',tone,x,y,z+.015+k*.002,r*.63,.024,.022,.004,k*PI*.25)
+  reliefPanel(A,f,id,slot,x,y,z,width,height)
  }
  function nextWork(){
   const index=hanging[f-1][id]?.[pictureNumber++]
@@ -946,6 +938,11 @@ export function construct(f,id,walls,name,boss,entrance){
     }
     turn(m,c,x,y+.026,0,radius,.095,t=>1-.76*t,3,32)
    }
+   turn(iron,steelGrey,x,y+.186,0,.123,.044,(v,a)=>(1+.07*cos(15*a))*(1-.27*v),3,30)
+   for(let j=0;j<6;j++){
+    const q=tau*j/6
+    sweep(iron,steelGrey,6,t=>[x+cos(q)*radius*t,y-.238+.071*t*t,radius*sin(q)*t],.0075,5)
+   }
    attach('crown',x,y-.206,0,{color:lit,r:2.18,span:radius,spans:fixture()})
   }
  }else{
@@ -966,6 +963,8 @@ export function construct(f,id,walls,name,boss,entrance){
    const flame=.192+.049*rand()
    turn(m,c,x,h+.021,z,.09,.086,t=>.64+.45*t,4,12)
    turn('light',lit,x,h+.107,z,.044,flame,t=>.86+.143*cos(t*PI),4,12)
+   // Individual candle cups and fluted sockets, inside the fixture spans.
+   turn(m,c,x,h+.092,z,.103,.028,(t,a)=>.89+.07*sin(t*PI)+.037*cos(9*a),3,18)
    if(!hall&&!library){
     sweep(m,c,16,t=>[x*t,h+.068-.294*sin(t*PI),z*t],t=>.024+.017*cos(t*PI)**4,8)
     sweep(m,c,12,t=>[r*cos(q+t*tau/n),h-.135*sin(t*PI),r*sin(q+t*tau/n)],.01,6)

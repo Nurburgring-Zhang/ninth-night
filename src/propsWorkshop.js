@@ -9,7 +9,7 @@ export const WOOD=1,METAL=2,ENAMEL=3,CLOTH=4,LIGHT=5,FOOD=6
 export function surface(){
  const m=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide})
  m.name='Work surface / hammered alloy / enamel / weave / oil glaze'
- m.customProgramCacheKey=()=> 'countertop-r6-v2'
+ m.customProgramCacheKey=()=> 'countertop-r6-v3'
  m.onBeforeCompile=s=>{
   s.uniforms.relief={value:fields()};s.uniforms.letterpress={value:press()}
   s.vertexShader='attribute vec2 stamp; varying vec2 vStamp; attribute float finish; varying vec4 samplePoint; varying vec3 sampleN;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vStamp=stamp; samplePoint=vec4(position,finish); sampleN=normal;')
@@ -57,6 +57,16 @@ export function surface(){
    diffuseColor.rgb=mix(diffuseColor.rgb,pigment*(.98+stain*.31-pore*.041),printMark);
    roughnessFactor=mix(clamp(roughnessFactor-.19*salt+.12*crumb,.11,.97),family>7.5?.72:.31,printMark);
    reliefHeight+=.00036*crumb-.000121*salt+.000045*printMark*pore;
+   // Filtered grinding marks, thin crazing on porcelain and open
+   // pores in latewood reuse the two sampled material fields.
+   float millPhase=dot(timberP,vec3(5.12,179.,53.))+stain*.68;
+   float tooling=metal*sin(millPhase*6.283185)*(1.-smoothstep(.11,.48,fwidth(millPhase)));
+   float glazePhase=dot(timberP,vec3(8.16,5.34,-5.28))+uneven.g*1.29+grain.g*.91;
+   float craze=polished*(1.-smoothstep(.009,.036,abs(fract(glazePhase)-.5)))*(1.-smoothstep(.03,.33,fwidth(glazePhase)));
+   float knot=wood*latewood*smoothstep(.46,.87,grain.r+.45*cut.r);
+   diffuseColor.rgb*=1.+.052*tooling-.171*craze-.108*knot;
+   roughnessFactor=clamp(roughnessFactor+.066*tooling+.141*craze+.099*knot,.108,.97);
+   reliefHeight+=.000039*tooling-.000086*craze-.000115*knot;
    totalEmissiveRadiance+=diffuseColor.rgb*(lit*2.36+.023+.079*metal);
   `)
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n normal=emboss(normal,reliefHeight);')
@@ -116,19 +126,23 @@ export function workshop(R){
  function box(c,k,x,y,z,w,h,d,r=.005,twist=0){
   const col=pigment(c),cs=cos(twist),sn=sin(twist),a=p.length/3
   r=min(w*.23,h*.22,d*.24,r)
+  const bevel=r>.002&&min(w,h,d)>.047,N=bevel?8:4
   for(let l=0;l<4;l++){
    const W=w/2-(l===0||l===3?r:0),D=d/2-(l===0||l===3?r:0)
    const v=y+[-h/2,-h/2+r,h/2-r,h/2][l]
-   for(let j=0;j<4;j++){
-    const u=(j===0||j===3?-W:W),t=(j<2?D:-D)
+   const edge=r*(l===0||l===3?.53:1.07)
+   const pts=bevel?[[-W+edge,D],[W-edge,D],[W,D-edge],[W,-D+edge],[W-edge,-D],[-W+edge,-D],[-W,-D+edge],[-W,D-edge]]:null
+   for(let j=0;j<N;j++){
+    const u=pts?pts[j][0]:(j===0||j===3?-W:W),t=pts?pts[j][1]:(j<2?D:-D)
     vertex(x+cs*u+sn*t,v,z+cs*t-sn*u,col,k,[.61,.84,.94,1][l])
     if(l<3){
-     const i=a+l*4+j,g=a+l*4+(j+1)%4
-     index.push(i,g,i+4,g,g+4,i+4)
+     const i=a+l*N+j,g=a+l*N+(j+1)%N
+     index.push(i,g,i+N,g,g+N,i+N)
     }
    }
   }
-  index.push(a,a+2,a+1,a,a+3,a+2,a+12,a+13,a+14,a+12,a+14,a+15)
+  const top=a+3*N
+  for(let i=1;i<N-1;i++)index.push(a,a+i+1,a+i,top,top+i,top+i+1)
  }
  // Arbitrary profile turned around upright or front-facing axes.
  function lathe(c,k,x,y,z,path,n=24,sx=1,sz=1,front=false){

@@ -1,3 +1,4 @@
+import {preloadQueue} from './budget19.js'
 import {thunderTrack} from './weather16.js'
 import {gadgetRig} from './gadgetRig15.js'
 import {gpuTimes} from './gpuTimes14.js'
@@ -66,10 +67,9 @@ export function display(canvas){
  }
  const guns=[]
  let wearer,contact,hadActors=false,lastActorShadow=-1
- const bulletPool=[]
  let lastW=-1,lastH=-1
  let braces=null
- let software=false,impacts,v,s,gun,swayX=0,swayY=0,yaw=0,pitch=0,particles=[]
+ let uploadStats=null,software=false,impacts,v,s,gun,swayX=0,swayY=0,yaw=0,pitch=0
  function size(settings){
   if(exporting){pending=settings;return}
   let [w,h]=dimensions(innerWidth,innerHeight,settings.res,renderLimit)
@@ -109,7 +109,7 @@ export function display(canvas){
   if(v){
 
    for(const e of s.enemies){e.obj=null;e.eye=null}
-   contact?.dispose();contact=null;v.dispose();v=null;impacts=null;particles.length=0;bulletPool.length=0;hadActors=false;lastActorShadow=-1
+   contact?.dispose();contact=null;v.dispose();v=null;impacts=null;hadActors=false;lastActorShadow=-1
    source=fill=skyLight=null
    renderer.renderLists.dispose()
    await new Promise(r=>setTimeout(r,24))
@@ -117,6 +117,7 @@ export function display(canvas){
   l.position.set(-.42,.88,.13);s=game;const low=renderer.getContext().getExtension("WEBGL_debug_renderer_info");
   const soft=low&&/SwiftShader|llvmpipe/i.test(renderer.getContext().getParameter(low.UNMASKED_RENDERER_WEBGL));
   software=!!soft
+  const limited=software||(globalThis.navigator?.deviceMemory??8)<=4
   const preset=profile(settings)
   renderer.shadowMap.enabled=settings.tier!==0
   const maxSize=preset.texture
@@ -128,13 +129,14 @@ export function display(canvas){
    renderer.initTexture(t)
    // Each surface can occupy more than 16 MiB before mip generation.
    // Two decoders run in parallel; fence their aggregate staging footprint.
-   if(k%2===0||k===n)return settle()
-  },s,false)
+   if(limited||k%2===0||k===n)return settle()
+  },s,false,limited)
   if(aborted){assets.stream?.stop();assets.store?.dispose();assets.paintings?.close?.();guard()}
   assets.settle=settle
   // Keep room bakes and GLB sampling independent of the entry tier.
   // A later upgrade must not inherit reduced contact masks from earlier halls.
   assets.compactCache=settings.tier===0
+  assets.constrainedGPU=limited
   // Release decoder-side bitmaps once their immutable pixels are resident.
   // On context restoration the game reconstructs the current floor.
   for(const t of assets.textures)t.onUpdate=()=>t.image?.close?.()
@@ -154,7 +156,12 @@ export function display(canvas){
   v=createWorld(s.f,s.g,s.world,s.chapter,s.items,assets)
   await v.scene.userData.land15?.ready
   guard()
-  v.scene.userData.land15?.warm?.(assets)
+  report(.773,'准备庭院与远景')
+  const staging=preloadQueue(assets,settle,guard,{limit:(software?5:10)*1024*1024})
+  uploadStats=staging.stats
+  v.scene.userData.land15?.warm?.(staging)
+  await staging.drain()
+  guard()
   gadgets?.dispose();gadgets=s.f===10?null:gadgetRig(v.scene,hands,s)
   warmer=film.stageFor(v.scene,camera)
   assets.stageShader=warmer.batch
@@ -169,7 +176,7 @@ export function display(canvas){
    const soft=id===2||type!=='floor'||[1,5,6,9].includes(s.f)
    soundAt(soft?'caseSoft':'caseHard',p,Math.min(1,v*.19))
   })
-  impacts=impactCloud(v.scene,s.world,s.f);if(settings.tier===0)v.scene.environment=null
+  impacts=impactCloud(v.scene,s.world,s.f,soundAt);if(settings.tier===0)v.scene.environment=null
   tracing=s.f===10?null:localLight(s.world)
   v.scene.userData.secondary=tracing?.field
   hands.environment=settings.tier===0?null:assets.sky;hands.environmentIntensity=.36
@@ -189,9 +196,10 @@ export function display(canvas){
    const staged=new Set()
    model.traverse(m=>{
     if(m.geometry&&!staged.has(m.geometry)&&m.geometry.attributes?.position?.count>64){
-     assets.stageGeometry(m.geometry);staged.add(m.geometry)
+     staging.stageGeometry(m.geometry);staged.add(m.geometry)
     }
    })
+   await staging.drain()
    await new Promise(r=>setTimeout(r,0))
   }
   guard();report(.937,"校准武器与镜头")
@@ -209,8 +217,9 @@ export function display(canvas){
     if(s.state.loadout.includes(key)){
      const root=guns[key]??=makeWeapon(key)
      root.traverse(o=>{
-      if(o.geometry&&!uploaded.has(o.geometry)){assets.stageGeometry(o.geometry);uploaded.add(o.geometry)}
+      if(o.geometry&&!uploaded.has(o.geometry)){staging.stageGeometry(o.geometry);uploaded.add(o.geometry)}
      })
+     await staging.drain()
     }
     await new Promise(r=>setTimeout(r,0))
    }
@@ -221,7 +230,7 @@ export function display(canvas){
   await film.precompile(v.scene,camera,s.f===10?null:hands,handcam)
   guard();report(.95,"准备首帧")
   if(typeof window!=='undefined')await new Promise(r=>setTimeout(r,24))
-  swayX=swayY=0;yaw=s.p.yaw;pitch=s.p.pitch;particles=[]
+  swayX=swayY=0;yaw=s.p.yaw;pitch=s.p.pitch
  }
  async function applyQuality(settings,report){
   if(!v||!liveAssets||settings.tier===activeTier)return
@@ -246,7 +255,7 @@ export function display(canvas){
    const family=gun.userData.base
    casings.pop(family,gun);muzzle.pop(family,gun);return
   }
-  if(event==='hit'){a.enemy?.obj?.userData.hit?.(s.status.t,a.head,s.status.eyeX,s.status.eyeZ,a.damage);return}
+  if(event==='hit'){impacts.actorHit(a,s);a.enemy?.obj?.userData.hit?.(s.status.t,a.head,s.status.eyeX,s.status.eyeZ,a.damage);return}
   if(event==='item')v.giveItem(a)
   if(event==='weapon')weapon(a)
   if(event==='spark'){
@@ -260,13 +269,7 @@ export function display(canvas){
    }
    return
   }
-  if(event==='tracer'){
-   const obj=bulletPool.pop()??v.halo('#ff9c48',1.1,.9)
-   obj.scale.set(1.1,1.1,1)
-   obj.position.set(a.x,a.muzzleY??1.35,a.z)
-   v.scene.add(obj)
-   particles.push({obj,t:.13})
-  }
+  if(event==='tracer'){impacts.tracer(a);return}
  }
  function presentEnemy(e){
     const model=makeEnemy(e.kind,s.f)
@@ -335,10 +338,6 @@ export function display(canvas){
   }
   actors(t)
   wearer?.lower(p,a)
-  for(let i=particles.length-1;i>=0;i--){
-   const m=particles[i];m.t-=dt;m.obj.scale.multiplyScalar(.86)
-   if(m.t<0){v.scene.remove(m.obj);if(bulletPool.length<36)bulletPool.push(m.obj);particles.splice(i,1)}
-  }
   hold15(gun,a,t,s,walk,axis,swayX,swayY)
   // The sling carries the weapon while both palms are planted.
   gun.visible=reach<.68
@@ -347,9 +346,9 @@ export function display(canvas){
   braces?.draw(p,a,gun,dt)
   gun.updateMatrixWorld(true);gun.userData.align?.();muzzle.draw(dt,gun,a.aim,swayX,swayY)
   fireLight.position.copy(gun.userData.muzzle.getWorldPosition(keyDir))
-  fireLight.intensity=a.flash*12
+  fireLight.color.setHex(0xffbd7b);fireLight.distance=1.6;fireLight.intensity=a.flash*12
   casings.advance(dt,camera,handcam,gun)
-  impacts.draw(dt,canvas.height,s.p,s.status.t)
+  impacts.draw(dt,canvas.height,s.p,s.status.t,s,camera,fireLight.position,handcam,fireLight)
   tracing?.update(s.p)
   progress?.(.98,'编译材质并绘制首帧')
   film.draw(dt,v.scene,camera,s.f===10?null:hands,handcam,a,swayX,swayY,settings)
@@ -424,5 +423,5 @@ export function display(canvas){
   }
  }
  return {rackCamera:camera,load,abort,shutdown,settle,draw,size,renderLimit,effect,queue,applyQuality,photo,restore,capture,exportSize,focusAt:film.focusAt,info:renderer.info,timings,
-  stream:()=>v?{...v.stream(),...film.load(),shaders:warmer?.stats(),tier:activeTier,pacing:queue.stats(),gpu:timings.stats(),output:[canvas.width,canvas.height],software,damage:s.world.objects?.stats,debris:impacts?.stats?.()}:null}
+  stream:()=>v?{...v.stream(),uploads:uploadStats,...film.load(),shaders:warmer?.stats(),tier:activeTier,pacing:queue.stats(),gpu:timings.stats(),output:[canvas.width,canvas.height],software,damage:s.world.objects?.stats,debris:impacts?.stats?.()}:null}
 }

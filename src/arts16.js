@@ -1,3 +1,4 @@
+import {miniature} from './florist18.js'
 import {WOOD as W,METAL as M,ENAMEL as E,CLOTH as T,LIGHT as L,FOOD as F} from './propsWorkshop.js'
 const {PI,sin,cos}=Math,tau=2*PI
 const ivory=0xe9dbb9,black=0x151720,wood=0x713d25,brass=0xd8a34b,ruby=0xad3347,copper=0xaf5729,green=0x397248,cream=0xf3d2a3
@@ -21,27 +22,24 @@ export function installAnnex(kind){
    })
   }
  })
- kind('coral','赤枝珊瑚 橙角珊瑚 海扇珊瑚 石松珊瑚 黄鹿角 杯形珊瑚','浅礁 海葵 群管 丛礁 珠贝 软藻',({u,v,dye,trim,o,rod,cyl})=>{
+ kind('coral','赤枝珊瑚 橙角珊瑚 海扇珊瑚 石松珊瑚 黄鹿角 杯形珊瑚','浅礁 海葵 群管 丛礁 珠贝 软藻',({u,v,dye,trim,o,rod,cyl,patch,large})=>{
   o(0x87654c,0,.123,0,.62,.184,.447)
   each(4+u,(i,a)=>{
    const h=.771+.262*cos(i*3.59)+.082*u,x=.517*sin(a),z=.269*cos(a)
    rod(i%2?ruby:dye,t=>.096-.059*t,[[0,.173,0],[x*.358,h*.48,z*.34],[x,h*.762,z],[x*.914,h,z]],E)
    for(const s of signs)rod(ruby,t=>.048-.021*t,[[x*.739,h*.653,z*.807],[x+s*.143,h*.839,z],[x+s*.11,h+.137,z]],E)
+   for(const s of signs){
+    const X=x+s*.11,Y=h+.137
+    patch(0xfd8769,E,large?12:7,3,(u,v)=>{
+     const a=u*tau,r=.029*(1+.157*cos(6*a))*(1-v*v*.65)
+     return [X+r*sin(a),Y-.008+.043*v+.006*cos(6*a)*v,z+r*cos(a),.63+.45*v]
+    })
+    if(large)each(3,(j,b)=>rod(0xf4a58b,.009,[[X,Y,z],[X+.05*cos(b),Y+.041,z+.05*sin(b)]],E,4))
+   }
   })
   each(v+1,i=>cyl(trim,(i-v*.5)*.612/(v+1),.305,.263,.064,.234+.048*cos(i*4),.048))
  })
- kind('bonsai','岭南榕树 雪松盆景 水杉盆景 江南红枫 青梅盆景 紫藤盆景','山石 双山 竹篱 玉石群 月石 山径石',({u,v,dye,rod,o,cyl})=>{
-  cyl(dye,0,.121,0,.432,.242,.582,E,16)
-  cyl(wood,0,.244,0,.536,.035,.536,W)
-  const h=1.218+.087*u
-  rod(wood,t=>.113-.075*t,[[0,.2,0],[.184,h*.41,0],[-.172,h*.7,0],[0,h,0]],W)
-  each(4+u,(i,a)=>{
-   const x=.517*sin(a),z=.372*cos(a),y=h*(.546+.386*i/(u+4))
-   rod(wood,.043,[[(y<h*.57?.121:-.129),y,0],[x*.672,y+.083,z*.75],[x,y+.195,z]],W,5)
-   o([green,0x436865,0x477647,ruby,0xd78996,0x764689][u],x,y+.193,z,.33,.174+.062*sin(3*i),.232,T,9)
-  })
-  each(v+1,(i,a)=>o(i%2?cream:0x556569,.359*sin(a),.294,.367*cos(a),.093,.127,.082))
- })
+ kind('bonsai','岭南榕树 雪松盆景 水杉盆景 江南红枫 青梅盆景 紫藤盆景','山石 双山 竹篱 玉石群 月石 山径石',miniature)
  kind('fan','团扇 宫扇 扇面屏 折扇 鎏金扇 羽扇',finials,({u,v,dye,trim,patch,rod,foot,crown})=>{
   foot(.522)
   const d=.714+.173*u,y=.482+.058*u
@@ -53,6 +51,10 @@ export function installAnnex(kind){
     return [r*sin(h),y+r*cos(h),-.037*sin(x*PI)*t]
    })
    rod(trim,.013,[[0,y,.018],[sin(a),y+cos(a),.012]],M,5)
+   for(const R of [.719,.954])patch(brass,M,6,1,(j,t)=>{
+    const r=R+.015*t,theta=a+j*2*d/(8+u)
+    return [r*sin(theta),y+r*cos(theta),.003-.037*sin(j*PI)*(r-.127)/.873]
+   })
   })
   crown(0,.138,0,.185,v)
  })
@@ -86,6 +88,10 @@ export function installAnnex(kind){
   rod(trim,.034,[[-.699,1.492,0],[.699,1.492,0]])
   patch(dye,T,30,14,(x,y)=>[(x-.5)*1.213,1.477-y*(.654+.12*u-.249*cos(u*x*PI*2)),.044+.073*y*sin(x*5*PI),.781+.194*cos(x*8*PI)])
   each(9,i=>rod(trim,.008,[[(i-4)*.137,1.492,.039],[(i-4)*.137,1.393,.055]],M,5))
+  for(const line of [.817,.956])patch(trim,T,56,1,(x,t)=>{
+   const y=line+.019*t
+   return [(x-.5)*1.213,1.477-y*(.654+.12*u-.249*cos(u*x*PI*2)),.051+.073*y*sin(x*5*PI)]
+  })
   crown(0,1.698,0,.159,v)
  })
  kind('playhouse','剪影剧台 布偶剧院 弦偶戏台 歌剧院 木偶戏棚 演武场',finials,({u,v,b,o,rod,cyl,crown,dye})=>{

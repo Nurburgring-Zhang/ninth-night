@@ -8,7 +8,7 @@ import {bounds} from '../src/bounds.js'
 import {tactics,session,fresh} from '../src/session.js'
 const read=f=>readFileSync(f,'utf8')
 const art=JSON.parse(read('assets/art.json'))
-const fd=openSync(process.env.OUT||'NinthNight-R17.html','r')
+const fd=openSync(process.env.OUT||'NinthNight-R19.html','r')
 const size=fstatSync(fd).size,sha=createHash('sha256')
 const pool=Buffer.allocUnsafe(1024*1024)
 let tail=''
@@ -65,7 +65,10 @@ assert.equal(expectedNames.size,0)
 assert.equal(segment(start,size-start).toString().trim(),'</body></html>')
 console.log('PASS',entries.length,'channels',pages,'pages',total,'raw bytes')
 closeSync(fd)
-assert(first.includes('NINTH NIGHT R17'))
+assert(first.includes('NINTH NIGHT R19'))
+assert(first.includes('id="review19"'))
+assert.equal(JSON.parse(read('audit19.json')).results.length,24)
+assert.deepEqual(JSON.parse(read('tools/index19.json')).streams.map(o=>o.id),entries.map(o=>o.id))
 assert(first.includes('<script type="application/zip" id="nn-project">'))
 assert.equal(art.length,24)
 const expanded=JSON.parse(read('assets/galleryR11.json'))
@@ -84,7 +87,7 @@ for(const a of [...art,...expanded]){
 }
 assert(first.includes(readFileSync('assets/fortress.png').toString('base64')))
 assert.equal(new Set(tactics).size,9)
-const test=JSON.parse(read('tests/run16.json'))
+const test=JSON.parse(read('tests/run19.json'))
 assert.equal(test.campaigns.length,3)
 assert.equal(test.exactReplays,3)
 for(const c of test.campaigns){assert(c.finished);assert.equal(c.totals.kills,684);assert.equal(c.totals.rooms,1260)}

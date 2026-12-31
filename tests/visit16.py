@@ -38,7 +38,7 @@ with TemporaryDirectory() as tmp,sync_playwright() as p:
         page.screenshot(path=str(dst/(name+'.jpg')),type='jpeg',quality=92)
     def click(selector):
         page.evaluate('s=>document.querySelector(s).click()',selector)
-    for i,title in enumerate(['听泉亭','亭上听泉','玉璧莲座','白鹤亮翅','双耳青花尊','星轨','海堤藏珍','万国城']):
+    for i,title in enumerate(['听泉亭','亭上听泉','玉璧莲座','白鹤亮翅','双耳青花尊','星轨','花径晨露','莲前春色','潮汐竖琴','孔雀开屏','逐浪金帆','海堤藏珍','瀑下听潮','溯源','万国城']):
         click('.fv-tour')
         assert page.evaluate('document.querySelector(".fv-title").textContent')==title
         shot('visit'+str(i))

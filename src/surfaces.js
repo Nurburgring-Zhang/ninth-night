@@ -66,21 +66,52 @@ export function contactShade(geometry,detail=52){
       }
     }
   }
+  // Bake the ambient hemisphere into linear vertex colours. A cavity
+  // under an overhang receives warmer floor fill. Open faces keep the
+  // cooler sky response. No screen or light-space term is baked twice.
   const dirs=[1,d,dd,-1,-d,-dd]
   for(let i=0;i<a.length;i+=3){
     const x=a[i]*scale+x0,y=a[i+1]*scale+y0,z=a[i+2]*scale+z0
     const nx=n.array[i],ny=n.array[i+1],nz=n.array[i+2]
     const near=((x+1.52*nx)|0)+d*((y+1.52*ny)|0)+dd*((z+1.52*nz)|0)
     const far=((x+3.1*nx)|0)+d*((y+3.1*ny)|0)+dd*((z+3.1*nz)|0)
-    let occlusion=bits[near]*.19+bits[far]*.07
+    let occlusion=bits[near]*.19+bits[far]*.07,upper=0,lower=0
     for(let j=0;j<6;j++){
       const axis=j%3,cos=(axis===0?nx:axis===1?ny:nz)*(j>=3?-1:1)
       if(cos<-.3)continue
-      occlusion+=bits[near+dirs[j]]*.052+bits[far+dirs[j]*2]*.042
+      const block=bits[near+dirs[j]]*.052+bits[far+dirs[j]*2]*.042
+      if(j===1)upper=block
+      if(j===4)lower=block
+      occlusion+=block
     }
-    const k=1-Math.min(.68,occlusion)
-    c.array[i]*=k;c.array[i+1]*=k;c.array[i+2]*=k
+    const ao=Math.min(.7,occlusion+.37*upper)
+    const k=1-ao
+    const bounce=Math.min(.08,Math.max(-.08,(upper-lower)*.52-ny*ao*.079))
+    c.array[i]*=k*(1+bounce);c.array[i+1]*=k*(1+.11*bounce);c.array[i+2]*=k*(1-.87*bounce)
   }
+  geometry.userData.bake19=detail
+  return geometry
+}
+export function framePatina(mat){
+  mat.customProgramCacheKey=()=>'chased-gilt19'
+  mat.onBeforeCompile=s=>{
+   s.uniforms.relief={value:fields()}
+   s.vertexShader=vary+s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vObjectP=position;vObjectN=normal;')
+   s.fragmentShader=vary+s.fragmentShader.replace('void main() {',fieldShader+embossShader+'\nvoid main() {')
+    .replace('#include <metalnessmap_fragment>',weightShader+`
+     vec4 fleck=surfaceNoise(vObjectP*4.84,w);
+     float gilt=smoothstep(.24,.51,vColor.r);
+     float ridge=dot(vObjectP,vec3(237.,237.,54.));
+     float tooth=cos(ridge)*(1.-smoothstep(.72,2.97,fwidth(ridge)));
+     float raw=(fleck.g-.53)+.18*(fleck.r-.5);
+     float metalnessFactor=mix(.067,.78,gilt);
+     roughnessFactor=clamp(.49-.21*gilt+.27*raw+.085*fleck.a,.17,.7);
+     diffuseColor.rgb*=1.+.31*raw+.08*tooth;
+     float chased=.00026*raw+.000099*tooth-.00017*fleck.a;
+    `)
+    .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal=emboss(normal,chased);')
+  }
+  return mat
 }
 
 const vary='varying vec3 vObjectP,vObjectN;\n'
@@ -165,7 +196,7 @@ export const napShader=`
 `
 export function furnishing(mat){
   mat.name='Inlaid timber / marble / velvet / enamel'
-  mat.customProgramCacheKey=()=> 'furnishing:relief12'
+  mat.customProgramCacheKey=()=> 'furnishing:relief18'
   mat.onBeforeCompile=s=>{
     s.uniforms.relief={value:fields()}
     s.vertexShader=vary+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
@@ -205,6 +236,13 @@ export function furnishing(mat){
       roughnessFactor=clamp(roughnessFactor+shade*.31+.064*pores+.22*oxide-.041*polish
                           +scuff*(.17-.31*alloy)-.045*nnRing+.048*nnVein-.046*wood-.034*marble,.13,.99);
       float reliefHeight=.00029*ridges-.00012*scuff+.00032*shade*wood+.00013*oxide+.000092*nnRing-.00011*nnVein+.000042*nnWelt;
+      float cutPhase=dot(vObjectP,vec3(13.2,194.,51.9))+shade*.36;
+      float mill=alloy*sin(6.283185*cutPhase)*(1.-smoothstep(.13,.46,fwidth(cutPhase)));
+      float pinholes=marble*smoothstep(.57,.81,grain.g+.35*shade)*smoothstep(.04,.35,pores);
+      float stain18=wood*smoothstep(.54,.83,grain.g+.19*nnRing)*smoothstep(.42,.71,patina.g);
+      diffuseColor.rgb*=1.+.046*mill-.208*pinholes-.127*stain18;
+      reliefHeight+=.000044*mill-.000131*pinholes-.000096*stain18;
+      roughnessFactor=clamp(roughnessFactor+.063*mill+.132*pinholes+.061*stain18,.119,.99);
       `)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
         normal=emboss(normal,reliefHeight);`)

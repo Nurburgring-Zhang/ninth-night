@@ -1,3 +1,4 @@
+import {joinery} from './joinery18.js'
 import {Mesh} from 'three'
 import {cell} from './grid15.js'
 import {buildStone} from './masonry.js'
@@ -6,7 +7,7 @@ const names=['抽屉式图匣','描金漆屏','长凳皮箱','装帧书车','铸
 export function addFittings(parent,entries,id,mats,exclusive){
  const p=cell(id)
  for(const b of entries??[]){
-  const {slab,sweep,frame,turn,finish}=buildStone(),a=b.b-b.a,c=b.d-b.c,sideways=Math.abs(Math.sin(b.turn))>.5,w=sideways?c:a,d=sideways?a:c,h=b.h,z=d*.5
+  const piece=buildStone(),{slab,sweep,frame,turn,finish}=piece,a=b.b-b.a,c=b.d-b.c,sideways=Math.abs(Math.sin(b.turn))>.5,w=sideways?c:a,d=sideways?a:c,h=b.h,z=d*.5
   const n=b.design,num=(b.floor*71+id*29+n*13+b.group16*101),metal='iron',wood=mats.timber?'timber':mats.metal?'metal':metal
   const board=b.stock16==='metal'?metal:wood
   const ink=[0x224744,0x612e28,0x59493a,0x323b3c,0x59432d,0x4d3130,0x3e4a53,0x164249,0x4d3649][b.floor-1]
@@ -100,6 +101,7 @@ export function addFittings(parent,entries,id,mats,exclusive){
    if(n!==8)for(const side of [-1,1])slab(n===5?wood:metal,n===5?0x6a5738:brass,side*w*.33,h*.5,0,.041,h,d,.008)
    else for(let j=-3;j<=3;j++)slab(metal,brass,j*w*.127,h*.72,z-.006,.025,.025,.012,.005)
   }
+  joinery(piece,n,w,h,z,num,wood,oak,ink)
   for(const [k,geo] of Object.entries(finish().data)){
    geo.rotateY(b.turn).translate(b.x-p.x,0,b.z-p.z)
    const mesh=new Mesh(geo,mats[k])

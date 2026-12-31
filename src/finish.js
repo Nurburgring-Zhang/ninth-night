@@ -25,7 +25,8 @@ export async function retune(assets,maxSize,report){
   t.dispose()
   t.image=next;t.anisotropy=anisotropy(maxSize);t.needsUpdate=true
   assets.upload(t)
-  report?.(++i,assets.textures.length)
+  i++;report?.(i,assets.textures.length)
+  if(!(i%2)||i===assets.textures.length)await assets.settle?.()
  }
 }
 // Relight the photo maps in linear space. Coordinates stay fixed in the room when peeking.
@@ -176,7 +177,15 @@ const response=`
   diffuseColor.rgb*=vec3(1.)-nnMineral*vec3(.124,.112,.083)-nnEnd*vec3(.19,.224,.236);
   diffuseColor.rgb+=nnResin*vec3(.0084,.0031,.0012)*(.24+grain*.28);
   roughnessFactor=clamp(roughnessFactor+.086*nnEnd+.074*nnMineral-.047*nnResin,.12,.97);
-  float reliefHeight=finishProfile.z*(.29*nnBrush-.62*nnStonePore+.48*pores+.88*weave+.65*grain-.68*scratch+.48*rust+.28*verdigris-.72*chip+.15*fibre);
+  // Crossed warp and weft, in textile UVs. Keep high frequency
+  // filaments out of unresolved pixels instead of sparkling at a distance.
+  vec2 nnThreadUV=vMapUv*vec2(343.,419.)+vec2(.33,-.24)*grain;
+  vec2 nnResolve=1.-smoothstep(vec2(.15),vec2(.47),fwidth(nnThreadUV));
+  vec2 nnCrossFiber=cos(6.28318*nnThreadUV)*nnResolve;
+  float nnLoom=finishType.y*(nnCrossFiber.x*(.53+.19*nnCrossFiber.y)+nnCrossFiber.y*.42);
+  diffuseColor.rgb*=1.+.064*nnLoom;
+  roughnessFactor=clamp(roughnessFactor-.063*nnLoom,.12,.98);
+  float reliefHeight=finishProfile.z*(.26*nnLoom+.29*nnBrush-.62*nnStonePore+.48*pores+.88*weave+.65*grain-.68*scratch+.48*rust+.28*verdigris-.72*chip+.15*fibre);
 `
 const lighting=`
   // Sconces on this specific wall; warm bounce falls off over plaster and brass.
@@ -216,7 +225,10 @@ const lighting=`
   }
   // A rubbed varnish acts as a thin coat across the waxed traffic lane.
   // Narrow fresnel is neutral over wood, broad and tinted on cloth.
-  float nnCoat=finishType.w*.80+wetness*.48+track*.54;
+  // Dry broken lacquer no longer reflects a continuous warm stripe.
+  float nnCoat=(finishType.w*.80+track*.54)*(1.-.84*nnEnd)*(1.-.54*scratch)+wetness*.48;
+  float nnNap=abs(dot(toEye,vec3(.46,.831,.31)));
+  outgoingLight+=finishType.y*diffuseColor.rgb*spill*(.04+.057*nnLoom)*(1.-clamp(nv,.0,1.))*nnNap*ambientOcclusion;
   float nnFres=1.-clamp(nv,.0,1.);
   outgoingLight+=spill*nnCoat*min(.32,.0028*glint)*(.09+.37*nnFres*nnFres)*ambientOcclusion;
   outgoingLight+=finishType.y*diffuseColor.rgb*.32*nnFres*nnFres*spill*min(1.,.25+bounce);
@@ -287,7 +299,7 @@ export function surfaceSets(f){
  if(party)ids.metal="metal_plate_02"
  return ids
 }
-export async function library(f,maxSize=2048,useEnvironment=true,stage){
+export async function library(f,maxSize=2048,useEnvironment=true,stage,serialized=false){
  if(useEnvironment)sky??=new HDRLoader().loadAsync(SURFACES.church_museum.hdri).then(t=>{t.mapping=T.EquirectangularReflectionMapping;return t})
  if(f===10)return {sky:useEnvironment?await sky:null,mats:{},textures:[]}
  const ids=surfaceSets(f)
@@ -309,7 +321,7 @@ export async function library(f,maxSize=2048,useEnvironment=true,stage){
  const channels=queue.length
  async function next(){while(queue.length)await queue.shift()()}
  try{
-  const result=await Promise.allSettled(Array.from({length:maxSize<1024?1:2},next))
+  const result=await Promise.allSettled(Array.from({length:serialized||maxSize<1024?1:2},next))
   const bad=result.find(r=>r.status==='rejected')
   if(bad)throw bad.reason
  }catch(err){for(const m of textures){m.dispose();m.image?.close?.()}throw err}

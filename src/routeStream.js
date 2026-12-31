@@ -50,15 +50,17 @@ export function residency(g,i,n=-1,candidates=portalRooms(g,i)){
  const rank=candidates.map(j=>({j,d:w(j)})).sort((l,r)=>l.d-r.d)
  return [...new Set([...seed,...rank.map(v=>v.j)])]
 }
-export function floorStream(game,small,aspects,slots,compact=small){
+export function floorStream(game,small,aspects,slots,compact=small,cap=0){
  const {world,g,f,chapter}=game
  const payloads=new Map(),done=new Set(),waiters=new Set(),templates=new Set()
  const choices=g.links.map((_,i)=>residency(g,i,-1,roomQueue(g,i,3)))
  const primary=g.links.map((_,i)=>portalRooms(g,i))
  const advances=primary.map((_,i)=>new Map(g.links[i].map(n=>[n,residency(g,i,n,crossingOrder(primary,choices,i,n))])))
  const entry=game.p?room(game.p.x,game.p.z):g.start
- const priority=residency(g,entry,-1,diagonalRooms(g,entry)).slice(0,compact?8:13)
- const templatesByRoom=g.links.map((_,i)=>world.furniture.filter(o=>o.i===i).map(o=>o.variant*100+o.edition))
+ const priority=residency(g,entry,-1,diagonalRooms(g,entry)).slice(0,cap||(compact?8:13))
+ const templatesByRoom=g.links.map(()=>[]),walls=g.links.map(()=>[])
+ for(const o of world.furniture)templatesByRoom[o.i].push(o.variant*100+o.edition)
+ for(const w of world.walls)walls[w.i].push(w)
  // Do not structured-clone live solids. Runtime collision hooks contain
  // closures and indexed pieces that do not belong in any worker.
  const parts=slots&&g.links.map((_,id)=>({plinth:{...world.cases[id]},slots,
@@ -66,9 +68,9 @@ export function floorStream(game,small,aspects,slots,compact=small){
   barrier:world.barriers[id]?{...world.barriers[id]}:null,riser:world.risers[id]?{...world.risers[id]}:null}))
  const keys=priority.flatMap(id=>templatesByRoom[id])
  let making=-1,order=priority,stopped=false,worker=null,furn=null,url=null,at=-1,waiting=[],roomTimer,modelTimer
- const stats={received:0,prebuilt:0,hydrate:0,fallback:0,syncBuild:0,peakBuildMs:0,peakAttachMs:0,workerPayloadBytes:0,peakPayloadBytes:0,deferred:0,activated:0,evicted:0,hotAttaches:0,peakHotAttachMs:0,stagedTextures:0,stagedBuffers:0,templates:0,workerFailures:0}
+ const stats={received:0,prebuilt:0,hydrate:0,fallback:0,syncBuild:0,peakBuildMs:0,peakAttachMs:0,workerPayloadBytes:0,peakPayloadBytes:0,deferred:0,activated:0,evicted:0,hotAttaches:0,peakHotAttachMs:0,stagedTextures:0,stagedBuffers:0,templates:0,workerFailures:0,roomWorkerMs:0,roomWorkerPeakMs:0,displayWorkerMs:0,displayWorkerPeakMs:0,discarded:0,prioritized:0}
  const replies=new Map()
- let serial=0
+ let serial=0,priorityEnd=priority.length
  function relight(occluders,lights,receive){
   if(stopped||!worker)return
   const id=++serial
@@ -89,7 +91,7 @@ export function floorStream(game,small,aspects,slots,compact=small){
    const centre=cell(id)
    const local=world.buckets?.[id]??world.solids
    const contact=local.filter(b=>Math.abs(b.x-centre.x)<=5.7&&Math.abs(b.z-centre.z)<=5.7).map(({type,x,z,a,b,c,d,h})=>({type,x,z,a,b,c,d,h}))
-   worker.postMessage({parts:parts?.[id],indexShots:true,args:[f,id,world.walls.filter(w=>w.i===id),chapter.rooms[id],g.boss===id,g.start===id],aspects,occluders:blockers(local,centre),small,contact,centre})
+   worker.postMessage({parts:parts?.[id],indexShots:true,args:[f,id,walls[id],chapter.rooms[id],g.boss===id,g.start===id],aspects,occluders:blockers(local,centre),small,contact,centre})
    roomTimer=setTimeout(()=>disable(0),60000)
  }
  function dispatch(){
@@ -111,6 +113,9 @@ export function floorStream(game,small,aspects,slots,compact=small){
      replies.delete(data.probeId);done?.(data.field);return
     }
     clearTimeout(roomTimer);at=-1
+    stats.roomWorkerMs+=data.workerMs||0
+    stats.roomWorkerPeakMs=Math.max(stats.roomWorkerPeakMs,data.workerMs||0)
+    if(!order.includes(data.id)||done.has(data.id))stats.discarded++
     if(order.includes(data.id)&&!done.has(data.id)){payloads.set(data.id,data);stats.received++
       stats.workerPayloadBytes+=data.bytes||0
       stats.peakPayloadBytes=Math.max(stats.peakPayloadBytes,stats.workerPayloadBytes)}
@@ -121,6 +126,8 @@ export function floorStream(game,small,aspects,slots,compact=small){
    furn=new Worker(url);furn.onerror=()=>disable(1)
    furn.onmessage=({data})=>{
     if(stopped||!furn||making!==data.v*100+data.e)return
+    stats.displayWorkerMs+=data.workerMs||0
+    stats.displayWorkerPeakMs=Math.max(stats.displayWorkerPeakMs,data.workerMs||0)
     clearTimeout(modelTimer);making=-1;loadDisplayTemplate(data);templates.add(data.v*100+data.e);stats.templates++
     notify();dispatch()
    }
@@ -129,12 +136,26 @@ export function floorStream(game,small,aspects,slots,compact=small){
  }
  function target(id,depth,next=-1,limit=compact?8:13){
    order=depth===3?(advances[id].get(next)??choices[id]):roomQueue(g,id,depth)
-   order=order.slice(0,limit+(limit===8?3:5))
+   priorityEnd=1+g.links[id].length
+   if(next>=0){
+    // A pair of four-way crossings needs eight worker packets. Keep
+    // the destination exits first when only five whole rooms fit.
+    const junction=new Set([id,next,...g.links[next],...g.links[id]])
+    priorityEnd=junction.size
+    if(limit<priorityEnd)order=[...junction,...order.filter(k=>!junction.has(k))]
+   }
+   order=order.slice(0,Math.max(priorityEnd,limit+(limit<=5?2:limit===8?3:5)))
    if(furn){
     const wanted=new Set(order.flatMap(i=>templatesByRoom[i]))
     waiting=[...wanted].filter(k=>!templates.has(k)&&k!==making);dispatch()
    }
-   for(const [j,p] of payloads)if(!order.includes(j)){payloads.delete(j);stats.workerPayloadBytes-=p.bytes||0}
+   // A brief reversal used to discard completed packets and re-carve
+   // them immediately afterwards. Keep at most two such packets within
+   // the existing spare packet budget, never reusing stale room state.
+   let spare=limit<=8?1:2
+   for(const [j,p] of payloads)if(!order.includes(j)&&(--spare<0||payloads.size>=(limit<=5?2:limit===8?3:5))){
+    payloads.delete(j);stats.workerPayloadBytes-=p.bytes||0;stats.discarded++
+   }
    kick();return order
  }
  function ready(i){
@@ -161,12 +182,23 @@ export function floorStream(game,small,aspects,slots,compact=small){
   done.add(i)
   return p
  }
+ function ensureTemplates(i){
+  if(!furn)return
+  const first=templatesByRoom[i].filter(k=>k!==making&&!templates.has(k))
+  if(!first.length||waiting[0]===first[0]&&first.every((k,j)=>waiting[j]===k))return
+  waiting=[...new Set([...first,...waiting])];dispatch()
+ }
  function requireRoom(i){
+  ensureTemplates(i)
   if(!worker||done.has(i)||payloads.has(i)||at===i)return
-  order=[i,...order.filter(n=>n!==i)].slice(0,compact?12:19)
-  if(furn){
-   const first=templatesByRoom[i].filter(k=>k!==making&&!templates.has(k))
-   waiting=[...new Set([...first,...waiting])];dispatch()
+  // Remote apertures must never jump the current room, near doors,
+  // or both ends of the crossing. A turn can reveal several at once.
+  const rank=order.indexOf(i)
+  if(rank<0||rank>priorityEnd){
+   if(rank>=0)order.splice(rank,1)
+   order.splice(priorityEnd,0,i)
+   order.length=Math.min(order.length,compact?12:19)
+   stats.prioritized++
   }
   kick()
  }
@@ -175,5 +207,5 @@ export function floorStream(game,small,aspects,slots,compact=small){
    if(url)URL.revokeObjectURL(url)
    payloads.clear();replies.clear();done.clear();notify()
  }
- return {warm,ready,take,stop,target,stats,relight,primary:i=>primary[i],requireRoom,hasShell:i=>!worker||payloads.has(i)||done.has(i),forget(i){stats.evicted++;done.delete(i);kick()},details:()=>({...stats,inflight:at,prepared:payloads.size})}
+ return {warm,ready,ensureTemplates,templateReady:k=>!furn||templates.has(k),take,stop,target,stats,relight,primary:i=>primary[i],requireRoom,hasShell:i=>!worker||payloads.has(i)||done.has(i),forget(i){stats.evicted++;done.delete(i);kick()},details:()=>({...stats,inflight:at,prepared:payloads.size})}
 }

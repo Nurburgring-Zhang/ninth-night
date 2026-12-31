@@ -605,7 +605,8 @@ export function session(save,difficulty,notify){
    a.mode='track'
   }
   a.sight=see
-  if((m.escape16||gadgets.shots.length)&&scatter16(a,t,dt,nav,enemies,gadgets.shots,advance,team,senses,skill))return
+  const committed=a.boss&&(gadgets.warn15||a.burst&&(f===1||f===6))
+  if(!committed&&(m.escape16||gadgets.shots.length)&&scatter16(a,t,dt,nav,enemies,gadgets.shots,advance,team,senses,skill,arena))return
   if(!a.alert){
    m.hunt=null
    if(a.last){m.nextPatrol=t+1.75;m.patrol=null}
@@ -633,7 +634,9 @@ export function session(save,difficulty,notify){
    return
   }
   if(!a.boss&&!ranged&&split16(a,t,dt,nav,enemies,advance,senses))return
-  const pursuit=!a.boss&&m.openUntil>t&&d<12.3&&d>2.6&&a.alert&&!a.pressure&&!a.order
+  // Losing sight leaves only the distance estimate from the reload sound.
+  const openingRange=see?d:m.openCost
+  const pursuit=!a.boss&&m.openUntil>t&&openingRange<12.3&&openingRange>2.6&&a.alert&&!a.pressure&&!a.order
   if(pursuit){
    if(!m.pushCounted){m.pushCounted=true;senses.pushes++}
    a.cover=m.ambush=m.circuit=m.bypass=null

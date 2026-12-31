@@ -71,6 +71,9 @@ export function lampDetail(A,x,y,z,size,cage,metal,tint){
  // Profiles are captured by the parent fixture's destructive index spans.
  for(const top of [0,1])turn(metal,tint,x,y+lo+top*span-.009,z,
    size*(cage?.82:.77),.017,t=>.95+.09*sin(t*2*PI),4,18)
+ // Ribbed socket shoulder and return lip beneath the shade.
+ turn(metal,tint,x,y+lo-.028,z,size*.52,.024,(t,a)=>(.88+.15*t)*(1+.073*cos(12*a)),2,24)
+ turn(metal,tint,x,y+lo+span+.005,z,size*.62,.024,t=>.9-.28*t+.12*sin(PI*t),3,16)
  const n=cage?4:3
  for(let i=0;i<n;i++){
   const t=i*2*PI/n+.43

@@ -10,8 +10,20 @@ export function duel15(a,f,t,dt,nav,world,actors,arena,advance,stats){
  // A contested arena, recent pressure or a broken sightline. Stop the
  // manoeuvre when a player turns the flank or the actual cover is lost.
  let order=m.rotate
+ // A broken vase on another floor wing used to interrupt every duel.
+ // On mutation, revalidate only this leg, its actual cover and exit.
+ const revision=world.revision||0
+ let invalid=false
+ if(order&&order.revision!==revision){
+  const {q,peek,phase}=order
+  const dest=phase==='peek'?peek:q
+  invalid=!nav.clearWalk(a,dest,a.radius)||!nav.visible(peek||q,goal,a.muzzleY,a.lastHeight)||
+    !!peek&&phase!=='peek'&&(!nav.clearWalk(q,peek,a.radius)||
+      nav.visible(q,goal,a.muzzleY,a.lastHeight)||nav.visible(q,goal,1.22,a.lastHeight))
+  order.revision=revision
+ }
  if(order&&(order.end<t||!present||range<2.26||dist(goal,order.obs)>4.8||
-   order.revision!==(world.revision||0)||melee&&a.sight&&range<3.4)){
+   invalid||melee&&a.sight&&range<3.4)){
   m.rotate=order=null;a.routeAge=0
  }
  if(!order){

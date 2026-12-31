@@ -1,7 +1,7 @@
 {
   "name": "ninth-night",
   "private": true,
-  "version": "17.0.0",
+  "version": "19.0.0",
   "dependencies": {
     "esbuild": "^0.28.2",
     "three": "^0.180.0"
@@ -9,7 +9,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "bash tests/run17.sh",
+    "test": "bash tests/run19.sh",
     "verify": "node tests/verify.mjs",
     "r8": "node --expose-gc tests/archive8.mjs && node --expose-gc tests/brass8.mjs && node --expose-gc tests/probe8.mjs && node --expose-gc tests/squad8.mjs && node --expose-gc tests/actor8.mjs && node --expose-gc tests/skin8.mjs && node --expose-gc tests/light8.mjs",
     "test:r11": "node tests/gallery11.mjs --hashes && node tests/threat11.mjs && node tests/destruction11.mjs && node tests/stream11.mjs && node tests/run.mjs --tactics",

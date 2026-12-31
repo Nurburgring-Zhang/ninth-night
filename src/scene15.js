@@ -49,7 +49,7 @@ function panelCull(group){
  const tiles=[]
  for(const o of group.children){
   // Keep animated birds, animals, boats and distance-switched flowers independent.
-  if(!o.isMesh&&!/^(听泉亭|白鹤|碧荷|双耳|海潮|玉璧|浑仪|海堤)/.test(o.name))continue
+  if(!o.isMesh&&!o.userData.gallery18&&!/^(听泉亭|白鹤|碧荷|双耳|海潮|玉璧|浑仪|海堤)/.test(o.name))continue
   const box=new T.Box3().setFromObject(o).expandByScalar(.47)
   tiles.push({o,box})
  }

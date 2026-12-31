@@ -9,12 +9,14 @@ import {bakeRelief} from './contact.js'
 import {packetForDisplay} from './decor.js'
 import {drawContact} from './contact.js'
 self.onmessage=({data:{args,aspects,occluders,small=false,indexShots=false,probe,template,contact,centre,parts}})=>{
+ const begin=performance.now()
  if(probe){
   const field=bakeProbes(occluders,probe.lights)
   self.postMessage({probeId:probe.id,field},[field.buffer]);return
  }
  if(template){
-  const {payload,buffers}=packetForDisplay(...template)
+  const {payload,buffers}=packetForDisplay(...template,true)
+  payload.workerMs=performance.now()-begin
   self.postMessage(payload,buffers);return
  }
  const {data,decor}=construct(...args),meshes={},spheres={},transfer=[]
@@ -49,5 +51,5 @@ self.onmessage=({data:{args,aspects,occluders,small=false,indexShots=false,probe
    ao=node.getContext('2d').getImageData(0,0,node.width,node.height).data
    transfer.push(ao.buffer)
  }catch{}
- self.postMessage({id:args[1],ao,projected,meshes,spheres,decor,depth,field,bench,shots,extras,bytes:transfer.reduce((n,b)=>n+b.byteLength,0)},transfer)
+ self.postMessage({id:args[1],workerMs:performance.now()-begin,ao,projected,meshes,spheres,decor,depth,field,bench,shots,extras,bytes:transfer.reduce((n,b)=>n+b.byteLength,0)},transfer)
 }

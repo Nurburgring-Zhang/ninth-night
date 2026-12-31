@@ -304,7 +304,7 @@ async function load(st){
   else radio(game.chapter?.intro||'海燕｜快！到机身旁边来，准备起飞。')
   if(!stored)banner('此浏览器无法持久保存，本次进度仅在页面内保留')
   else if(st.resume15)banner('已返回存储点　·　'+game.chapter.rooms[st.resume15.station])
-  else if(st.floor===1&&!mobile)banner('Q / E 探身　·　空格跳跃　·　M 地图　·　F6 摄影')
+  else if(st.floor===1&&!mobile)banner(innerWidth<560?'Q / E 探身　空格跳跃　M 地图':'Q / E 探身　·　空格跳跃　·　M 地图　·　F6 摄影')
   hud(0)
  }catch(e){
   if(serial!==generation)return

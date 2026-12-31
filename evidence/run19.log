@@ -1,0 +1,248 @@
+## junction19
+{ rooms: 1260, doors: 2916, largest: 8 }
+## budget19
+PASS { objects: 4, bytes: 248, batches: 3, yields: 3, peak: 120 }
+## perf19
+{
+  supports: 503,
+  tests: 384384,
+  broadChecks: 17128,
+  scenarios: {
+    ordinary: {
+      count: 830,
+      window: 600,
+      p50: 15,
+      p95: 15,
+      p99: 15,
+      peak: 15,
+      over50ms: 0
+    },
+    turn: {
+      count: 25,
+      window: 25,
+      p50: 15,
+      p95: 15,
+      p99: 15,
+      peak: 15,
+      over50ms: 0
+    },
+    door: {
+      count: 25,
+      window: 25,
+      p50: 15,
+      p95: 15,
+      p99: 15,
+      peak: 15,
+      over50ms: 0
+    },
+    turnDoor: {
+      count: 20,
+      window: 20,
+      p50: 15,
+      p95: 15,
+      p99: 87,
+      peak: 87,
+      over50ms: 1
+    }
+  }
+}
+## pacing13
+{"mockFrames":200,"maxQueued":2,"unsubmitted":120,"syncErrors":0,"leaks":0}
+## retune13
+{"uploaded":110,"peak":1,"open":0}
+## tactics19
+{"doors":9,"angles":9,"refused":18,"evades":9,"guards":9,"dual":18,"travel":66.04499999999925,"frames":1440,"heads":9,"reloadStops":9,"revisions":9,"behindCover":18,"arenaDodges":9}
+## exterior19
+{
+  profiles: 17,
+  deer: 6,
+  moorings: 8,
+  shorePiers: 30,
+  hullSamples: 960,
+  floorSamples: 136
+}
+{
+  castShapes: 14,
+  vertices: 253555,
+  shadeBytes: 253555,
+  dark: 180276,
+  lit: 13154,
+  filigree: 7392
+}
+## carving19
+{ count: 72, distinct: 72, tris: 144376, peak: 2316, frame: 8124 }
+## frame19
+file:///C:/Users/ADMINI%7E1/AppData/Local/Temp/r18exhibit-Nhdyh3/mesh.mjs:31
+  if(run.status!==0){writeFileSync(join(cache,'shader.glsl'),prog[35632]);throw Error(run.stderr)}
+                                                                                ^
+System.Management.Automation.RemoteException
+Error: Traceback (most recent call last):
+System.Management.Automation.RemoteException
+  File "D:\deepseekharness\ninth-night\tests\reflect.py", line 2, in <module>
+System.Management.Automation.RemoteException
+    from mesa import *
+System.Management.Automation.RemoteException
+  File "D:\deepseekharness\ninth-night\tests\mesa.py", line 10, in <module>
+System.Management.Automation.RemoteException
+    import resource
+System.Management.Automation.RemoteException
+ModuleNotFoundError: No module named 'resource'
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+    at reflect (file:///C:/Users/ADMINI%7E1/AppData/Local/Temp/r18exhibit-Nhdyh3/mesh.mjs:31:81)
+    at target.<computed> (file:///C:/Users/ADMINI%7E1/AppData/Local/Temp/r18exhibit-Nhdyh3/mesh.mjs:54:24)
+    at new WebGLProgram (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:6489:5)
+    at Object.acquireProgram (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:7392:14)
+    at getProgram (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:16928:28)
+    at setProgram (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:17191:15)
+    at WebGLRenderer.renderBufferDirect (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:15941:20)
+    at renderObject (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:16866:11)
+    at renderObjects (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:16835:6)
+    at renderScene (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:16675:36)
+System.Management.Automation.RemoteException
+Node.js v25.2.1
+## attack19
+{
+  stats: {
+    enemyMuzzles: 1,
+    armorHits: 1,
+    bashes: 1,
+    swipes: 1,
+    blasts: 4,
+    pulses: 6,
+    screened: 0,
+    reflections: 0
+  },
+  sounds: 1,
+  clipped: 0.18799999999999964
+}
+PASS occlusion, fallback, camera registration, hand light ownership
+## wreckage14
+{"families":{"wood":{"n":15,"stacks":3,"peak":0.10033661010237835,"codes":[1,6]},"stone":{"n":15,"stacks":0,"peak":0.2026575925050936,"codes":[0]},"metal":{"n":15,"stacks":2,"peak":0.054123747256299856,"codes":[2,8]},"glass":{"n":15,"stacks":0,"peak":0.007176956752325356,"codes":[3]},"lamp":{"n":15,"stacks":2,"peak":0.07099323676962252,"codes":[8,6,3]},"paper":{"n":18,"stacks":15,"peak":0.1539091544586821,"codes":[7,1,5]},"painting":{"n":15,"stacks":2,"peak":0.03069842821378933,"codes":[6,5]},"ceramic":{"n":15,"stacks":3,"peak":0.05592107228355217,"codes":[4]},"cloth":{"n":15,"stacks":9,"peak":0.10691738397420589,"codes":[5]},"sculpture":{"n":20,"stacks":1,"peak":0.2984768436629583,"codes":[0]}},"barriers":[{"f":1,"blocks":23,"stacks":11,"peak":0.5639911673186722},{"f":2,"blocks":26,"stacks":12,"peak":0.8431341781472201},{"f":3,"blocks":23,"stacks":7,"peak":0.5678064623868884},{"f":4,"blocks":26,"stacks":11,"peak":0.8262719348238212},{"f":5,"blocks":23,"stacks":9,"peak":0.5801569131325621},{"f":6,"blocks":26,"stacks":9,"peak":0.827136586623173},{"f":7,"blocks":23,"stacks":8,"peak":0.596454104746603},{"f":8,"blocks":26,"stacks":9,"peak":0.8448570324781344},{"f":9,"blocks":23,"stacks":12,"peak":0.5643833505503462}],"specimens":[{"key":"gothic_statue","material":"stone","n":24,"faces":110956},{"key":"horse_statue_01","material":"metal","n":22,"faces":87632},{"key":"carved_wooden_elephant","material":"wood","n":16,"faces":11008},{"key":"bronze_shark_statue","material":"metal","n":17,"faces":29336},{"key":"antique_ceramic_vase_01","material":"glass","n":12,"faces":37632},{"key":"bull_head","material":"stone","n":19,"faces":68592},{"key":"bronze_whale_statue","material":"metal","n":18,"faces":15264},{"key":"horse_head","material":"stone","n":18,"faces":48272},{"key":"bronze_ray_statue","material":"metal","n":18,"faces":7376}],"panels":2,"support":16,"stress":{"created":2846,"recycled":2462,"retained":384}}
+## salvageShaders14
+file:///C:/Users/ADMINI%7E1/AppData/Local/Temp/nn-wreck-wQbEb7/case.mjs:31
+  if(run.status!==0){writeFileSync(join(cache,'shader.glsl'),prog[35632]);throw Error(run.stderr)}
+                                                                                ^
+System.Management.Automation.RemoteException
+Error: Traceback (most recent call last):
+System.Management.Automation.RemoteException
+  File "D:\deepseekharness\ninth-night\tests\reflect.py", line 2, in <module>
+System.Management.Automation.RemoteException
+    from mesa import *
+System.Management.Automation.RemoteException
+  File "D:\deepseekharness\ninth-night\tests\mesa.py", line 10, in <module>
+System.Management.Automation.RemoteException
+    import resource
+System.Management.Automation.RemoteException
+ModuleNotFoundError: No module named 'resource'
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+    at reflect (file:///C:/Users/ADMINI%7E1/AppData/Local/Temp/nn-wreck-wQbEb7/case.mjs:31:81)
+    at target.<computed> (file:///C:/Users/ADMINI%7E1/AppData/Local/Temp/nn-wreck-wQbEb7/case.mjs:54:24)
+    at new WebGLProgram (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:6489:5)
+    at Object.acquireProgram (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:7392:14)
+    at getProgram (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:16928:28)
+    at setProgram (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:17191:15)
+    at WebGLRenderer.renderBufferDirect (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:15941:20)
+    at renderObject (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:16866:11)
+    at renderObjects (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:16835:6)
+    at renderScene (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:16675:36)
+System.Management.Automation.RemoteException
+Node.js v25.2.1
+## stream19 beam
+{"doors":2916,"reveals":16088,"previousMisses":5544,"missing":0,"rays":12600}
+## stream19 route
+{"report":{"doors":0,"reveals":0,"previousMisses":0,"missing":0,"rays":0},"beforeStream":{"received":10,"prebuilt":10,"hydrate":10,"fallback":0,"syncBuild":0,"peakBuildMs":0,"peakAttachMs":5.968200000000024,"workerPayloadBytes":0,"peakPayloadBytes":7990880,"deferred":0,"activated":10,"evicted":0,"hotAttaches":0,"peakHotAttachMs":0,"stagedTextures":79,"stagedBuffers":222,"templates":32,"workerFailures":0,"roomWorkerMs":933.0826000000003,"roomWorkerPeakMs":149.35730000000007,"displayWorkerMs":361.55730000000017,"displayWorkerPeakMs":43.321000000000026,"discarded":0,"prioritized":0,"approaches":0,"stageRuns":0,"stagePeakMs":0,"lateMeshes":0,"deferredDisplays":0,"hotTemplateBuilds":0,"paneTransfers":10,"coveredEntries":0,"entries":0,"inflight":-1,"prepared":0,"budget":13,"cached":10,"visible":0,"retired":0},"thread":{"samples":731,"p50":0,"p95":0,"p99":0,"max":0,"over16":0,"over50":0},"gc":116,"test":"room CPU only with inert texture sinks","step":17,"steps":120,"f":1,"route":[128,108,109,110,111,112,132],"roomCpu":{"samples":731,"p50":0.154,"p95":0.423,"p99":1.256,"max":6.374,"over16":0,"over50":0},"taskIntervals":{"samples":731,"p50":29.96,"p95":32.24,"p99":48.186,"max":61.417,"over16":550,"over50":7},"inputs":[{"i":2,"s":8,"now":4763.76,"wall":6.37,"update":0.36,"thread":0,"updateThread":0,"gap":16.16,"diff":{"visible":-1},"gc":[]},{"i":2,"s":88,"now":6837.49,"wall":0.19,"update":0.14,"thread":0,"updateThread":0,"gap":42.68,"diff":{},"gc":[]},{"i":3,"s":20,"now":8144.7,"wall":0.18,"update":0.12,"thread":0,"updateThread":0,"gap":38.38,"diff":{},"gc":[]},{"i":3,"s":40,"now":8713.55,"wall":0.44,"update":0.37,"thread":0,"updateThread":0,"gap":51.15,"diff":{"visible":1},"gc":[]},{"i":3,"s":119,"now":10760.07,"wall":0.19,"update":0.14,"thread":0,"updateThread":0,"gap":36.19,"diff":{},"gc":[]},{"i":4,"s":96,"now":13362.78,"wall":0.17,"update":0.11,"thread":0,"updateThread":0,"gap":47.68,"diff":{},"gc":[]},{"i":4,"s":97,"now":13409.48,"wall":0.18,"update":0.12,"thread":0,"updateThread":0,"gap":46.69,"diff":{},"gc":[]},{"i":4,"s":101,"now":13532.81,"wall":0.17,"update":0.11,"thread":0,"updateThread":0,"gap":44.96,"diff":{},"gc":[]},{"i":4,"s":105,"now":13660.93,"wall":0.13,"update":0.09,"thread":0,"updateThread":0,"gap":50.36,"diff":{"visible":-1},"gc":[]},{"i":5,"s":35,"now":14963.65,"wall":0.13,"update":0.09,"thread":0,"updateThread":0,"gap":38.88,"diff":{"visible":1},"gc":[]},{"i":5,"s":36,"now":15002.67,"wall":0.17,"update":0.1,"thread":0,"updateThread":0,"gap":39.02,"diff":{"visible":3},"gc":[]},{"i":5,"s":37,"now":15056.86,"wall":0.23,"update":0.14,"thread":0,"updateThread":0,"gap":54.19,"diff":{"visible":3},"gc":[]},{"i":5,"s":39,"now":15116.13,"wall":0.24,"update":0.14,"thread":0,"updateThread":0,"gap":36.32,"diff":{},"gc":[]},{"i":5,"s":103,"now":16829.57,"wall":0.2,"update":0.13,"thread":0,"updateThread":0,"gap":45.88,"diff":{},"gc":[]},{"i":5,"s":104,"now":16884.72,"wall":0.14,"update":0.1,"thread":0,"updateThread":0,"gap":55.15,"diff":{},"gc":[]},{"i":6,"s":48,"now":18547.19,"wall":0.18,"update":0.12,"thread":0,"updateThread":0,"gap":44.99,"diff":{"visible":2},"gc":[]},{"i":6,"s":49,"now":18588.34,"wall":0.15,"update":0.1,"thread":0,"updateThread":0,"gap":41.15,"diff":{"visible":1},"gc":[]},{"i":6,"s":102,"now":19936.37,"wall":0.21,"update":0.14,"thread":0,"updateThread":0,"gap":61.42,"diff":{},"gc":[]},{"i":6,"s":103,"now":19984.55,"wall":0.21,"update":0.14,"thread":0,"updateThread":0,"gap":48.19,"diff":{},"gc":[]},{"i":6,"s":105,"now":20062.11,"wall":0.32,"update":0.26,"thread":0,"updateThread":0,"gap":50.65,"diff":{},"gc":[]},{"i":6,"s":106,"now":20120.35,"wall":0.23,"update":0.15,"thread":0,"updateThread":0,"gap":58.24,"diff":{},"gc":[]},{"i":6,"s":108,"now":20189.43,"wall":0.27,"update":0.2,"thread":0,"updateThread":0,"gap":38.68,"diff":{"workerPayloadBytes":-7854487,"discarded":1,"prepared":-1},"gc":[]}],"result":{"received":23,"prebuilt":16,"hydrate":19,"fallback":0,"syncBuild":0,"peakBuildMs":0,"peakAttachMs":8.180299999999988,"workerPayloadBytes":14057212,"peakPayloadBytes":21911699,"deferred":0,"activated":19,"evicted":6,"hotAttaches":3,"peakHotAttachMs":1.5194999999985157,"stagedTextures":122,"stagedBuffers":351,"templates":49,"workerFailures":0,"roomWorkerMs":3106.0211000000027,"roomWorkerPeakMs":349.2513999999992,"displayWorkerMs":874.8277999999973,"displayWorkerPeakMs":212.09169999999904,"discarded":2,"prioritized":0,"approaches":12,"stageRuns":788,"stagePeakMs":8.209799999996903,"lateMeshes":6,"deferredDisplays":0,"hotTemplateBuilds":0,"paneTransfers":18,"coveredEntries":6,"entries":6,"inflight":-1,"prepared":2,"budget":13,"cached":13,"visible":6,"retired":0}}
+## craft18
+{
+  indoors: [ 36, 36 ],
+  garden: 14,
+  seaside: 30,
+  uniquePerSide: [ 10, 10, 5, 5 ],
+  geometries: 90
+}
+## botany18
+construction ms 566
+{
+  patches: 1027,
+  flowers: 51070,
+  stems: 12898,
+  species: [
+    104, 109, 38, 124,  64,
+     62,  80, 53,  47, 100,
+     49, 110, 53,  34
+  ],
+  roots: 37
+}
+leaf coverage [ 0.483, 0.248, 0.55, 0.494 ]
+[ 59, 1.68, 40 ] 489 55 303096
+[ 115, 2.7, 51 ] 687 19 236520
+[ 80, 3, 29 ] 619 34 264400
+[ 114, 66, 125 ] 162 0 41212
+[ 94, 2, 177 ] 68 20 83612
+vegetation, terrain, bird and deer geometry MB 26.981
+## fjord18
+{
+  buildMs: 266.58,
+  cachedMs: 6.27,
+  lifted: 301,
+  triangles: 739602,
+  meshes: 72,
+  MB: 15.79,
+  high: 205.0223388671875,
+  falls: 5,
+  rockyShores: 17
+}
+## inside18
+{ families: 72, scales: 2, triangles: 454022 }
+file:///C:/Users/ADMINI%7E1/AppData/Local/Temp/r18exhibit-ORF2h0/mesh.mjs:31
+  if(run.status!==0){writeFileSync(join(cache,'shader.glsl'),prog[35632]);throw Error(run.stderr)}
+                                                                                ^
+System.Management.Automation.RemoteException
+Error: Traceback (most recent call last):
+System.Management.Automation.RemoteException
+  File "D:\deepseekharness\ninth-night\tests\reflect.py", line 2, in <module>
+System.Management.Automation.RemoteException
+    from mesa import *
+System.Management.Automation.RemoteException
+  File "D:\deepseekharness\ninth-night\tests\mesa.py", line 10, in <module>
+System.Management.Automation.RemoteException
+    import resource
+System.Management.Automation.RemoteException
+ModuleNotFoundError: No module named 'resource'
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+    at reflect (file:///C:/Users/ADMINI%7E1/AppData/Local/Temp/r18exhibit-ORF2h0/mesh.mjs:31:81)
+    at target.<computed> (file:///C:/Users/ADMINI%7E1/AppData/Local/Temp/r18exhibit-ORF2h0/mesh.mjs:54:24)
+    at new WebGLProgram (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:6489:5)
+    at Object.acquireProgram (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:7392:14)
+    at getProgram (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:16928:28)
+    at setProgram (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:17191:15)
+    at WebGLRenderer.renderBufferDirect (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:15941:20)
+    at renderObject (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:16866:11)
+    at renderObjects (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:16835:6)
+    at renderScene (file:///D:/deepseekharness/ninth-night/node_modules/three/build/three.module.js:16675:36)
+System.Management.Automation.RemoteException
+Node.js v25.2.1
+## score17
+PASS ambient loop clock, combat, boss, radio ducking, pause, cancelling previews, mute, roof one-shot [ 1, 8, 10 ]
+## intensity17
+PASS nine floor openings, stealth, pursuit, cover, pause, restart, nine commander encounters, retreat, victory, restore, rooftop
+## armory17
+{"templates":15,"shots":60,"hits":60,"reloads":60,"transfers":60,"stows":60,"supplies":3}
+## fit15
+{"id":0,"frames":254,"seatFrames":117,"rearFrames":21,"magInFrame":115,"minMargin":0.2983,"values":{"wristStep":27.73,"LMag":0.465}}
+{"id":1,"frames":447,"seatFrames":117,"rearFrames":109,"magInFrame":115,"minMargin":0.1444,"values":{"LMag":0.754,"wristStep":19.718}}
+{"id":2,"frames":254,"seatFrames":68,"rearFrames":0,"magInFrame":115,"minMargin":0.0734,"values":{"wristStep":10.996}}
+{"id":3,"frames":254,"seatFrames":117,"rearFrames":21,"magInFrame":115,"minMargin":0.2983,"values":{"wristStep":19.329,"LMag":1.064}}
+{"steps":240,"total":88236447,"report":[{"id":0,"frames":254,"seatFrames":117,"rearFrames":21,"magInFrame":115,"minMargin":0.2983,"values":{"wristStep":27.73,"LMag":0.465}},{"id":1,"frames":447,"seatFrames":117,"rearFrames":109,"magInFrame":115,"minMargin":0.1444,"values":{"LMag":0.754,"wristStep":19.718}},{"id":2,"frames":254,"seatFrames":68,"rearFrames":0,"magInFrame":115,"minMargin":0.0734,"values":{"wristStep":10.996}},{"id":3,"frames":254,"seatFrames":117,"rearFrames":21,"magInFrame":115,"minMargin":0.2983,"values":{"wristStep":19.329,"LMag":1.064}}]}
+## handling15
+{"frames":13024,"poseCount":3572,"cycles":270,"seated":81,"peakGap":0.07660721946436233}
+## guns17
+{"frames":3315,"peakADS":1.1014636881154464e-16,"pinGap":2.0026854743534788e-16,"wristGap":2.237726045655905e-16,"uniqueBytes":56849845,"details":[{"key":4,"draws":2,"tris":114060,"tip":"-0.837"},{"key":5,"draws":2,"tris":124692,"tip":"-1.014"},{"key":6,"draws":2,"tris":98252,"tip":"-0.646"},{"key":7,"draws":2,"tris":97772,"tip":"-0.575"},{"key":8,"draws":2,"tris":115052,"tip":"-0.867"},{"key":9,"draws":2,"tris":113680,"tip":"-1.052"},{"key":10,"draws":2,"tris":113396,"tip":"-0.763"},{"key":11,"draws":2,"tris":108440,"tip":"-0.656"},{"key":12,"draws":2,"tris":132360,"tip":"-1.025"},{"key":13,"draws":2,"tris":131952,"tip":"-1.103"},{"key":14,"draws":2,"tris":146504,"tip":"-1.182"},{"key":0,"draws":1,"tris":124296,"tip":"-0.794"},{"key":1,"draws":1,"tris":88664,"tip":"-0.581"},{"key":2,"draws":1,"tris":105628,"tip":"-0.924"},{"key":3,"draws":1,"tris":102424,"tip":"-0.719"}]}
+## racks17
+{"stands":27,"hits":189,"geomHits":189,"entry":63,"offsets":378,"pitch":[11.09,32.26],"entryTurn":[24,27],"ranges":[2.81,4.42],"averageTriangles":13761,"indices":[[18,31,42],[21,38,48],[15,28,35],[18,31,42],[16,29,36],[18,31,42],[17,34,43],[15,30,38],[16,29,36]]}
+## quality13
+{"channels":120,"counts":{"hdri":1,"model":73,"Diffuse":16,"nor_gl":15,"arm":15},"pictures":308,"paintings":600,"highNativeTextureRequests":225,"lowTextureRequests":22,"tiles":49}
+## replay19
+[["easy",684,75,272477],["normal",684,52,271191],["hard",684,2,273922]]

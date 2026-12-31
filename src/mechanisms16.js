@@ -51,6 +51,25 @@ function buildMechanism(key,k){
  }
  b(black,0,.069,0,2.05,.138,1.172,M,.039)
  b(coat,0,.141,0,2,.042,1.134)
+ if(k.large){
+  // Ventilation slots, engraved service plaque and strain-relieved
+  // braided harness routed to the removable instrument at the right.
+  const code=equipment.findIndex(row=>row[0]===key)
+  for(const s of signs){
+   b(grey,.12,.071,s*.585,1.76,.085,.011,M,.004)
+   each(23,i=>b(black,.089+(i-8)*.054,.069,s*.595,.027,.052,.009,M,.004))
+   for(const x of [-.723,-.392,.934])disc(silver,x,.07,s*.595,.019,.022,M,6)
+  }
+  b(gold,-.55,.07,.599,.244,.077,.007,M,.002)
+  k.digits(black,0,-.55,.07,.606,1300+code*6+u,.053,true)
+  for(const s of signs){
+   const r=.031*s
+   rod(s<0?copper:black,.012,series(14,t=>[.192+t*.606,.179+.173*(1-t)**2+.015*sin(3*PI*t),.415+r+.049*t+.029*sin(1.6*PI*t)]))
+   cyl(grey,.192,.251,.415+r,.026,.201,.023,M,6)
+   for(const y of [.285,.314,.341])cyl(silver,.192,y,.415+r,.03,.014,.032,M,8)
+  }
+  for(const t of [.42,.71,.86])b(silver,.192+t*.606,.174+.173*(1-t)**2+.015*sin(3*PI*t),.415+.049*t+.029*sin(1.6*PI*t),.029,.054,.109,M,.006)
+ }
  for(const s of signs)for(const a of signs)cyl(silver,s*.891,.169,a*.48,.048,.051,.047,M,6)
  if(key==='lathe'){
   for(const s of signs){

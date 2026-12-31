@@ -76,7 +76,7 @@ export function locomotion(root,hips,body,torso,head,gun,legs,size,kind,floor){
   // stay under the ankle planner. Measurements use simulation seconds.
   let brace=0,drive=0,shoulderLag=0,shoulderTurn=0,lunging=0,turnBrake=0
   let lastSpeed=0,slant=0,respiration=0,gesture=0,guardPose=0,dip=0,scan=0
-  let look=0,lookV=0,armLag=0,armV=0,carry=0,carryV=0
+  let look=0,lookV=0,armLag=0,armV=0,carry=0,carryV=0,glanceDown=0
   root.userData.hit=(time,head,sourceX,sourceZ,power)=>{
     const x=root.position.x-sourceX,z=root.position.z-sourceZ
     const r=Math.hypot(x,z),c=cos(root.rotation.y),a=sin(root.rotation.y)
@@ -134,7 +134,22 @@ export function locomotion(root,hips,body,torso,head,gun,legs,size,kind,floor){
     const angular=clamp((brain?.turn||0)/6.2,-1,1)
     const glance=actor?.sight?0:mode==='search'||mode==='ambush'||mode==='watch'?
       .24*Math.tanh(2.4*sin(gesture*2.13+rhythm)):.08*sin(gesture*1.47)
-    const followLook=angular*.133+glance*(1-ready)
+    // Keep the eyes on a known opening during a concealed approach.
+    // A reloading / crouching target is tracked only at its last visible
+    // height. Do not pass the live camera or any hidden pose to the rig.
+    const focus=actor?.sight?actor.last:brain?.ambush?.entry||
+       (actor?.alert&&(actor.source==='sound'||actor.source==='report')?actor.last:null)
+    let focusYaw=0,focusPitch=0
+    if(focus){
+      const x=focus.x-root.position.x,z=focus.z-root.position.z
+      const range=Math.hypot(x,z)
+      if(range>.38){
+        focusYaw=clamp(atan2(x*c-z*a,x*a+z*c),-.63,.63)
+        if(actor.sight)focusPitch=clamp(atan2((actor.height||1.87)-.15-(actor.lastHeight||1.57),range),-.31,.38)
+      }
+    }
+    const followLook=focus?focusYaw*.81+.042*angular+.14*glance:angular*.133+glance*(1-ready)
+    glanceDown+=(focusPitch-glanceDown)*(reset?1:1-exp(-dt*13))
     const steadyAim=actor?.sight||warning?1:0
     const lagTarget=(angular*.79+lateral*.21)*(1-.66*steadyAim)
     const stock=mode==='dodge'||mode==='burstMove'||mode==='encircle'||mode==='spring'?1:0
@@ -230,7 +245,7 @@ export function locomotion(root,hips,body,torso,head,gun,legs,size,kind,floor){
     body.rotation.y+=.035*drift+.25*look*alive
     body.rotation.z-=.024*drift+.021*sin(cycle*2+rhythm)*stride*alive
     body.rotation.x+=breath*.48+.014*drift
-    head.rotation.x=-.65*body.rotation.x+alive*(.009*sin(respiration)+scan+.025*carry)-(headHit?.345:.124)*jolt+.048*prepare+.09*fold
+    head.rotation.x=-.65*body.rotation.x+alive*(.009*sin(respiration)+scan+.025*carry+glanceDown)-(headHit?.345:.124)*jolt+.048*prepare+.09*fold
     head.rotation.y=-.74*body.rotation.y+.017*drift+side*.13*jolt+.054*turn
     head.rotation.z=(undead?.155*sin(3.4*time)*alive:0)+.52*roll*side-side*.098*jolt+.125*peek
     head.rotation.y+=alive*look
@@ -256,6 +271,7 @@ export function locomotion(root,hips,body,torso,head,gun,legs,size,kind,floor){
     gun.position.copy(shoulder).applyQuaternion(gun.quaternion).negate().add(shoulder)
     gun.position.z+=(melee?.064:-.056)*kick-.019*jolt
     gun.position.y+=.006*cos(respiration)*alive
+    info.look=look;info.glanceDown=glanceDown
     info.armLag=armLag;info.carry=carry;info.drift=drift;info.respiration=respiration;info.rhythm=rhythm
     info.brace=brace;info.drive=drive;info.counterTurn=turnBrake;info.lunge=lunging
     for(let i=0;i<2;i++)solve(rig[i],info.feet[i],height,yaw,width,fold,collapse,roll,side)

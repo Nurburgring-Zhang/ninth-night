@@ -8,6 +8,7 @@ import {opening} from './grid15.js'
 
 import {Stonework,stoneShader,axes,xyz,shade,rand,TAU,H,LAMP,PLAN} from './heritage15.js'
 import {landscape} from './scene15.js'
+import {protectOrbit} from './relief18.js'
 const {sin,cos,abs,max,min,floor}=Math
 
 export function makeExterior(scene){
@@ -168,7 +169,14 @@ const walk=[
  ['白鹤亮翅','展翅铜鹤 · 水滨花径',[99,1.84,37],2.18,.09,7.2,49],
  ['双耳青花尊','钴蓝釉彩 · 鎏金耳',[128,1.7,30],3.82,.152,7.12,47],
  ['星轨','园林浑仪 · 铜环天球',[159,2.14,27],2.55,.124,8.11,48],
- ['海堤藏珍','海上石座 · 飞瀑与群岛',[106,1.65,-10.8],-.063,.078,0,72]
+ ['花径晨露','郁金香、羽扇豆与水仙 · 低处观花',[109.16,.36,19.22],-2.853,.21,0,55],
+ ['莲前春色','虞美人 · 玉璧莲座',[89.34,.28,19.4],2.476,.132,0,53],
+ ['潮汐竖琴','镂空琴架与弦柱',[102,2.65,76],.21,.075,7.9,48],
+ ['孔雀开屏','金丝珐琅 · 北堤',[96,3.03,-21.8],.163,.112,8.72,51],
+ ['逐浪金帆','三桅帆船 · 群岛东岸',[198,4,-24],-.322,.105,9.54,51],
+ ['海堤藏珍','海上石座 · 飞瀑与群岛',[106,1.65,-10.8],-.084,-.198,0,53],
+ ['瀑下听潮','临潭水雾 · 抬头看山',[114,16,-61],0,-.116,0,61],
+ ['溯源','高山湖 · 眺望万国城',[133,79,-165],Math.atan2(20,-45),Math.atan2(25,Math.hypot(20,45)),0,61]
 ]
 let active=null
 import {arrival} from './arrival.js'
@@ -267,7 +275,7 @@ export async function openCitadel(onClose,settings={res:2,tier:2}){
   if(i<0||i>=walk.length)return level(0)
   if(f)level(0)
   step=i;restore()
-  heading.textContent='PROMENADE   /   0'+(step+1)+'  ·  0'+walk.length
+  heading.textContent='PROMENADE   /   '+String(step+1).padStart(2,'0')+'  ·  '+walk.length
   title.textContent=walk[i][0]
   meta.textContent=walk[i][1]
   guide.textContent=touch?'点按下一景　全景返回':'[ ] 切换景点　0 返回全景'
@@ -328,6 +336,7 @@ export async function openCitadel(onClose,settings={res:2,tier:2}){
    camera.position.copy(at)
    at.x-=r*sin(angle);at.y-=sin(elevation);at.z-=r*cos(angle)
   }else camera.position.set(at.x+r*sin(angle),max(stop?.32:-19,at.y+sin(elevation)*dist),at.z+r*cos(angle))
+  if(!stop&&!f)protectOrbit(camera.position,at)
   camera.lookAt(at)
   camera.setViewOffset(width,height,0,((f&&!mobilePortrait)?.068:0)*height,width,height)
   north.style.transform='rotate('+angle+'rad)'

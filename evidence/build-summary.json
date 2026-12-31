@@ -1,24 +1,90 @@
-﻿{
-    "capturedAt":  "2026-12-31T04:58:55",
-    "artifact":  "NinthNight-R17.html",
-    "bytes":  471134023,
-    "sha256":  "235a03d640d32d0e4232bf3d96493c491e4b9f339d52de5941fe68f13037222b",
-    "rebuiltBytes":  471134023,
-    "rebuiltSha256":  "235a03d640d32d0e4232bf3d96493c491e4b9f339d52de5941fe68f13037222b",
-    "hashesMatch":  true,
-    "sourceArchiveBytes":  1058921,
-    "sourceArchiveSha256":  "be6efb547e35978d2b85ce959d0ac92192e91d6130a31e4c2675496995af5ee9",
-    "restoredAssets":  731,
-    "node":  "v25.2.1",
-    "npm":  "11.18.0",
-    "commands":  [
-                     "python -X utf8 tools/restore17.py release/NinthNight-R17.html",
-                     "npm ci --no-audit --no-fund",
-                     "$env:OUT=...; node build.mjs",
-                     "$env:OUT=...; node tests/verify.mjs",
-                     "23 Node regression scripts from tests/run17.sh"
-                 ],
-    "verifyExitCode":  0,
-    "regressionScripts":  23,
-    "regressionFailures":  0
+{
+  "capturedAt": "2026-12-31T13:30:14+08:00",
+  "version": "R19 / BUILD 19.00",
+  "base": "R18 花径与海堤",
+  "attachment": "D:\\第九夜\\NinthNight-R19.html",
+  "attachmentBytes": 471393188,
+  "attachmentSha256": "c9850d8f4a9204ffec71e1162725f8a0d3037bc6adf7c4b10fcf263f97e73c3f",
+  "releaseBytes": 471393188,
+  "releaseSha256": "c9850d8f4a9204ffec71e1162725f8a0d3037bc6adf7c4b10fcf263f97e73c3f",
+  "rebuiltBytes": 471393188,
+  "rebuiltSha256": "c9850d8f4a9204ffec71e1162725f8a0d3037bc6adf7c4b10fcf263f97e73c3f",
+  "byteIdentical": true,
+  "archive": {
+    "name": "nn-project",
+    "zipBytes": 1153316,
+    "zipSha256": "087f8acee00068c338abd7f18d400c988d5d0d5de35d153fb9fe5b2c7973d9c7",
+    "files": 354,
+    "srcFiles": 147,
+    "testFiles": 153,
+    "docFiles": 35
+  },
+  "restoredAssets": 731,
+  "embeddedSuites": 10,
+  "resourceChannels": 120,
+  "pages": 416,
+  "rawStreamBytes": 282798241,
+  "paintings": 600,
+  "verifyExitCode": 0,
+  "verifyLog": "evidence/verify-r19.log",
+  "regression": {
+    "script": "tests/run19.sh",
+    "executedProcesses": 27,
+    "exitZero": 24,
+    "failed": [
+      "frame19",
+      "salvageShaders14",
+      "inside18"
+    ],
+    "failureCause": "Windows lacks POSIX-only Python resource module imported by tests/mesa.py via tests/reflect.py for shader reflection; environment limitation, not counted as passed",
+    "log": "evidence/run19.log"
+  },
+  "capture": {
+    "build": "R19 source build with __TEST__ lab hook",
+    "browser": "Firefox headless (Playwright), ANGLE NVIDIA GeForce GTX 980 D3D11",
+    "localFirstFloorLoadMs": 115907,
+    "frames": 313,
+    "fps": 30,
+    "durationSeconds": 10.433333,
+    "metrics": {
+      "shots": 3,
+      "hits": 2,
+      "kills": 1,
+      "hpStart": 100,
+      "hpEnd": 59,
+      "broken": 22,
+      "shattered": 3,
+      "moved": 26,
+      "debrisSpawned": 471,
+      "peakDebrisActive": 288
+    },
+    "releaseSha256": "c9850d8f4a9204ffec71e1162725f8a0d3037bc6adf7c4b10fcf263f97e73c3f",
+    "meta": "media/capture-meta.json"
+  },
+  "r18R19ExteriorTour": {
+    "testBuild": true,
+    "browser": "Firefox headless (Playwright)",
+    "viewport": [
+      1440,
+      900
+    ],
+    "tourStopsVisited": 14,
+    "screenshotsSaved": [
+      "花径晨露",
+      "莲前春色",
+      "潮汐竖琴",
+      "孔雀开屏",
+      "逐浪金帆",
+      "海堤藏珍",
+      "瀑下听潮",
+      "溯源"
+    ],
+    "note": "Tour operated via real UI clicks on #citadel and .fv-tour; screenshots in media/screenshots/06-09 and research (gitignored)."
+  },
+  "knownLimitations": [
+    "R19 audit next items listed in audit19.json remain open",
+    "3 shader-reflection tests not passed on Windows",
+    "Full offline19.py Chromium test not executed in this verification",
+    "No full nine-floor manual playthrough or real-hardware FPS test"
+  ]
 }

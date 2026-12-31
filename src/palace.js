@@ -1,7 +1,8 @@
+import {nameplate} from './carving19.js'
 import {rackDisplay} from './rackMesh17.js'
 import {weatherAt} from './weather16.js'
 import {addFittings} from './fittings16.js'
-import {exits} from './grid15.js'
+import {localBeam,portalWalk} from './perf19.js'
 import {landscape} from './scene15.js'
 import {anchorLight} from './beacons15.js'
 import {exhibition} from './artwork14.js'
@@ -29,15 +30,26 @@ const TAU=Math.PI*2, stone=0x74685b,brass=0xbb8b48,oak=0x3a2017,black=0x151d21
 const palettes=['#21505a','#69402d','#46505a','#59263b','#385546','#5f3440','#314c63','#8b5d28','#54283a']
 import {hanging} from './hanging11.js'
 import {floorStream,roomQueue,residency} from './routeStream.js'
-export async function preload(f=1,maxSize=2048,useEnvironment=true,stage,game,small=false){
+export async function preload(f=1,maxSize=2048,useEnvironment=true,stage,game,small=false,serialized=false){
  const store=f===10?null:cabinet(f,small)
- const stream=game?.g?floorStream(game,small,PAINTINGS.map(a=>a.ratio),Object.keys(surfaceSets(f)),maxSize<=768||small):null
+ const beginStream=()=>game?.g?floorStream(game,small,PAINTINGS.map(a=>a.ratio),Object.keys(surfaceSets(f)),maxSize<=768||small,serialized?5:0):null
+ let stream=serialized?null:beginStream()
  const paintings=f>2?[]:exhibition(f,PAINTINGS)
  try{
   const entry=game?.p?room(game.p.x,game.p.z):game?.g?.start
-  const initial=game?.g?residency(game.g,entry,-1,diagonalRooms(game.g,entry)).slice(0,maxSize<=768||small?8:13):Array.from({length:140},(_,i)=>i)
-  const artwork=paintings.prepare?.(initial)
-  const [data]=await Promise.all([arrival([...(useEnvironment?['church_museum']:[]),...(f===10?[]:[...Object.values(surfaceSets(f)),'dirty_concrete'])]).then(()=>library(f,maxSize,useEnvironment,stage)),artwork,store?.get(game?.world?.cases?.[entry]?.index??0).ready])
+  const initial=game?.g?residency(game.g,entry,-1,diagonalRooms(game.g,entry)).slice(0,serialized?5:maxSize<=768||small?8:13):Array.from({length:140},(_,i)=>i)
+  // A software GPU and both workers use the same physical memory.
+  // Start the worker queues after all temporary 2K decode buffers
+  // have been retired. Do not trade away texture or room detail.
+  const loadMaps=()=>arrival([...(useEnvironment?['church_museum']:[]),...(f===10?[]:[...Object.values(surfaceSets(f)),'dirty_concrete'])]).then(()=>library(f,maxSize,useEnvironment,stage,serialized))
+  const loadObject=()=>store?.get(game?.world?.cases?.[entry]?.index??0).ready
+  let data
+  if(serialized){
+   data=await loadMaps()
+   await loadObject()
+   stream=beginStream()
+   await paintings.prepare?.(initial)
+  }else [data]=await Promise.all([loadMaps(),paintings.prepare?.(initial),loadObject()])
   return {...data,paintings,store,stream}
  }catch(error){stream?.stop();store?.dispose();paintings.close?.();throw error}
 }
@@ -73,21 +85,13 @@ function batch(build,unlit=false){
 function panel(mat,w,h,x,y,z){
  const p=new T.Mesh(new T.PlaneGeometry(w,h),mat);p.position.set(x,y,z);return p
 }
-function label(str,color='#ffe3a3',width=1.94,h=.41){
- let texture=paint(640,128,c=>{
-  const enamel=c.createLinearGradient(0,0,0,128)
-  enamel.addColorStop(0,'#29393a');enamel.addColorStop(.38,'#182728');enamel.addColorStop(1,'#081518')
-  rect(c,0,0,640,128,enamel);line(c,4,4,632,120,'#b18a53',6);line(c,12,12,616,104,color,1.7)
-  for(const x of [27,613])for(const y of [27,101]){
-   c.beginPath();c.arc(x,y,6,0,TAU);c.fillStyle='#886637';c.fill()
-   c.beginPath();c.arc(x-1,y-1,4,0,TAU);c.fillStyle=color;c.fill()
-   rect(c,x-4,y,8,1.5,'#181f21')
-  }
-  c.font='bold 56px sans-serif';c.textBaseline='middle';c.textAlign='center';c.fillStyle=color;c.fillText(str,320,65,550)
- })
- const plate=new T.MeshStandardMaterial({map:texture,emissiveMap:texture,emissive:0xadaba7,metalness:.23,roughness:.48})
- texture.anisotropy=4
- return panel(plate,width,h,0,3.59,.43)
+function label(str,color,width,h,f,room){
+ const t=paint(960,192,c=>nameplate(c,str,color,f,room))
+ t.anisotropy=12
+ const plaque=new T.MeshStandardMaterial({map:t,bumpMap:t,bumpScale:.0026,emissiveMap:t,emissive:0x807768,metalness:.38,roughness:.36})
+ const sign=panel(plaque,width,h,0,3.59,.43)
+ sign.receiveShadow=true
+ return sign
 }
 import {makeRoof} from './roof.js'
 function kit(type){
@@ -180,16 +184,19 @@ export function createWorld(f,g,collision,chapter,items,assets){
  }
  const metrics=stream?.stats??{},resident=new Set()
  let ahead=-1
- Object.assign(metrics,{approaches:0,stageRuns:0,stagePeakMs:0,lateMeshes:0,paneTransfers:0,coveredEntries:0,entries:0})
- let budget=assets.compactCache||assets.lowMemory?8:13
+ Object.assign(metrics,{approaches:0,stageRuns:0,stagePeakMs:0,lateMeshes:0,deferredDisplays:0,hotTemplateBuilds:0,paneTransfers:0,coveredEntries:0,entries:0})
+ let budget=assets.constrainedGPU?5:assets.compactCache||assets.lowMemory?8:13
  function setCacheTier(tier){
-  const next=tier===0?8:13
+  const next=assets.constrainedGPU?5:tier===0?8:13
+  assets.compactCache=tier===0
   if(budget===next||roof||disposed)return
-  assets.compactCache=tier===0;budget=next
+  budget=next
   if(last>=0){focus(last);trim();schedule()}
  }
  const centers=Array.from({length:140},(_,id)=>cell(id))
- const faces=Array.from({length:140},()=>[])
+ const byRoom=centers.map(()=>[])
+ for(const a of collision.furniture)byRoom[a.i].push(a)
+ const faces=centers.map(()=>[])
  for(const w of collision.walls)faces[w.i].push(w)
  function args(id){return [f,id,faces[id],chapter.rooms[id],id===g.boss,id===g.start]}
  function readMesh(id){
@@ -231,7 +238,7 @@ export function createWorld(f,g,collision,chapter,items,assets){
   for(let o of decor){
    let obj
    if(o.type==='sign'){
-    obj=label((o.next===g.boss?'◆ ':String(o.next+1).padStart(2,'0')+'  ')+chapter.rooms[o.next],o.next===g.boss?'#ff795d':'#f1e5c3',2.13,.392)
+    obj=label((o.next===g.boss?'◆ ':String(o.next+1).padStart(2,'0')+'  ')+chapter.rooms[o.next],o.next===g.boss?'#ff795d':'#f1e5c3',2.13,.392,f,o.next)
     exclusive.add(obj.geometry);exclusive.add(obj.material);exclusive.add(obj.material.map)
    }else if(o.type==='painting'){
     const img=assets.paintings[o.index],t=new T.Texture(img)
@@ -267,8 +274,8 @@ export function createWorld(f,g,collision,chapter,items,assets){
   const occlusion=contactFloor(collision.buckets?.[id]??collision.solids,p,win,assets.lowMemory,ao)
   r.add(occlusion);exclusive.add(occlusion.geometry);exclusive.add(occlusion.material);exclusive.add(occlusion.material.map)
   const later=[]
-  for(const a of collision.furniture.filter(o=>o.i===id)){
-   later.push({casts:true,x:a.x,z:a.z,r:1.87,make(){
+  for(const a of byRoom[id]){
+   later.push({template:a.variant*100+a.edition,casts:true,x:a.x,z:a.z,r:1.87,make(){
     const item=makeDecor(f,a.variant,a.edition,id)
     item.position.set(a.x-p.x,0,a.z-p.z);item.rotation.y=a.r
     collision.objects?.furniture(id,item,a,exclusive)
@@ -298,7 +305,7 @@ export function createWorld(f,g,collision,chapter,items,assets){
    }
    return entry.ready
   }
-  const benches=collision.stations[id]
+  const benches=collision.stations[id].map(q=>({x:p.x+q.x,z:p.z+q.z,r:1.8}))
   let prepared=bench
   function desk(){
    const obj=prepared?(prepared.sphere?unpackBench(prepared):hydrateBench(prepared)):makeProps(f,id,args(id)[2],chapter.rooms[id])
@@ -341,9 +348,18 @@ export function createWorld(f,g,collision,chapter,items,assets){
  }
  // Build the full 360-degree neighbourhood independently of the view cone.
  // All work below has room ownership, and is invalidated on a floor change.
+ function furnish(e,m){
+   if(!preparing&&stream?.templateReady&&!stream.templateReady(m.template))metrics.hotTemplateBuilds++
+   const item=m.obj=m.make()
+   e.r.add(item);e.uploads=null;e.detail.push(m)
+   // The assembled display has rigid local transforms. Destruction edits
+   // index ranges and visibility only. Moving table props remain dynamic.
+   item.updateMatrixWorld(true)
+   item.traverse(x=>{x.matrixAutoUpdate=false})
+ }
  function populate(e){
    for(const m of e.later)if(!m.obj){
-    m.obj=m.make();e.r.add(m.obj);e.uploads=null;e.detail.push(m)
+    furnish(e,m)
    }
    if(!e.built){e.built=e.desk();e.uploads=null;e.built.visible=false;e.r.add(e.built)}
  }
@@ -404,9 +420,9 @@ export function createWorld(f,g,collision,chapter,items,assets){
      const g=o.geometry
      if(!preparing&&assets.stageShader&&(o.isMesh||o.isPoints||o.isSprite||o.isLine))e.shaders.push(o)
      if(g?.attributes.position?.count>640&&!uploaded.has(g))buffers.add(g)
-     if(o.material)for(const m of [o.material].flat())for(const key of ['map','normalMap','roughnessMap','aoMap','emissiveMap','metalnessMap','alphaMap']){
-     if(m?.[key]?.isTexture&&!assets.textures.includes(m[key]))maps.add(m[key])
-    }})
+     if(Array.isArray(o.material)){for(const m of o.material)collectMaps(m,maps)}
+     else if(o.material)collectMaps(o.material,maps)
+    })
     e.uploads=[...maps];e.buffers=[...buffers]
    }
    while(assets.stageGeometry&&e.buffers.length){
@@ -421,22 +437,29 @@ export function createWorld(f,g,collision,chapter,items,assets){
    return false
  }
  const textures=new WeakSet(),uploaded=new WeakSet()
+ const textureSlots=['map','normalMap','roughnessMap','aoMap','emissiveMap','metalnessMap','alphaMap']
+ function collectMaps(m,maps){
+  for(const key of textureSlots){
+   const t=m?.[key]
+   if(t?.isTexture&&!textures.has(t)&&!assets.textures.includes(t))maps.add(t)
+  }
+ }
  function prepStep(){
    if(disposed||!stream||preparing)return false
    if(retired.length>120){releaseSlice();return true}
    for(const i of desired){
      const e=cache.get(i)
      if(!e){
-       if(!stream.ready(i)||assets.paintings?.ready?.(i)===false)continue
+       if(!stream.hasShell(i)||assets.paintings?.ready?.(i)===false)continue
        const r=enter(i);r.r.visible=visible.has(i);metrics.prebuilt++;trim();return true
      }
    }
    for(const i of desired){
      const e=cache.get(i)
      if(!e)continue
-     const m=e.later.find(v=>!v.obj)
-     if(m&&stream.ready(i)){m.obj=m.make();e.r.add(m.obj);e.uploads=null;e.detail.push(m);return true}
-     if(!e.built&&stream.ready(i)){e.built=e.desk();e.uploads=null;e.built.visible=false;e.r.add(e.built);return true}
+     const m=e.later.find(v=>!v.obj&&stream.templateReady(v.template))
+     if(m){furnish(e,m);return true}
+     if(!e.built){e.built=e.desk();e.uploads=null;e.built.visible=false;e.r.add(e.built);return true}
      if(resident.has(collision.cases[i].index)&&!e.fetching){
        e.fetching=true;e.fill(resident);return true
      }
@@ -467,7 +490,7 @@ export function createWorld(f,g,collision,chapter,items,assets){
      metrics.stagePeakMs=Math.max(metrics.stagePeakMs,performance.now()-now)
      if(!busy)return
      count++
-    }while(count<6&&performance.now()-now<(moving?.7:1.65)&&deadline?.timeRemaining()>2)
+    }while(count<6&&performance.now()-now<(moving?.7:1.65)&&(!deadline||deadline.timeRemaining()>2))
     schedule()
    }
    queued=typeof requestIdleCallback==='function'?requestIdleCallback(go,{timeout:48}):setTimeout(go,10)
@@ -485,6 +508,7 @@ export function createWorld(f,g,collision,chapter,items,assets){
     const waiting=assets.store.get(n).ready
     waiting.catch(()=>{})
     readyModels.set(n,waiting)
+    if(assets.constrainedGPU){await waiting;if(disposed)return}
    }
    for(const [n,i] of initial.entries()){
     if(disposed)return
@@ -515,33 +539,8 @@ export function createWorld(f,g,collision,chapter,items,assets){
   obj.position.set(a.x,0,a.z);a.obj=obj;scene.add(obj)
  }
  items.forEach(giveItem)
- // Clip each subsequent doorway to the angular interval of the previous one.
- function through(id,camera){
-  const {x,z}=camera.position,yaw=camera.rotation.y
-  const width=Math.min(2.08,Math.atan(Math.tan(camera.fov*Math.PI/360)*camera.aspect)+.18+Math.abs(camera.rotation.x)*.42)
-  apertures.clear()
-  const seen=visible;seen.clear();seen.add(id)
-  function walk(i,lo,hi,trail,heading=0,narrow=0){
-   const u=centers[i]
-   for(const gate of exits(g,i)){
-    const {n}=gate
-    const code=gate.dx+gate.dz*2,doors=(heading===code?narrow:0)+Number(!gate.wide)
-    if(doors>2||trail.includes(n))continue
-    const v=centers[n],xx=gate.x-x,zz=gate.z-z
-    const d=Math.hypot(xx,zz),normal=Math.abs(v.x===u.x?zz:xx)
-    if((xx*(v.x-u.x)+zz*(v.z-u.z))<-.01)continue
-    const a=wrap(Math.atan2(-xx,-zz)-yaw),w=normal<.42&&d<gate.r+.15?3.3:Math.asin(Math.min(1,gate.r/d))+.019
-    let l=Math.max(lo,a-w),h=Math.min(hi,a+w)
-    if(l<h||normal<.45&&d<gate.r+.15){
-     const prior=apertures.get(n)
-     apertures.set(n,prior?[Math.min(prior[0],l),Math.max(prior[1],h)]:[l,h])
-     seen.add(n)
-     if(trail.length<8)walk(n,l<h?l:lo,l<h?h:hi,[...trail,n],code,doors)
-    }
-   }
-  }
-  walk(id,-width,width,[id]);return seen
- }
+ const through=portalWalk(g,centers,visible,apertures)
+ const beamDistance=roof?null:localBeam(collision,centers)
  const workingSet=new Set()
  let eyeX=0,eyeZ=0,look=0
  function inDoor(i,x,z,r){
@@ -560,7 +559,7 @@ export function createWorld(f,g,collision,chapter,items,assets){
   if(uniforms?.storm)uniforms.storm.value=sky.flash
   if(uniforms?.rain)uniforms.rain.value=sky.rain
   if(!roof){
-   const id=room(camera.position.x,camera.position.z),c=cell(id)
+   const id=room(camera.position.x,camera.position.z),c=centers[id]
    eyeX=camera.position.x;eyeZ=camera.position.z;look=camera.rotation.y
    if(id!==oldRoom||Math.abs(wrap(look-oldLook))>.11)stamp=performance.now()
    oldRoom=id;oldLook=look
@@ -592,13 +591,15 @@ export function createWorld(f,g,collision,chapter,items,assets){
     return r<=q.r+.95||Math.abs(wrap(Math.atan2(dx,dz)-look))<=halfAngle+Math.asin(Math.min(1,q.r/r))
    }
    for(const i of visible){
-    // The local room and near portals must remain present. A remote
-    // opening whose worker is late is queued ahead of decorative work,
-    // never synchronously reconstructed on a spin.
+    // The occupied room must always be present. A turn, even right at
+    // a corner, cannot force a second copy of an in-flight worker job.
+    // Prioritize missing adjacent shells before any distant portals.
     const base=centers[i],range=Math.hypot(base.x-eyeX,base.z-eyeZ)
-    if(!cache.has(i)&&stream?.hasShell&&!stream.hasShell(i)&&range>12.8){
+    if(i!==id&&!cache.has(i)&&stream?.hasShell&&!stream.hasShell(i)){
      stream.requireRoom(i);metrics.deferred++;continue
     }
+    // The shell may have arrived ahead of its furniture. Prioritize the
+    // missing templates even for a room which has already been attached.
     const e=enter(i)
     e.r.visible=true;e.age=tick
     e.blocker.visible=i===id&&visible.size>1&&!assets.compactCache
@@ -606,9 +607,17 @@ export function createWorld(f,g,collision,chapter,items,assets){
     const a=collision.cases[i]
     if(i===id||range<18&&inDoor(i,base.x+a.u,base.z+a.v,.85))e.fill(active)
     for(const m of e.later)if(!m.obj&&detailVisible(i,m)){
-     metrics.lateMeshes++;key.shadow.needsUpdate=true;m.obj=m.make();e.r.add(m.obj);e.uploads=null;e.detail.push(m)
+     // Never generate an entire display synchronously merely because an
+     // oblique sightline opened before its independent template arrived.
+     // Real room colliders remain in the world at all times.
+     if(i!==id&&stream?.templateReady&&!stream.templateReady(m.template)){
+      stream.ensureTemplates(i);metrics.deferredDisplays++;continue
+     }
+     metrics.lateMeshes++;key.shadow.needsUpdate=true;furnish(e,m)
     }
-    const near=(collision.objects?.loose(i)&&i===id)||range<15&&e.benches.some(q=>detailVisible(i,{x:base.x+q.x,z:base.z+q.z,r:1.8}))
+    let near=i===id&&collision.objects?.loose(i)
+    if(!near&&range<15)for(const q of e.benches)if(detailVisible(i,q)){near=true;break}
+    near=!!near
     if(near&&!e.built){metrics.lateMeshes++;e.r.add(e.built=e.desk());e.uploads=null;key.shadow.needsUpdate=true}
     if(e.built&&e.built.visible!==near){key.shadow.needsUpdate=true;e.built.visible=near}
     for(const m of e.detail){
@@ -654,7 +663,7 @@ export function createWorld(f,g,collision,chapter,items,assets){
   torch.position.copy(eye).addScaledVector(beamAxis,.082)
   torch.target.position.copy(eye).addScaledVector(beamAxis,5)
   if(light){
-   const d=roof?3:collision.ray(eye.x,eye.y,eye.z,beamAxis.x,beamAxis.y,beamAxis.z,3)
+   const d=roof?3:beamDistance(oldRoom,eye.x,eye.y,eye.z,beamAxis.x,beamAxis.y,beamAxis.z)
    const safe=T.MathUtils.clamp((d-.067)/2.47,0,1)
    const power=.15+16.85*Math.pow(safe,1.61)
    if(!beamOn||dt===0||power<beamPower)beamPower=power

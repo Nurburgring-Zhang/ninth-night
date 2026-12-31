@@ -60,13 +60,13 @@ export function readProgress(data){
  return {save,notes:seen,unlocked:Math.max(data.unlocked,Math.min(9,save?.floor||1))}
 }
 export function preferences(s,mobile){
- const out={meter:false,sens:1,fx:true,look:0,ev:0,glow:1,grain:.63,edition:17,music:.68,tier:2,res:2,diff:1,mute:false,guide:true,tint:0,scale:1}
+ const out={meter:false,sens:1,fx:true,look:0,ev:0,glow:1,grain:.63,edition:19,music:.68,tier:2,res:2,diff:1,mute:false,guide:true,tint:0,scale:1}
  if(!s||typeof s!=='object')return out
  for(const key of ['meter','fx','guide','mute'])if(typeof s[key]==='boolean')out[key]=s[key]
  for(const [key,values] of Object.entries({look:[0,1,2],ev:[-1,-.5,0,.5,1],glow:[0,.55,1,1.6],grain:[0,.63,1],diff:[0,1,2],tint:[0,1,2,3,4]}))if(values.includes(s[key]))out[key]=s[key]
  // Retain controls, save slots and accessibility. R12's automatically
  // selected 84/100 percent is not a user choice of the R13 graphics tier.
- if([13,14,15,16,17].includes(s.edition)){
+ if([13,14,15,16,17,18,19].includes(s.edition)){
   if([0,1,2].includes(s.tier))out.tier=s.tier
   if([.65,.84,1,1.2,1.4,2,8].includes(s.res))out.res=s.res
  }

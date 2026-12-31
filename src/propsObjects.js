@@ -1,3 +1,6 @@
+import {bouquet} from './florist18.js'
+import {jig} from './cabinet15.js'
+import {chase} from './chasing18.js'
 import {WOOD as W,METAL as M,ENAMEL as E,CLOTH as T,LIGHT as L,FOOD as F} from './propsWorkshop.js'
 import {proof,glaze,instrument,tool,garnish,piping,stitching} from './benchDetail.js'
 const {sin,cos,PI,min,max,abs,sqrt}=Math,t=PI*2
@@ -7,7 +10,8 @@ const blue=0x365788,ink=0x304151,cyan=0x62efff,red=0xb42f27,green=0x357666,leaf=
 const swatches=[0x276d82,0xb1542c,0x804b83,0xe8c063,0x74212d,0x285143,0x31406a]
 const pigment=[0x3154bf,0xe94b2e,0xfbca32,0xfbf7dc,0x47ad68,0xbe5584,0x231923]
 const path=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n))
-export function craft(A,s,f,id,name){
+export function craft(raw,s,f,id,name){
+ const A=chase(raw,s,f,-1,id%7)
  const {R,place,box:b,wire:q,orb:o,lathe:v,cyl:c,patch,hoop:h,line,digits}=A
  const pick=a=>a[Math.floor(R()*a.length)],tone=pick(swatches)
  const gem=f===8?pick([0x18858c,0x277764,0x2051a4,0xb32142,0xd37532]):tone
@@ -237,18 +241,29 @@ export function craft(A,s,f,id,name){
    return '拉链式铜台灯'
   }
   const H=.257+.112*R(),r=.112
+  if(s==='花'){
+   // Preserve the five stem variations and the downstream random sequence.
+   const curls=Array.from({length:5},()=>R())
+   const base=jig(raw,{f,id,slot:id%12,key:'flower',body:Math.floor(curls[0]*6),part:1+Math.floor(curls[1]*3)})
+   A.fit(.31,.31,H+.26,()=>bouquet({...base,dye:tone,trim:f===8?blue:gold}))
+   return '手插花束与釉瓶'
+  }
   v(f===8?ivory:tone,E,0,0,0,[[0,0],[0,.061],[.019,.062],[H*.31,r],[H*.56,r*.94],[H*.76,.05],[H*.91,.041],[H,.065],[H,.052],[H*.63,.04],[H*.56,0]],32)
   for(const [Y,Z] of [[.31,r],[.56,r*.94],[1,.065]])h(f===8?blue:gold,M,0,H*Y,0,Z,.004)
   glaze(A,H,r,id)
-  if(s==='花'||s==='枝'){
+  if(s==='枝'){
    for(let i=0;i<5;i++){
-    const x=sin(i*2.37)*.116,z=.078*cos(i*2.37),y=H+.11+.154*R()
-    q(s==='枝'?red:green,W,.0038,[[0,H*.61,0],[.24*x,H,.24*z],[x,y,z]])
-    o(leaf,T,x*.57,y-.065,z*.57,.035,.012,.017,10)
-    for(let j=0;j<5;j++)o(s==='枝'?red:i%2?ivory:pink,F,x+.021*sin(t*j/5),y+.004*j,z+.02*cos(t*j/5),.021,.024,.02,10)
-    o(gold,F,x,y+.027,z,.012)
+    const a=i*2.37,x=sin(a)*.116,z=.078*cos(a),y=H+.11+.154*R()
+    const branch=u=>[x*(.26+.74*u)+.012*sin(5*u),H*.94+u*(y-H*.94),z*(.26+.74*u)]
+    q(red,E,u=>.004+.005*(1-u),[[0,H*.61,0],...path(8,branch)],7)
+    for(let j=0;j<7;j++){
+     const t=.21+.106*j,[X,Y,Z]=branch(t),p=.031*(j%2?1:-1),w=.027+.013*cos(i+j)
+     const tip=[X+p,Y+w,Z+.017]
+     q(j%2?red:0xd36648,E,u=>.0057-.0035*u,[[X,Y,Z],[X+p*.66,Y+.008,Z+.007],tip],6)
+     o(0xfb9261,E,...tip,.0031,.005,.0031,6)
+    }
    }
-   return s==='花'?'手插花束与釉瓶':'珊瑚枝陈列瓶'
+   return '珊瑚枝陈列瓶'
   }
   if(s==='罐'||s==='茶')c(brass,M,0,H+.012,0,.068,.024,.037)
   return s==='茶'?'茶叶罐':s==='漆'?'漆料瓶':s==='瓶'?'束颈釉瓶':'彩绘陶罐'

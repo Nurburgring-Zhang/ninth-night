@@ -1,6 +1,7 @@
 // R11. Enemy cognition accepts immutable observations, not a player reference.
 // Distances are metres, times in game seconds. Session code owns damage/LOS.
 import {cell,dist,room,angle,wrap,clamp} from './plan.js'
+import {blocker} from './tactics.js'
 
 const at=p=>room(p.x,p.z)
 const pos=(p,heading,side,fwd)=>({
@@ -45,7 +46,8 @@ export function soundField(nav,world,actors,skill,difficulty){
    cue??=nav.approachPoint(a,source,a.radius)
    const q=m.hearing
    if(q.length===8)q.shift()
-   q.push({kind,when:t,at:t+delay,point:{x:cue.x,z:cue.z},priority:power+(gun?2:kind==='glass'?.53:0),cost})
+   q.push({kind,when:t,at:t+delay,point:{x:cue.x,z:cue.z},priority:power+(gun?2:kind==='glass'?.53:0),cost,
+    door:source===origin?null:{x:source.x,z:source.z}})
    count++
   }
   return count
@@ -57,8 +59,14 @@ export function soundField(nav,world,actors,skill,difficulty){
    const e=q[i]
    if(e.at>t)continue
    q.splice(i,1)
-   if(e.kind==='reload'&&t-e.at<.4&&a.alert&&a.last){
-    m.openUntil=t+.79;m.pushCounted=false
+   if(e.kind==='reload'&&t-e.at<.4&&a.alert&&a.last&&e.when>(m.lastReport??-Infinity)){
+    m.openUntil=t+.79;m.pushCounted=false;m.openCost=e.cost;m.loadedAt=e.when
+   }
+   // A subsequent audible shot cancels the opening even if sight has
+   // already superseded its positional cue. A stale reload cannot re-open it.
+   if(e.kind==='shot'){
+    m.lastReport=Math.max(m.lastReport??-Infinity,e.when)
+    if(m.openUntil>t&&e.when>=(m.loadedAt??-Infinity))m.openUntil=0
    }
    if(e.when<m.seenAt||e.when<m.heardAt||t-e.at>.52)continue
    if(cue==null||e.priority>cue.priority)cue=e
@@ -67,6 +75,16 @@ export function soundField(nav,world,actors,skill,difficulty){
   const gun=cue.kind==='shot'
   if(!gun&&t<m.loudUntil)return
   if(gun)m.loudUntil=t+.33
+  // A run past the opposite side of a wall is not a closing approach.
+  // Compare acoustic path lengths at the SAME aperture, subtracting
+  // the listener's own motion. Only retain the threshold, never the
+  // coordinates of an unseen walker.
+  if(cue.door&&(cue.kind==='run'||cue.kind==='step')){
+   const prior=m.steps,gap=cue.cost-dist(a,cue.door)
+   const closing=prior&&prior.when<cue.when&&cue.when-prior.when<.84&&
+     dist(prior.door,cue.door)<.2&&prior.gap-gap>.56&&gap<6.8
+   m.steps={door:cue.door,when:cue.when,gap,closeUntil:closing?t+.64:0}
+  }else m.steps=null
   m.heardAt=cue.when;m.lastCue=cue;m.lastYaw=null
   m.response=gun?1:.7
   reveal(a,cue.point,gun?skill.memory+2:Math.max(3,skill.memory*.78),'sound')
@@ -102,23 +120,54 @@ export function patrol(a,t,dt,nav,actors,advance){
 // has a finite timeout so that a hiding target never halts pursuit forever.
 export function ambush(a,t,dt,nav,actors,advance,world){
  const m=a.brain
- if(a.sight||a.pressure||!a.last||a.source!=='sound'&&a.source!=='report'){
+ if(a.sight||a.order||a.cover||a.pressure||!a.last||a.source!=='sound'&&a.source!=='report'){
   m.ambush=null;return false
  }
  if(!m.ambush&&m.role==='anchor'&&t>=m.ambushAt&&at(a)!==at(a.last)&&!a.boss){
   m.ambushAt=t+3.4
-  const entry=nav.aperture(a,a.last,false),i=at(a),h=angle(entry,cell(i))
-  first:for(let side of [a.flank,-a.flank])for(const d of [2.42,2.28,2.82]){
-   const goal=pos(entry,h,d*side,-1.65)
-   if(at(goal)!==i||dist(a,goal)>8||!free(a,goal,nav,actors)||world.clear(goal,entry,1.66,1.45))continue
+  // Doors are staggered. Measure along the wall normal, not the
+  // diagonal between this room's centre and the off-axis jamb.
+  const entry=nav.aperture(a,a.last,false),i=at(a),h=angle(cell(at(entry)),cell(i))
+  first:for(let side of [a.flank,-a.flank])for(const d of [2.6,2.94,3.32]){
+   const goal=pos(entry,h,d*side,-1.35)
+   if(at(goal)!==i||dist(a,goal)>8||!free(a,goal,nav,actors)||world.clear(goal,entry,a.height-.07,1.45))continue
    m.ambush={goal,entry,until:t+Math.min(3,dist(a,goal)/3.5+.99)}
    a.routeAge=0;break first
   }
  }
  const b=m.ambush
  if(!b)return false
- if(t>=b.until||!world.can(b.goal.x,b.goal.z,a.radius)){m.ambush=null;a.routeAge=0;return false}
+ const pair=m.steps
+ if(t>=b.until||!world.can(b.goal.x,b.goal.z,a.radius)||
+    pair&&pair.closeUntil>t&&dist(b.entry,pair.door)>.2){
+  m.ambush=null;a.routeAge=0;return false
+ }
  a.warning=0
+ // Commit to only one short slice of the opening. Eye and muzzle must
+ // clear the jamb, feet must fit, and no ally may fill the firing lane.
+ // The ordinary sight and attack code still owns acquisition and fire.
+ if(!b.edge&&pair?.closeUntil>t&&dist(a,b.goal)<.19&&pair.when!==b.checked){
+  b.checked=pair.when
+  const h=angle(cell(at(b.entry)),cell(at(a)))
+  const side=Math.sign((a.x-b.entry.x)*Math.cos(h)-(a.z-b.entry.z)*Math.sin(h))||a.flank
+  for(const span of [1.74,1.41,1.09,.79]){
+   const q=pos(b.entry,h,span*side,-1.64)
+   if(at(q)!==at(a)||dist(a,q)>2.8||!free(a,q,nav,actors))continue
+   q.muzzleY=a.muzzleY
+   if(!nav.visible(q,b.entry,a.muzzleY,1.46)||!nav.visible(q,b.entry,a.height-.08,1.46)||
+      blocker(q,b.entry,1.46,actors,a))continue
+   b.edge=q;b.until=t+dist(a,q)/3.38+.32;a.routeAge=0
+   m.slices=(m.slices||0)+1
+   break
+  }
+ }
+ if(b.edge){
+  if(dist(a,b.edge)>.09){
+   a.mode=m.stage='peek';advance(a,b.edge,dt,3.38/a.speed,false)
+  }else a.mode=m.stage='ambush'
+  a.yaw+=clamp(wrap(angle(b.entry,a)-a.yaw),-dt*6.2,dt*6.2)
+  return true
+ }
  if(dist(a,b.goal)>.13){
   a.mode=m.stage='conceal';advance(a,b.goal,dt,3.54/a.speed,true)
  }else{

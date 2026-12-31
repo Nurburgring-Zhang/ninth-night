@@ -105,18 +105,35 @@ function facade(B,G,R,X,Z,side,bays,inner,quieter){
   B.block(P,0,y+.12,.024,w,.27,maj?.72:.4,maj?trim:granite)
   if(maj){
    B.block(P,0,y-.14,.17,w,.19,.72,ink,METAL)
-   B.block(P,0,y-.47,.06,w,.3,1.15,trim)
+   B.block(P,0,y-.47,.06,w,.3,1.15,trim,29)
   }
   for(let j=0;j<bays;j++){
    const t=12*(j+.5)-w/2
    const main=gate&&abs(t)<7
-   const light=R()<(inner?.26:.46)
+   // Windows in one suite share the same light level. Corner bays, the
+   // ceremonial storeys and upper galleries use different silhouettes.
+   const suite=.14*sin(Math.floor(j/2)*2.43+f*1.19+side)+.083*cos(j*.83-side)
+   const light=R()<(inner?.22:.31)+suite+(maj?.067:0)
+   const salon=maj&&(j===0||j===bays-1||j%4===2)
+   const high=f===8||salon
    const a=1.98+R()*.24,b=3.45+R()*.58
    if(!main||f>=3){
-    aperture(B,G,R,P,t,y+1.27,.012,3.11,3.87,.46,light)
+    aperture(B,G,R,P,t,y+(high?1.13:1.27),.012,salon?3.78:f===8?2.72:3.11,high?4.37:3.87,f===8?.81:salon?.23:.46,light)
+    if(salon){
+     for(const d of [-1,1]){
+      B.block(P,t+d*2.39,y+3.17,.214,.218,4.68,.34,granite)
+      B.block(P,t+d*2.39,y+5.37,.24,.377,.26,.441,brass)
+      B.block(P,t+d*2.39,y+.98,.26,.41,.27,.47,shell)
+     }
+     B.block(P,t,y+5.61,.22,5.31,.18,.54,trim,28)
+     // A stepped hood and relief keystone at each ceremonial lancet.
+     B.block(P,t,y+5.69,.19,5.54,.09,.65,brass,METAL)
+     B.block(P,t,y+5.398,.426,.748,.55,.24,granite,28)
+     B.block(P,t,y+5.443,.562,.299,.251,.059,brass,METAL)
+    }
     if(!quieter)for(const s of [-1,1]){
      const x=t+s*3.84
-     if(f%2===0)aperture(B,G,R,P,x,y+1.21,.012,a,b,.59,R()<.3,.56)
+     if(f%2===0)aperture(B,G,R,P,x,y+1.21,.012,a,b,.59,R()<(light?.5:.13),.56)
      else{
       B.block(P,x,y+3,.029,1.67,3.76,.07,ink)
       B.block(P,x,y+3,.08,1.45,3.45,.06,light?0xffb353:0x275163,GLASS)
@@ -125,7 +142,7 @@ function facade(B,G,R,X,Z,side,bays,inner,quieter){
       B.block(P,x,y+1.14,.1,1.89,.3,.5,shell)
      }
     }
-    if(maj&&!quieter){
+    if(maj&&(!quieter||salon||(j+f)%3===1)){
      B.block(P,t,y+.65,.86,5.43,.26,1.87,stone)
      B.block(P,t,y+1.48,1.72,5.34,.142,.18,trim)
      for(let i=-5;i<=5;i++)B.block(P,t+i*.502,y+1.095,1.742,.118,.72,.138,stone)
@@ -134,15 +151,52 @@ function facade(B,G,R,X,Z,side,bays,inner,quieter){
    }
   }
  }
+ // Narrow folded standards hang along the side piers of the court.
+ // The cloth and gold edging share every fold and clear all leaded panes.
+ if(inner)for(let j=1;j<bays;j+=3){
+  const u=12*j-w/2
+  for(const sign of [-1,1]){
+   const x=u+sign*1.87,top=(j%2?7:5)*H-.73,len=H*(j%2?3.45:2.32)
+   B.block(P,x,top,.91,2.46,.143,.16,brass,METAL)
+   B.block(P,u+sign*.74,top,.58,.14,.15,1.14,brass,METAL)
+   const folds=[],col=(j%2?0x225165:0x7c343c)
+   for(let q=0;q<=12;q++){
+    const r=q/6-1,d=.927+.091*sin(r*11.21+side)+.06*cos(r*5.)
+    const low=top-len+1.3*abs(r)
+    folds.push([P(x+r,top,d),P(x+r,low+.21,d+.19),P(x+r,low,d+.19)])
+   }
+   for(let q=1;q<=12;q++){
+    const [a,b,c]=folds[q-1],[d,e,g]=folds[q]
+    B.quad(a,b,e,d,q===1||q===12?brass:col,q===1||q===12?METAL:31)
+    B.quad(b,c,g,e,brass,METAL)
+   }
+   const mark=(a,b)=>P(x+a,top-2.3+b,1.227)
+   B.quad(mark(0,1.17),mark(.47,0),mark(0,-1.17),mark(-.47,0),brass,METAL)
+
+  }
+ }
  const cap=DECK-.07
  for(let j=0;j<=bays;j++){
   const u=12*j-w/2
   const bearing=gate&&abs(u)<10
   if(!bearing||u!==0){
    B.block(P,u,DECK*.5,.31,1.04,DECK,1.26,granite)
+   B.block(P,u,DECK*.5,.958,.735,DECK,.088,trim,28)
+   for(const d of [-1,1])B.block(P,u+d*.397,DECK*.5,1.021,.048,DECK,.067,brass,METAL)
    for(let i=0;i<=4;i++){
     const y=14.07*i
-    B.block(P,u,y,.53,1.32,.58,1.51,shell)
+    B.block(P,u,y,.53,1.32,.58,1.51,shell,30)
+    if(i>0){
+     // Carved quatrefoil roundel. The lozenge boss has a separate lip.
+     const disk=(r,z,lobes)=>Array.from({length:17},(_,j)=>{
+      const a=j*PI/8,q=r*(1+lobes*cos(a*4))
+      return P(u+q*sin(a),y-.79+q*cos(a),z)
+     })
+     B.strip(disk(.52,1.016,.081),disk(.461,1.134,.081),granite,METAL)
+     B.strip(disk(.46,1.134,.081),disk(.398,1.131,.076),brass,METAL)
+     B.strip(disk(.398,1.131,.076),disk(.08,1.163,0),shell,28)
+     B.strip(disk(.08,1.163,0),disk(0,1.254,0),brass,METAL)
+    }
     B.block(P,u,y+.42,.48,1.35,.24,1.7,trim)
    }
    if(!platform||abs(u)>14.5){

@@ -1,64 +1,77 @@
+import {shoreline} from './coast19.js'
 // Cold, temperate, tropical and luminous specimen beds. All foliage has
 // actual depth. Wind displaces terminal leaves, not the woody branch bases.
 import * as T from 'three'
+import {lamina,plantings,thatch} from './botany18.js'
+import {shoreIsles,shoreRock} from './relief18.js'
 import {Carver,sculptureCourt} from './museum16.js'
 import {TAU,shade,rand,xyz,axes} from './heritage15.js'
 const {sin,cos,sqrt,min,max,abs,PI,pow}=Math
 const V=T.Vector3
-// Four independent 1024² silhouettes. Lobes, veins and the lighter upper
-// face are part of the alpha field, not painted onto a flat opaque shape.
-function sprigMap(){
- const n=1024,mask=new Uint8Array(n*n*4),R=rand(1706)
+// Each 1024² mask carries one compound shoot. The four channels model
+// elliptical, needle, pinnate and lobed foliage, including their rachises.
+// The CPU stores one immutable copy across all nine floor changes.
+let leaves
+function leafPixels(){
+ const mask=new Uint8Array(1024*1024*4)
+ const R=rand(18204)
  let layer=0
- function lance(x,y,X,Y,r,bright,serrate=0){
-  const vx=X-x,vy=Y-y,length=Math.hypot(vx,vy)
-  if(length<.04)return
-  const dx=vx/length,dy=vy/length
-  for(let j=0;j<length;j+=.69){
-   const u=j/length,w=r*(.047+.964*sin(u*PI)**.72)*(1+serrate*sin(46*u))
-   const a=x+dx*j,b=y+dy*j
-   for(let i=-w;i<w;i+=.76){
-    const xx=Math.round(a+dy*i),yy=Math.round(b-dx*i)
-    if(xx<0||yy<0||xx>=n||yy>=n)continue
-    const v=i/w,t=abs(i)
-    const vein=t<1.74?38:t<r*.928&&abs(((j-.673*t+length)%(length*.119))-.059*length)<1.21?21:0
-    mask[(yy*n+xx)*4+layer]=min(255,bright+(v<0?-16:19)+vein-24*v*v+R()*15)
+ function lance(x,y,X,Y,r,light,shape){
+  const dx=X-x,dy=Y-y,len=Math.hypot(dx,dy),u=dx/len,v=dy/len
+  if(len<.02)return
+  for(let i=0;i<len;i+=.77){
+   const t=i/len
+   const width=shape===0?max(.82,r*(1-t*.77)):r*(.061+sin(PI*t)**(shape===2?.48:.72))*(1+sin(t*51)*.039)
+   const xx=x+i*u,yy=y+i*v
+   for(let j=-width;j<=width;j+=.79){
+    const a=Math.round(xx-j*v),b=Math.round(yy+j*u)
+    if(a<0||b<0||a>=1024||b>=1024)continue
+    const m=abs(j),l=j/width
+    const nerve=m<.98?52:m<width*.88&&abs(((i-.58*m+len)%(len*.142))-.071*len)<.79?22:0
+    mask[((b<<10)+a)*4+layer]=min(255,light+nerve+(l<0?-18:12)-19*l*l+12*t+R()*16)
    }
   }
  }
  for(layer=0;layer<4;layer++){
-  lance(0,512,995,512,14,133)
-  const count=[9,17,13,7][layer]
-  for(let j=0;j<count;j++)for(const d of [-1,1]){
-   const x=21+j*885/count,h=min(x+62,984-x,437)*(.777+.223*R())
-   const tip=min(x+118+R()*101,1018),y=512+d*h
-   lance(x,512,tip,y,9,148)
-   const m=[7,17,5,4][layer]
-   for(let i=0;i<m;i++){
-    const t=i/m,b=x+t*(tip-x),a=512+d*h*t
-    const tone=153+R()*66
-    if(layer===0)lance(b,a,min(1019,b+79+R()*124),a+d*(51+R()*97),34+R()*29,tone,.039)
-    if(layer===1)for(const q of [-1,1])lance(b,a,b+32+q*(52+R()*36),a+d*(49+58*R()),6+R()*7,tone)
-    if(layer===2)lance(b,a,min(1023,b+62+R()*61),a+d*(114+R()*104),31,tone)
-    if(layer===3)for(let k=-2;k<=2;k++)lance(b,a,b+.71*(167-34*abs(k))*cos(.63*k)+54,a+d*((167-35*abs(k))*sin(.72*k)+106),39,tone,.12)
+  lance(0,512,999,512,6,152,0)
+  const N=[9,15,12,8][layer]
+  for(let j=0;j<N;j++)for(const side of [-1,1]){
+   const x=(j+.28*R()+.21)*875/N
+   const dx=98+80*R(),dy=side*(.97-.24*R())*(81+340*sqrt(sin(PI*(j+1)/(N+1))))
+   lance(x,512,x+dx,512+dy,4,146,0)
+   const M=[7,14,13,6][layer]
+   for(let i=0;i<M;i++)for(const d of [-1,1]){
+    const t=(i+.31*R())/M,px=x+t*dx,py=512+t*dy
+    const length=min(1014-px,layer===1?32+R()*48:layer===2?63+R()*41:55+R()*51)
+    const a=side*(.52+.37*R()+(d===1?1.58:0))
+    const c=137+R()*64+t*19
+    const w=[.26,.049,.157,.225][layer]
+    lance(px,py,px+length*cos(a),py+length*sin(a),length*w,c,layer===1?2:1)
+    if(layer===3)for(const sign of [-1,1]){
+     const angle=a+sign*.63
+     lance(px,py,px+length*.78*cos(angle),py+length*.78*sin(angle),length*.178,c,1)
+    }
    }
   }
  }
- const t=new T.DataTexture(mask,n,n)
- t.anisotropy=4;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.needsUpdate=true
+ return mask
+}
+function sprigMap(){
+ const t=new T.DataTexture(leaves??=leafPixels(),1024,1024)
+ t.anisotropy=6;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.needsUpdate=true
  return t
 }
-function spray(B,p,l,q,r,c,kind=0){
+function shoot(B,p,a,r,h,w,tilt,c,kind){
+ const q=polar(p,a,r,h),x=sin(a)*w*cos(tilt),y=w*sin(tilt),z=-cos(a)*w*cos(tilt)
  const code=36+kind*4
- const width=l.map((v,i)=>(v-r[i])*.48)
- const edge=(v,d)=>v.map((a,i)=>a+d*width[i])
- B.quad(edge(p,-.75),edge(q,-1),edge(q,1),edge(p,.75),c,code)
+ const at=(v,d)=>add(v,d*x,d*y,d*z)
+ B.quad(at(p,-.76),at(q,-1),at(q,1),at(p,.76),c,code)
  for(let i=1;i<4;i++)B.attr[(B.n-4+i)*4+3]=code+i
 }
 function gardenShade(){
  const w=480,h=288,field=new Uint8Array(w*h)
  function contact(x,z,r,intensity){
-  const cx=(x-54)*4,cy=(z-18)*4,R=r*4
+  const cx=(x-54)*4-.5,cy=(z-18)*4-.5,R=r*4
   for(let j=max(0,Math.floor(cy-R));j<min(h,cy+R);j++)for(let i=max(0,Math.floor(cx-R));i<min(w,cx+R);i++){
    const f=max(0,1-((i-cx)**2+(j-cy)**2)/(R*R))
    field[j*w+i]=min(228,field[j*w+i]+intensity*f*f)
@@ -73,32 +86,48 @@ const paint=(uniforms)=>new T.ShaderMaterial({uniforms,side:T.DoubleSide,
  attribute vec4 surface;
  uniform vec3 frameOffset;uniform float clock; varying vec3 p;varying vec4 stain; varying vec2 bud;varying vec3 smoothN;
  void main(){
-  smoothN=mat3(modelMatrix)*normal;
+  vec3 q=position;
+  vec3 normalLocal=normal;
+  #ifdef USE_INSTANCING
+    q=(instanceMatrix*vec4(q,1.)).xyz;
+    normalLocal=mat3(instanceMatrix)*normal;
+  #endif
+  smoothN=mat3(modelMatrix)*normalLocal;
   stain=vec4(surface.rgb/255.,surface.a);
   float id=surface.a-36.;
   bud=vec2(.5,.5);
-  if(id>=0.){
+  if(surface.a>=100.){
+   float panel=surface.a-100.;
+   stain.a=13.+floor(panel/16.);
+   float localIndex=mod(panel,16.);
+   bud=vec2(floor(localIndex/3.)*.25,mod(localIndex,3.)-1.);
+  }else if(id>=0.){
    stain.a=9.+floor(id*.25);id=mod(id,4.);
    bud=vec2(id==1.||id==2.?1.:0.,id>=2.?1.:0.);
-
   }
-  vec3 q=position;
   vec4 base=modelMatrix*vec4(q,1.);
-  if((stain.a>1.5&&stain.a<4.5)||id>=0.){
-   float w=(.018+.08*smoothstep(.46,6.,q.y))*(sin(q.x*1.36+q.y*.62+clock*1.45)+.23*sin(q.z*3.+clock*4.8));
+  float k=stain.a;
+  if((k>.5&&k<4.5)||k>=8.5){
+   float h=smoothstep(.1,12.,q.y);
+   float phase=dot(base.xz,vec2(.58,.39))+.23*base.y;
+   float amplitude=.056*h+.009*smoothstep(-.36,.38,q.y)*(k<1.5?0.:1.);
+   #ifdef USE_INSTANCING
+    amplitude=.029*smoothstep(0.,.58,position.y);
+   #endif
+   float w=amplitude*(sin(phase+clock*1.45)+.18*sin(phase*3.+clock*4.2));
    base.x+=w;base.z+=.37*w;
   }
   p=base.xyz+frameOffset;gl_Position=projectionMatrix*viewMatrix*base;
  }`,
  fragmentShader:`
  varying vec3 p;varying vec4 stain; varying vec2 bud;varying vec3 smoothN;
- uniform float noon,clock,rain,storm;uniform vec3 frameOffset;uniform sampler2D atlas,leafMask,canopyAO;
+ uniform float noon,clock,rain,storm;uniform vec3 frameOffset;uniform sampler2D atlas,leafMask,canopyAO,grass18,bed;
  void main(){
   vec3 n=normalize(cross(dFdx(p),dFdy(p)));
   vec3 v=normalize(cameraPosition+frameOffset-p);
   vec3 ns=normalize(smoothN+vec3(.00001));
   if(dot(ns,v)<0.)ns=-ns;
-  if(stain.a>.5&&stain.a<8.5)n=normalize(mix(n,ns,.875));
+  if((stain.a>.5&&stain.a<8.5)||stain.a>12.5)n=normalize(mix(n,ns,.875));
   vec3 L=normalize(vec3(-.58,.55,.63));
   vec2 uv=abs(n.y)>.76?p.xz:vec2(abs(n.x)>abs(n.z)?p.z:p.x,p.y);
   float k=stain.a;
@@ -113,7 +142,9 @@ const paint=(uniforms)=>new T.ShaderMaterial({uniforms,side:T.DoubleSide,
    vec2 c=p.xz-vec2(114.,54.);
    float creek=abs(c.y-6.*sin(c.x*.083));
    float path=min(abs(length(c*vec2(.58,1.))-23.),min(abs(c.x),abs(abs(c.x)-36.))*.72);
-   tint=mix(vec3(.117,.233,.163),vec3(.47,.663,.267),smoothstep(.19,.88,cloud+.14*(a.b-.5)));
+   tint=mix(vec3(.117,.233,.163),vec3(.41,.58,.259),smoothstep(.1,1.,cloud+.14*(a.b-.5)));
+   float lawn=texture2D(grass18,p.xz*.53).r;
+   tint*=.54+.89*lawn;
    tint=mix(tint,vec3(.848,.715,.49)*(.47+.64*a.r),1.-smoothstep(.94,1.31,path));
    float r=texture2D(atlas,p.xz*vec2(.21,.69)+vec2(.033,.008)*clock).b;
    float water=1.-smoothstep(3.12,3.47,min(creek,.72*length(c)-4.7)+.37*cloud);
@@ -125,7 +156,13 @@ const paint=(uniforms)=>new T.ShaderMaterial({uniforms,side:T.DoubleSide,
    pool=mix(pool,reflected,pow(1.-clamp(v.y,0.,1.),3.)*.735);
    tint=mix(tint,pool,water);
    float shade=texture2D(canopyAO,(p.xz-vec2(54.,18.))/vec2(120.,72.)).r;
-   tint*=(.64+.51*a.b)*(1.-shade*(.68+.3*cloud));
+   // Keep the plant silhouettes soft on the lawn, sharper at the roots.
+   float walls=min(60.-abs(c.x),36.-abs(c.y));
+   float sky=smoothstep(.1,6.,walls);
+   float dappling=clamp(1.12+.61*(lawn-.54)+.48*(cloud-.5),.65,1.32);
+   float occlusion=min(.76,shade*.69*dappling);
+   tint*=(.64+.51*a.b)*(1.-occlusion)*(.69+.31*sky);
+   key*=(.45+.55*sky)*(1.-.56*shade);
    float reeds=smoothstep(2.24,2.68,creek+.31*cloud);
    tint+=vec3(.143,.205,.21)*smoothstep(.76,.99,r+a.b*.18)*(1.-reeds);
   }else if(k<1.5){
@@ -133,20 +170,50 @@ const paint=(uniforms)=>new T.ShaderMaterial({uniforms,side:T.DoubleSide,
    float knots=texture2D(atlas,wood*.21).b;
    float bark=texture2D(atlas,wood+vec2(.063*knots,.11)).b;
    float ridges=sin(wood.x*113.8+wood.y*3.13+knots*34.8)+.5*sin(wood.x*186.+knots*12.);
-   tint*=.49+.817*bark+.131*ridges*(1.-smoothstep(.018,.11,fwidth(wood.x)));
+   float fine=texture2D(atlas,wood*vec2(6.,3.)+.097*knots).b;
+   float groove=smoothstep(-.82,-.29,ridges);
+   float lichen=smoothstep(.55,.79,knots*.34+bark*.31+fine*.35);
+   tint=mix(tint,vec3(.43,.49,.264),.46*lichen);
+   tint*=.39+.61*bark+.32*fine+(.087*ridges-.16*(1.-groove))*(1.-smoothstep(.018,.11,fwidth(wood.x)));
   }else if(k<4.5){
    tint*=.71+.42*a.b+.18*cloud;
    key=abs(dot(n,L))*.79;
    ambient+=.091+.15*edge;
   }else if(k>4.5&&k<5.5){
    float fur=texture2D(atlas,vec2(uv.x*1.59,(uv.y+.27*uv.x)*9.)).b;
-   tint*=.61+.65*fur+.17*edge;
+   float guard=texture2D(atlas,vec2(uv.x*3.87,uv.y*13.6+1.77*uv.x)).a;
+   tint*=.59+.55*fur+.22*guard+.14*edge;
+   tint*=.58+.42*smoothstep(-.34,.13,p.y);
+   ambient+=.13*edge;
+  }else if(k>12.5){
+   // Parametric texture coordinates follow each folded blade or petal,
+   // including curved secondaries, the central nerve and a fine wax bloom.
+   float t=bud.x,s=abs(bud.y);
+   float aa=max(.016,fwidth(s));
+   float spine=1.-smoothstep(.022,.054+aa,s);
+   float vein=abs(fract(6.*t-.93*s+.28*s*s)-.5);
+   float rib=(1.-smoothstep(.011,.079+aa,vein))*(1.-smoothstep(.11,.56,aa));
+   vec3 warm=mix(vec3(1.22,1.16,.87),vec3(.97,1.02,1.),t);
+   if(k<13.5){
+    tint*=vec3(.85,.92,.86)+.153*t+.071*bud.y+.08*a.b;
+    tint+=vec3(.136,.126,.047)*(spine+.41*rib)*(1.-smoothstep(.05,1.2,aa));
+    tint*=.79+.22*smoothstep(-.34,.29,p.y);
+   }else{
+    float ray=.059*cos(29.*s+t*2.9)*(1.-smoothstep(.011,.17,aa));
+    tint*=warm*(.69+.36*sin(t*2.27)+ray+.07*a.b);
+   }
+   key=.57*abs(dot(n,L))+.24*max(0.,dot(v,-L));
+   ambient+=.13+.11*edge;
   }else if(k>8.5){
    vec4 mask=texture2D(leafMask,bud);
    float cell=k<9.5?mask.r:k<10.5?mask.g:k<11.5?mask.b:mask.a;
-   if(cell<.369)discard;
+   float footprint=max(fwidth(bud.x),fwidth(bud.y));
+   float threshold=mix(.337,.138,smoothstep(.012,.137,footprint));
+   if(cell<threshold)discard;
    key=.71*abs(dot(n,L));
-   tint*=(.47+.79*cell)*(.85+.32*a.b);
+   tint*=(.52+.66*cell)*(.79+.31*a.b);
+   tint*=mix(vec3(.803,.878,.783),vec3(1.05,1.11,1.035),bud.x);
+   ambient+=.218*pow(max(0.,dot(-v,L)),3.);
    ambient+=.21*edge;
   }else if(k>7.5){
    vec2 ledge=vec2(p.x*.6+p.z*.73,p.y+sin(.36*p.x)+.28*cos(.79*p.z));
@@ -154,12 +221,29 @@ const paint=(uniforms)=>new T.ShaderMaterial({uniforms,side:T.DoubleSide,
    float moss=smoothstep(.58,1.24,seam+.33*cloud+max(n.y,.04)*.47);
    tint=mix(tint,vec3(.22,.39,.156),moss);
    tint*=.41+.68*a.b+.48*seam;
-   tint*=.65+.45*smoothstep(-13.,-9.,p.y);
+   // Pull the same folded gneiss and seams through to the nearest islands.
+   vec4 grit=texture2D(bed,ledge*vec2(.146,.257)+.17*seam);
+   vec4 fault=texture2D(bed,(p.xz+vec2(1.56,.64)*p.y)*.055+.029*grit.rb);
+   vec3 surface=normalize(n+.48*(grit.rbg-.5)+.27*(fault.rbg-.5));
+   float grass=smoothstep(.25,.82,n.y+.43*(grit.b-.5)+.28*(fault.b-.5));
+   vec3 schist=mix(vec3(.212,.237,.255),vec3(.514,.481,.394),.42*seam+.53*fault.b);
+   float wet=1.-smoothstep(-12.71,-8.5,p.y+.93*grit.b);
+   float fold=sin(ledge.y*3.7+ledge.x*.61+3.62*fault.b+2.3*seam);
+   float veins=(1.-smoothstep(.024,.145+fwidth(fold),abs(fold)))*(1.-smoothstep(.2,1.4,fwidth(fold)));
+   schist=mix(schist,vec3(.609,.556,.443),.31*veins);
+   schist*=.81+.29*seam+.12*fold*(1.-smoothstep(.08,1.,fwidth(fold)));
+   tint=mix(schist,tint,grass*(1.-wet));
+   tint*=.45+.56*fault.b+.51*grit.b+.09*grit.a;
+   tint*=1.-.34*wet;
+   key=max(.0,dot(surface,L));
+   ambient*=.74+.38*fault.b;
+   n=surface;
   }
   vec3 col=tint*tint*(vec3(.68,.85,1.04)*ambient+vec3(1.18,1.,.72)*key);
   col*=mix(vec3(.21,.29,.37),vec3(1.),noon)*(1.-.23*rain)+vec3(.63,.74,.93)*storm;
-  col+=vec3(.84,.94,1.)*(.08+.24*rain)*pow(max(0.,dot(reflect(-L,n),v)),48.);
-  if(k>3.5&&k<4.5)col+=tint*(.47+.49*edge);
+  float foliage=(k>=8.5||(k>1.5&&k<4.5))?1.:0.;
+  col+=vec3(.84,.94,1.)*(.08+.16*rain)*mix(1.,.26,foliage)*pow(max(0.,dot(reflect(-L,n),v)),48.);
+  if((k>3.5&&k<4.5)||k>14.5)col+=tint*(.47+.49*edge);
   if(k>5.5&&k<6.5)col=vec3(.021,.041,.024);
   float d=distance(p,cameraPosition+frameOffset);
   gl_FragColor=vec4(mix(col,vec3(.52,.71,.85),smoothstep(18.,212.,d)*.54),1.);
@@ -190,145 +274,102 @@ const branch=(B,p,q,r,s,col=0x765134,n=6,k=1)=>{
  }
  B.strip(lo,hi,shade(col,.77),k,col)
 }
-function leaf(B,p,a,r,h,width,c,k=2,mask=0){
+function leaf(B,p,a,r,h,width,c,k=5){
  const t=polar(p,a,r,h),m=polar(p,a,.52*r,.58*h+.061*r)
- const l=polar(m,a+PI/2,width,-.06*width),q=polar(m,a-PI/2,width,.04*width)
- if(k===2&&r>.45&&width>.119)spray(B,p,l,t,q,c,mask)
- else B.quad(p,l,t,q,c,k)
+ B.quad(p,polar(m,a+PI/2,width,-.06*width),t,polar(m,a-PI/2,width,.04*width),c,k)
 }
 function tree(B,R,x,z,h,type,bark=0x61452f,y=-.35){
  const root=[x,y,z],az=TAU*R()
  const palm=type===1,fir=type===0,alien=type===5
  const top=polar(root,az,h*.049,h*(palm||fir?.91:.64))
  const mid=polar(mix(root,top,.42),az,h*.031,0)
- const r=h*(palm?.013:fir?.021:.029)
- B.grid(17,18,(u,t)=>{
+ const r=h*(palm?.013:fir?.017:.021)
+ B.grid(19,16,(u,t)=>{
   const p=t<.42?mix(root,mid,t/.42):mix(mid,top,(t-.42)/.58)
   const rad=r*(1.26-.94*t+.044*sin(u*TAU*5+3*t)+.06*cos(u*TAU*8-2*t)+.34*pow(1-t,11))
   return polar(p,u*TAU,rad,0)
  },bark,1)
- for(let i=0;i<5;i++)branch(B,polar(root,i*TAU/5,r*1.95,.031),mix(root,mid,.24),.03,r*.56,bark,5)
+ for(let i=0;i<7;i++)branch(B,polar(root,i*TAU/7,r*(2.1+.75*R()),.013),mix(root,mid,.096),.03,r*.48,bark,5)
  if(palm){
-  for(let i=0;i<11;i++){
-   const a=az+i*2.384
-   const end=polar(top,a,h*(.31+R()*.132),h*(R()*.3-.24))
+  for(let i=0;i<17;i++){
+   const a=az+i*2.39996
+   const len=min(5.2,h*(.27+R()*.12)),stem=polar(top,a,len,len*(.445-i*.068))
    let prev=top
-   for(let j=1;j<=10;j++){
-    const t=j/10
-    const p=add(mix(top,end,t),0,h*.141*sin(t*PI),0)
-    branch(B,prev,p,h*(11-j)*.0007,h*(10-j)*.0007,0x688037,3)
-    for(const s of [-1,1])leaf(B,p,a+s*1.02,h*.103*sin(PI*t),-.067*h,.021*h,shade(0x609e45,.73+.43*R()),2,2)
+   for(let j=1;j<=21;j++){
+    const t=j/21
+    const p=add(mix(top,stem,t),0,len*.421*sin(t*PI),0)
+    branch(B,prev,p,len*(1.14-t)*.011,len*(1.08-t)*.011,0x80944a,3)
+    for(const s of [-1,1]){
+     const L=(.093+.83*sin(PI*t)**.63)*(.73+.27*R())
+     lamina(B,p,a+s*(1.18-.58*t),L,-L*(.46+.32*R()),.016+R()*.012,shade(0x578447,.68+.51*R()),2,L*.14)
+    }
     prev=p
    }
   }
  }else if(fir){
-  for(let i=0;i<21;i++){
-   const t=i/21
-   const p=mix(root,top,.21+.79*t)
-   for(let j=0;j<9;j++){
-    const a=az+j*TAU/9+t*14.1
-    const end=polar(p,a,h*(1-t)*(.165+.072*R()),h*(-.04+.051*R()))
-    spray(B,p,polar(mix(p,end,.6),a+1.57,h*.069*(1-t),-.046*h),end,polar(mix(p,end,.6),a-1.57,h*.069*(1-t),-.054*h),shade(i>13?0x89ad94:0x367466,.61+R()*.53),1)
-    leaf(B,end,a,h*.083*(1-t),.04*h,.036*h,shade(0x54866c,.77+.5*R()))
+  for(let i=0;i<16;i++){
+   const t=i/16,p=mix(root,top,.164+.836*t)
+   for(let j=0;j<7;j++){
+    const a=az+j*TAU/7+i*2.41
+    const len=h*(1-t)*(.156+.067*R()),dy=-len*(.08+R()*.24)
+    const q=polar(p,a,len,dy)
+    branch(B,p,q,r*(1.16-t)*.164,.005,bark,3)
+    const n=2+Math.ceil(len/.51)
+    for(let k=0;k<n;k++){
+     const o=mix(p,q,k/n),l=min(.98,(.42+.61*R())*(1.134-.61*t))
+     for(let d of [-1,1])
+      shoot(B,o,a+.636*d,l,l*(R()*.33-.19),l*.36,d*(.22+.51*R()),shade(0x326c51,.53+.56*R()+.54*t),1)
+    }
    }
   }
  }else{
-  const green=[0,0,0xe97e33,0xe1a8ad,0x769c38,0x42c4bb,0x9ca739][type]
-  for(let i=0;i<12;i++){
+  const green=[0,0,0xbd6332,0xc99491,0x557d38,0x35887e,0x8c9e42][type]
+  for(let i=0;i<17;i++){
    const a=az+i*2.4
-   const joint=mix(mid,top,(.28+.67*i/12))
-   const out=h*(.19+R()*.169)*(1-i*.041),dy=h*(.178+R()*.21)
+   const joint=mix(mid,top,(.14+.85*i/14))
+   const out=h*(.19+R()*.169)*(1-i*.037),dy=h*(.178+R()*.21)
    const end=polar(joint,a,out,dy),knee=polar(joint,a+.09,out*.52,dy*.36)
    branch(B,joint,knee,r*.39,r*.22,bark);branch(B,knee,end,r*.22,.015,bark)
-   for(let l=0;l<4;l++){
-    const t=a+l*2.4
-    const q=polar(end,t,h*.068,h*.039*R())
-    branch(B,mix(knee,end,.66),q,r*.091,.013,bark,4)
+   for(let l=0;l<6;l++){
+    const t=a+l*2.4,origin=mix(knee,end,.19+R()*.79)
+    const q=polar(origin,t,h*(.034+R()*.079),h*(R()*.096-.033))
+    branch(B,origin,q,r*.097,.012,bark,4)
+    for(let j=0;j<9;j++){
+     const d=t+2.39996*j,R1=.63+.72*R(),angle=R()-.57
+     const c=shade(green,.59+.54*R()+.18*(i/14))
+     shoot(B,q,d,R1,R1*angle,R1*(.32+.124*R()),1.16*(R()-.5),c,type===2?3:0)
+    }
     if(alien){
-     const bloom=l%3===0?0xf89bbc:0x67cfd5
-     for(let n=0;n<11;n++)leaf(B,q,t+n*TAU/11,h*.079,h*.067,.019*h,shade(bloom,.73+.51*R()),4)
-     leaf(B,q,t,.023*h,-.153*h,.002*h,bloom,4)
-    }else{
-     for(let j=0;j<12;j++){
-      const near=polar(q,j*2.4,h*.013,h*(R()*.031-.02))
-      leaf(B,near,j*2.4+t,h*(.078+.064*R()),h*(R()-.35)*.099,h*.052,shade(green,.57+R()*.65),2,type===2?3:0)
+     const L=.34+R()*1.17
+     const end=polar(q,t,L*.176,-L)
+     branch(B,q,end,.008,.002,0x599487,3,2)
+     for(let j=0;j<7;j++){
+      const start=mix(q,end,j/7),d=j*2.41+t
+      lamina(B,start,d,.092,-.052,.027,0x6bb696,2,.017)
+      if(j%2===0)for(let k=0;k<5;k++)leaf(B,start,k*TAU/5,.033,-.053,.017,j?0x65c6d5:0xe780bd,4)
      }
     }
    }
   }
  }
 }
-// Terminal buds use cupped petals. The lower lip rolls back, the pistil
-// sits above the anthers, and outer petals stop slightly below the inner row.
-function blossom(B,R,p,h,c,species){
- const a=R()*TAU,t=polar(p,a,h*.26,h)
- const m=polar(mix(p,t,.56),a+1.12,h*.083,0)
- branch(B,p,m,.016,h*.009,0x427033,5,2)
- branch(B,m,t,h*.009,.008,0x699b44,5,2)
- for(let i=0;i<8;i++){
-  const q=i*2.42,v=.04+i*.116
-  const base=mix(p,m,v)
-  const end=polar(base,q,(.27+.13*R())*h,.07*h)
-  const col=shade(0x42833a,.74+.33*R())
-  B.grid(2,5,(u,l)=>{
-   const o=add(mix(base,end,l),0,h*(sin(l*PI)*.134+.011*sin(PI*u)),0)
-   return polar(o,q+PI/2,(2*u-1)*h*.057*sin(PI*l)**.75,-h*.021*abs(u-.5))
-  },col,2)
- }
- const count=[6,10,5,7][species]
- const r=[.131,.147,.121,.165][species]*h
- const bend=[1.28,.35,.669,.66][species]
- for(let i=0;i<count;i++){
-  const b=a+i*TAU/count
-  B.grid(3,6,(u,v)=>{
-   const w=(u*2-1)*(species===1?.203:.39)*sin(v*PI)**.68
-   const q=polar(t,b,r*(.033+v+.14*sin(v*PI)),r*((.28+bend)*v-.28*v*v+.133*w*w-.22*sin(v*PI)+.091*sin(i*3.071)*v))
-   return polar(q,b+PI/2,w*r,.179*r*(u-.5)**2)
-  },shade(c,.81+.29*R()),species===3?4:3)
- }
- for(let k=0;k<6;k++){
-  const b=k*TAU/6,st=polar(t,b,.17*r,.476*r)
-  branch(B,t,st,.004,.003,0xffe596,3,3)
-  B.egg(st,.011,.021,.011,0xffb433,3,5,3)
- }
- B.egg(add(t,0,r*.069,0),r*.192,r*.129,r*.192,0xe59825,3,9,5)
-}
-const flowerColors=[0xde244d,0xff9135,0xf8d2a8,0xedf1ff,0x71c4ec,0x935ff9,0xee66a5,0xf9dc47]
-function beds(B,R,parent){
- const models=[]
- for(let k=0;k<8;k++){
-  const m=new T.Group();m.name='花境 · '+['红百合','金盏','绣球','星铃','蓝鸢','紫菊','蔷薇','流萤'][k]
-  B.root=m
-  for(let i=0;i<7;i++){
-   const p=[i*.607-1.8,0,.77*R()]
-   blossom(B,R,p,1.36+R()*.62,flowerColors[k],k%4)
-   for(let j=0;j<18;j++){
-    const a=j*2.4
-    leaf(B,polar(p,a,.142,0),a,.16+.26*R(),.23+R()*.71,.021+.028*R(),shade(0x799839,.62+.58*R()))
-   }
-  }
-  B.flush();models.push(m)
- }
- B.root=parent
- for(const [x,z,a,n] of [[114,18,0,10],[114,90,PI,10],[54,54,PI*.5,6],[174,54,-PI*.5,6]]){
-  const A=axes(x,z,a)
-  for(let j=0;j<n;j++)for(let k=0;k<2;k++){
-   const local=(j-(n-1)/2)*12
-   const u=local+(k===1?3.1:-1.19)
-   const m=models[Math.floor(R()*8)].clone()
-   m.position.set(...A(u,-.34,1.57+k*1.131));m.rotation.y=a+R()*.63-.315
-   m.scale.setScalar(k===0?.95+R()*.27:.9+R()*.314)
-   m.userData.micro16=true;parent.add(m)
-  }
- }
-}
-function herd(B,R,host,tracks){
+function herd(B,R,host,tracks,shadow){
  const fur=0xa56538,cream=0xf7d7a7,black=0x2e2624
  for(const [x,z,a,s,stag] of [[110,28,-.75,1.09,true],[112,26,-1.14,.71,false],[121,77,1.55,1,true],[117,76,2.36,.89,false],[63,65,2.71,1,true],[157,39,.9,.91,true]]){
   const body=new T.Group(),head=new T.Group()
   body.name=stag?'黇鹿 · 牡鹿':'黇鹿 · 牝鹿'
   body.position.set(x,-.34,z);body.rotation.y=a;body.scale.setScalar(s)
   head.position.set(.39,1.18,0)
+  const local=axes(x,z,a)
+  function shadeFoot(dx,dz,r,strength){
+   const [px,,pz]=local(dx*s,0,dz*s)
+   shadow.contact(px,pz,r*s,strength)
+  }
+  shadeFoot(-.12,0,1.05,96)
+  for(let j=-3;j<=3;j++){
+   const [u,,v]=local(j*.21*s,0,0)
+   shadow.contact(u+.65*s,v-.71*s,.55*s,44)
+  }
   host.add(body);body.add(head)
   B.root=body
   oval(B,[0,1,0],.71,.32,.23,fur)
@@ -340,7 +381,10 @@ function herd(B,R,host,tracks){
    for(const d of [-1,1]){
     const a=[d*.45,.98,s*.128],b=[d*.39+s*.071,.68,s*.133],c=[d*.46+s*.19,.423,s*.157],e=[d*.42+s*.211,.08,s*.18]
     branch(B,a,b,.134,.066,fur,7,5);branch(B,b,c,.071,.044,fur,6,5);branch(B,c,e,.042,.024,0x9c6738,6,5)
-    oval(B,add(e,.021,-.02,0),.069,.061,.037,black,5,6,3)
+    oval(B,add(e,.021,-.02,0),.069,.061,.037,black,5,6,4)
+    shadeFoot(e[0]+.021,e[2],.32,192)
+    oval(B,b,.079,.082,.071,fur,5,7,4)
+    oval(B,c,.051,.067,.051,0x96613d,5,7,4)
    }
   }
   B.flush();B.root=head
@@ -365,7 +409,14 @@ function herd(B,R,host,tracks){
    }
   }
   B.flush()
-  tracks.push(t=>{head.rotation.z=-.19-.32*max(0,sin(t*.63+a))-.15*sin(x+t*1.18);head.rotation.y=.15*sin(t*.88+x)})
+  tracks.push(t=>{
+   const phase=t*(.42+s*.14)+.37*x
+   const graze=max(0,sin(phase))**2
+   head.rotation.z=-.19-.72*graze-.061*sin(x+t*1.18)
+   head.rotation.y=(.25-.19*graze)*sin(t*.84+x)+.08*sin(phase*.71)
+   head.rotation.x=.052*sin(phase*1.39)
+   body.scale.y=s*(1+.0048*sin(2.87*t+x))
+  })
  }
  B.root=host
 }
@@ -437,48 +488,84 @@ function flock(B,host,tracks,outer){
  }
 }
 function spruce(B,R,p,h,c=0x326c52){
- branch(B,p,add(p,0,h*.82,0),.143,.052,0x5e4d39,4)
- for(let j=0;j<6;j++){
-  const crown=add(p,0,h*(.52+.097*j),0)
-  const r=h*(.23-.024*j)
-  for(let k=0;k<7;k++){
-   const a=k*TAU/7+j*2.3+.34*sin(k*j+j)
-   const tip=polar(crown,a,r*(.67+.58*R()),-h*(.165+.167*R()-.017*j))
-   const mid=mix(crown,tip,.59)
-   spray(B,crown,polar(mid,a-PI*.5,r*.447,-r*.099*cos(a)),tip,polar(mid,a+PI*.5,r*.447,r*.106*cos(a)),shade(c,.59+.46*R()+.037*j),1)
+ branch(B,p,add(p,0,h*.914,0),h*.014,h*.004,0x5e4d39,4)
+ const tiers=7+Math.floor(3*R()),theta=TAU*R()
+ for(let j=0;j<tiers;j++){
+  const f=j/tiers
+  const crown=add(p,0,h*(.32+.675*f),0)
+  const r=h*(.198-.165*f)
+  for(let k=0;k<8;k++){
+   const a=theta+k*TAU/8+j*2.399+.28*sin(k*j+j)
+   const len=r*(.65+.49*R()),stem=-r*(.14+.47*R())
+   const n=max(1,Math.ceil(len/1.82))
+   const color=shade(c,.53+.44*R()+.423*f)
+   for(let i=0;i<n;i++){
+    const q=polar(crown,a,len*i/n,stem*i/n)
+    shoot(B,q,a+.28*(R()-.5),len/n,stem/n,min(.91,len*.64),.85*sin(a),color,1)
+   }
+  }
+ }
+}
+function thicket(B,R,x,z,h,c,y=-.34){
+ const p=[x,y,z]
+ const arms=Math.floor(8+8*R())
+ for(let j=0;j<arms;j++){
+  const a=2.4*j,t=j/arms
+  const q=polar(p,a,h*(.16+.44*R())*(.42+.58*t),h*(1-.46*t)*(.62+.27*R()))
+  branch(B,p,q,h*.012,h*.004,0x647444,3)
+  for(let d of [-1,1]){
+   const r=min(.81,h*(.24+.32*R()))
+   shoot(B,q,a+d*.74,r,r*(.147+.45*R()),.41*r,d*.42,shade(c,.66+.53*R()),2)
   }
  }
 }
 function islets(B,R,host){
  B.root=host
- const islands=[[114,242,53,48,.021],[17,156,16,21,-2],[91,173,13,26,-4],[192,162,23,24,-4],[220,188,15,27,-5],
- [-48,57,13,27,-2],[-53,-25,21,16,-3],[-66,144,22,28,-6],[273,68,18,31,-4],[279,-22,20,23,-5],[291,146,17,33,-6],
- [15,-52,26,19,-3],[80,-49,18,24,-.72],[153,-48,22,18,-2.3],[228,-61,36,24,-4],[49,-126,26,24,-3],[188,-121,21,28,-7]]
+ const islands=shoreIsles
  for(const [x,z,w,h,y] of islands){
+  const seed=x+z,phaseRock=seed*.151
+  // The first six rows form a stepped apron below the tree line. Keep
+  // the interior flat enough to support the independent flower batches.
   B.grid(88,18,(u,v)=>{
    const a=u*TAU,t=1-v
-   const r=t*(1+.086*sin(a*5)+.064*sin(3*a+v*.74)+.035*sin(11*a+v)+.022*cos(27*a-9*v))
-   const k=min(1,max(0,(t-.562)*2.32))
-   const h0=y+.13*sin(a*5)*t+(.72*sin(7*a+v*10)+.63*sin(23*a+v*13)+.29*cos(41*a-4*v))*k
-   return [x+w*r*cos(a),h0+(-16-y)*k*k*(3-2*k),z+h*r*sin(a)]
-  },0x77735e,8)
+   const k=min(1,max(0,(t-.562)*2.32)),vase=k*k*(3-2*k)
+   const r=t*(1+(shoreline(a,v,seed)-1)*min(1,k*3.7))
+   const fault=sin(7*a+v*10+phaseRock)+.64*sin(23*a+v*13-phaseRock)+.29*cos(41*a-4*v)
+   const seam=sin(5*a+phaseRock+4.7*k)+.57*sin(13*a-phaseRock+10*k)
+   const shelf=.046*sin(a*5)*t+(1.32*fault+.59*seam)*k
+   const drop=vase+.037*sin(k*4*PI+seam)*sin(PI*k)
+   return [x+w*r*cos(a),y+shelf+(-16-y)*drop,z+h*r*sin(a)]
+  },shade(0x78874c,.95+.12*cos(seed)),8)
   for(let i=0;i<18;i++){
-   const a=i*2.41,r=.913+.14*R()
+   const a=i*2.41+phaseRock,r=(.862+.116*R())*shoreline(a,.12,seed)
    const p=[x+w*r*cos(a),-13,z+h*r*sin(a)]
-   B.egg(p,1+R()*2.45,.71+R()*2.8,1+R()*2.12,shade(0x636f64,.73+.47*R()),8,9,6)
+   shoreRock(B,R,p[0],p[2],1+R()*2.45,1+R()*2.12,.71+R()*2.8,shade(0x636f64,.73+.47*R()))
   }
-  for(let i=0;i<31;i++){
-   const a=TAU*R(),r=.524*sqrt(R())
-   const p=[x+w*r*cos(a),y-.21,z+h*r*sin(a)]
-   if(z>215&&abs(p[0]-114)<5)continue
-   spruce(B,R,p,5+R()*14,shade(i%4===1?0x607533:0x264d31,.74+.78*R()))
+  // Densities follow island area and exposure. Keep trunks on the flat
+  // crown, with a smaller fringe facing the sea and a clear bridge axis.
+  const n=min(58,Math.floor((w+h)*(.48+.49*R())))
+  const phase=R()*TAU,grove=[]
+  for(let i=0;i<n*3&&grove.length<n;i++){
+   const a=TAU*R(),r=.456*sqrt(R()),u=x+w*r*cos(a),v=z+h*r*sin(a)
+   if(z>215&&abs(u-114)<6.9||R()<.26+.237*cos(a*3+phase))continue
+   const height=(3.12+R()*11.4)*(1.087-.83*r)
+   if(grove.some(([px,pz])=>(px-u)**2+(pz-v)**2<(1.14+.067*height)**2))continue
+   grove.push([u,v])
+   const p=[u,y-.116,v]
+   if(i%4===3)thicket(B,R,u,v,1.35+R()*1.53,0x5a7639,y-.08)
+   else spruce(B,R,p,height,shade(i%4===1?0x54783c:0x24543a,.81+.49*R()))
   }
-  for(let i=0;i<2;i++)tree(B,R,x+.37*w*cos(i*2.17),z+.44*h*sin(i*2.17),8+9*R(),(i+x+z)%3===0?2:1,0x63432a,y)
+  for(let i=0;i<2;i++){
+   const u=x+.303*w*cos(i*2.17+phase),v=z+.357*h*sin(i*2.17+phase)
+   if(z>215&&abs(u-114)<6.9)continue
+   tree(B,R,u,v,7+7*R(),(i+x+z)%3===0?2:z>120?1:4,0x63432a,y-.118)
+  }
   B.flush()
  }
 }
 export function garden(parent,uniforms,inside,coast){
  const shadow=gardenShade()
+ uniforms.grass18={value:thatch()}
  uniforms.canopyAO={value:shadow.tex}
  uniforms.leafMask={value:sprigMap()}
  const R=rand(15300),B=new Carver(parent,paint(uniforms),22000)
@@ -486,29 +573,68 @@ export function garden(parent,uniforms,inside,coast){
  B.quad([54,-.34,18],[174,-.34,18],[174,-.34,90],[54,-.34,90],0,0)
  B.flush()
  const gallery=sculptureCourt(parent,coast,uniforms,shadow)
- beds(B,R,parent)
- for(const [x,z,h,k] of [
+ const mist=plantings(B,parent,coast,shadow,gallery,shoreIsles)
+ const roots=[]
+ parent.userData.botany18.roots=roots
+ for(const [xx,zz,h,k] of [
   [62,32,14,0],[70,29,11,2],[78,26,15,1],[89,33,19,3],[100,27,12,6],[132,29,16,0],[138,26,11,1],[148,30,17,2],[155,29,23,5],[164,35,12,3],
   [67,40,19,4],[79,44,21,5],[91,42,15,1],[97,46,8,0],[129,42,14,2],[141,40,14,4],[152,42,13,3],[164,44,17,1],
   [61,61,20,1],[75,63,13,3],[85,62,21,0],[93,64,15,2],[99,57,13,4],[136,68,18,5],[142,62,12,3],[149,68,22,4],[163,61,11,6],
   [64,74,18,5],[73,78,17,1],[84,77,21,2],[94,73,12,6],[99,82,13,1],[124,78,14,0],[138,74,12,1],[145,79,12,6],[152,75,14,3],[161,78,19,0]
  ]){
+  // Spiral search keeps each species near its habitat and clears the stream,
+  // paths and gallery routes without shifting the rest of the planting plan.
+  let x,z
+  for(let i=0;i<115;i++){
+   const a=i*2.39996,r=.813*sqrt(i)
+   const px=xx+r*cos(a),pz=zz+r*sin(a),u=px-114,v=pz-54
+   if(abs(u)>56||abs(v)>31||abs(v-6*sin(u*.083))<4.32||Math.hypot(u,v)<13.8)continue
+   if(min(abs(Math.hypot(u*.58,v)-23),min(abs(u),abs(abs(u)-36))*.72)<2.13)continue
+   if(roots.some(([a,b])=>Math.hypot(px-a,pz-b)<5.2))continue
+   if(gallery.some(([a,b])=>Math.hypot(px-a,pz-b)<4.6))continue
+   if([[89.64,24.43,83,31],[104.87,32.89,99,37],[123.54,24.53,128,30],[163.5,20.31,159,27]].some(([a,b,c,d])=>{
+    const dx=c-a,dz=d-b,k=max(0,min(1,((px-a)*dx+(pz-b)*dz)/(dx*dx+dz*dz)))
+    return Math.hypot(px-a-k*dx,pz-b-k*dz)<2.36
+   }))continue
+   x=px;z=pz;break
+  }
+  if(x===undefined)continue
+  roots.push([x,z])
   tree(B,R,x,z,h,k)
-  shadow.contact(x,z,2.6,227);shadow.contact(x+h*.17,z-h*.17,h*.52,157)
+  // Keep a separate RNG so changing a penumbra never changes the planting.
+  const cast=rand(82761+roots.length)
+  shadow.contact(x,z,2.1,225)
+  shadow.contact(x+h*.19,z-h*.21,h*.47,88)
+  for(let q=0;q<13;q++){
+   const a=q*2.39996,r=h*.29*sqrt(cast())
+   shadow.contact(x+h*.24+r*cos(a),z-h*.26+r*sin(a),h*(.07+.127*cast()),49+35*cast())
+  }
+  for(let q=1;q<10;q++)shadow.contact(x+h*.024*q,z-h*.026*q,.47+.038*q,59-q*3)
   B.flush()
  }
- for(let i=0;i<270;i++){
-  const x=58+112*R(),z=22+64*R()
-  if(abs(z-54-6*sin((x-114)*.083))<4||abs(x-114)<5.9||Math.hypot(x-114,z-54)<12)continue
-  const near=gallery.some(([px,pz])=>(x-px)**2+(z-pz)**2<4.6**2),k=near?.21:1
-  shadow.contact(x,z,2.7*k,173)
-  if(i%4===1)spruce(B,R,[x,-.34,z],k*(2+R()*5))
-  else for(let j=0;j<21;j++)leaf(B,[x,-.27,z],j*2.4,k*(.576+R()*1.124),k*(.468+R()*1.447),k*(.283+.151*R()),shade(i%4===3?0x719344:0x2d7246,.7+.53*R()))
+ // Low shrubs and fern colonies, avoiding paved areas, water, statues,
+ // and the fixed-eye promenades. Variation in spacing follows a 2D field.
+ const patches=[]
+ for(let i=0;i<515;i++){
+  const x=56+116*R(),z=20+68*R(),u=x-114,v=z-54
+  if(abs(v-6*sin(u*.083))<4.22||Math.hypot(u,v)<12.2||min(abs(u),abs(abs(u)-36))<2.8)continue
+  if(abs(Math.hypot(u*.58,v)-23)<2.19)continue
+  if(R()<.36+.18*sin(x*.29+z*.35)+.17*cos(z*.61-x*.18))continue
+  const dist=min(...gallery.map(([a,b])=>Math.hypot(a-x,b-z)))
+  if(Math.hypot(x-110.5,z-22)<4.7||Math.hypot(x-88,z-21)<3.5)continue
+  if(dist<3.3||patches.some(([a,b])=>Math.hypot(a-x,b-z)<1.49))continue
+  patches.push([x,z])
+  const little=dist<9.6||x<59||x>169||z<23||z>85
+  const h=little?.225+R()*.48:.47+R()*1.49
+  shadow.contact(x,z,h*1.47,152)
+  if(i%5===1&&!little)spruce(B,R,[x,-.34,z],h*2.66)
+  else thicket(B,R,x,z,h,i%4===3?0x688d42:0x326e45)
  }
  B.flush()
  for(const x of [78,150]){
   const z=54+6*sin((x-114)*.083)
   const deck=v=>-.23+.757*(1-v*v)
+  for(let q=-5;q<=5;q++)shadow.contact(x+.39,z+q-.46,2.26,68)
   for(let i=-13;i<=13;i++)B.block(xyz,x,deck(i/13),z+i*.41,3.09,.167,.424,0xaf6a41,1)
   for(const d of [-1,1]){
    const rail=t=>[x+d*1.46,deck(t*2-1)+.98,z-5.408+t*10.816]
@@ -517,17 +643,11 @@ export function garden(parent,uniforms,inside,coast){
   }
  }
  B.flush()
- herd(B,R,parent,tracks);waterbirds(B,R,parent,tracks);flock(B,parent,tracks,false)
+ herd(B,R,parent,tracks,shadow);waterbirds(B,R,parent,tracks);flock(B,parent,tracks,false)
  islets(B,R,coast);flock(B,coast,outside,true)
- const bedsNear=parent.children.filter(g=>g.userData.micro16)
  return {tick(t,camera){
-  if(parent.visible){
-   for(const update of tracks)update(t)
-   if(camera)for(const m of bedsNear){
-    const p=camera.position,o=uniforms.frameOffset.value
-    m.visible=(p.x+o.x-m.position.x)**2+(p.y+o.y)**2+(p.z+o.z-m.position.z)**2<44**2
-   }
-  }
+  if(camera)mist(camera.position,uniforms.frameOffset.value)
+  if(parent.visible)for(const update of tracks)update(t)
   if(coast.visible)for(const update of outside)update(t)
  }}
 }

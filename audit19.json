@@ -1,0 +1,761 @@
+{
+ "build": 19,
+ "base": "NinthNight-R18",
+ "summary": "本轮先处理穿门卡顿、启动和操作问题，再检查战斗、破坏与画面。每项第一行列出目标，蓝色文字记录实际结果和仍需验证的部分。",
+ "results": [
+  "原版资源清单对照通过，保留原始扫描纹理、模型、画作和十套配乐。单页包含工程源码与复测程序。",
+  "预热改按字节量和主线程耗时分批。软件渲染和报告内存不超过 4 GB 的设备改为先传贴图，再启动房间构建。早期构建曾在软件渲染环境加载第九张贴图时崩溃，分阶段后通过首层 22 张贴图。后一次在入口第七间预热时浏览器退出。软件渲染和低内存设备现限制首批最多五间，依次解码展品，保留完整精度。冷启动仍需较多内存。 分批后在断网 Chromium 软件渲染下走通首层、选枪、地图和摄影界面。画布 672 × 378，单进程，测试脚本主动回收内存。自打开至操作流程结束用时 738.35 秒，含截图和等待，不代表正常启动耗时。此轮早于最后的交叉口、隔墙光照与小屏布局修正，这几项分别单测。",
+  "图形栅栏增加取消、超时与清理。最高档保留原图，九层共核对 225 次原生分辨率请求。尚未实测设备断开后的恢复。",
+  "同一条六段路线，各采 731 点。房间更新峰值由 1684.7 降至 288.8 毫秒，P95 从 18.7 升至 27.8 毫秒。共享主机负载有波动，此项不含实际绘制。",
+  "六次穿门全部命中预热，现场同步建房从一次减至零。重载下远端陈设仍可能迟到，已进入房间保留应急构建。 加入浮雕后复测，六次全部预热，无同步建房或陈设迟到。房间更新 P95 为 52.8 毫秒，峰值 805.3 毫秒，卡顿仍需优化。",
+  "六种桌面尺寸、十二个界面状态通过重叠检查。七种触屏尺寸通过四个槽位的点击换枪测试。针对极矮视口，缩小选枪卡片，缩短提示并下移对白。",
+  "存档恢复与跨层换枪逻辑通过。不同本地文件路径的浏览器存储可能相互隔离，可用行动档案迁移。 三档均完成九层与撤离。困难档脚本最低生命值为 2。已逐项比对 3 档完整重复回放。",
+  "九层共 1,260 个分区，1,458 处双向连接。检查 2,916 个通行方向，16,088 个预取候选无遗漏。小缓存初测漏掉 12 个交叉口方向。修正后，三种缓存规模均覆盖全部 2,916 个方向的两端出口，新增专项检查已归档。",
+  "九层均通过听到接近脚步时探门、声音远去时不盲目探头的对照。",
+  "修正错位门洞的伏击朝向，检查换弹结束、冲锋和开火之间的切换。多人分工的自然度仍需玩家盲测。",
+  "九位首领通过可见手雷回避测试。仅复查受破坏影响的路线，背后或隔墙的手雷不会直接触发规避。",
+  "加入视线和头部随动。四类手部骨架检查约 8,824 万个顶点样本，仍有最高约 1.06 毫米的局部接触误差。",
+  "15 款枪械与四个枪位共 60 组射击、命中、换弹和转移检查。27 个武器架共核对 189 个瞄准目标。",
+  "十类材料碎裂、520 次连续冲击和支撑物消失测试通过。加入枪口、护甲、近战、手雷、火箭、地雷、余烬的瞬态照明与粒子反馈。场景中多个闪光共用光源，优先显示可见的强闪光。双爆炸遮挡、较弱闪光回退、枪身受光对位和玩家开火优先级测试通过。",
+  "384 个常驻碎片槽。随机堆叠对照中，候选检查由 384,384 次降至 17,128 次，选中同一支撑物。加入断木年轮、瓷片釉纹与断面高光。",
+  "房间、家具、武器、手部按各自材质处理。增加织物交错纹、木漆磨损、方向性顶点遮蔽及近距离接触阴影。72 类器物检查大小两套尺度。",
+  "保留 600 幅画作。补充九层题匾、雕花画框和山水、花叶金属镶嵌。72 组墙面浮雕样本得到 72 份不同几何或配色结果。",
+  "庭院补根部、桥下和鹿蹄投影。实景复查孔雀羽片、雕花石座与窗墙，每个复查视角各增加一次绘制。树叶、花草和毛发近看仍有风格化痕迹。",
+  "重排八艘船的泊位，检查 960 个潮位样本和 136 条地形射线。增强 17 段岛岸和瀑布两侧的断岩层次。",
+  "窗墙补阳台和锦旗，14 组亭子与雕塑共 253,555 个顶点完成多方向几何遮蔽烘焙。天台几何和 28 秒、180 度环飞路径通过检查。未对整段影片逐帧验收。",
+  "固定构件的遮蔽与实时灯光、窗光、深度接触阴影结合。没有逐物件离线光照贴图覆盖率证明。雨、雷及暗室还需实际显示器校色。",
+  "十段原有配乐保留。九层遭遇、追击、首领战、退敌、暂停和屋顶音乐切换逻辑通过，空间混音还需耳机复听。",
+  "默认最高档与手动中、低档保留。8K 分辨率和分块逻辑通过，未测 8K 全程导出或持续游戏表现。",
+  "按 F8 查看统计，在暂停菜单导出帧时记录。分别记录正常、急转、过门、急转过门四类提交间隔。真实显卡稳定 60 帧仍待验证。"
+ ],
+ "next": "下一轮优先在同一块独立显卡上测三次冷启动与穿门急转，排查超过 50 毫秒的帧。随后检查暗部层次、远景陈设延迟、雨夜逆光、攻击特效叠加和 8K 导出。",
+ "baseline": {
+  "path": [
+   128,
+   108,
+   109,
+   110,
+   111,
+   112,
+   132
+  ],
+  "threadMs": {
+   "samples": 731,
+   "p50": 0,
+   "p95": 4.89,
+   "p99": 20.52,
+   "max": 494.543,
+   "over16": 12,
+   "over50": 1
+  },
+  "updateMs": {
+   "samples": 731,
+   "p50": 1.151,
+   "p95": 18.697,
+   "p99": 82.756,
+   "max": 1684.698,
+   "over16": 42,
+   "over50": 12
+  },
+  "counters": {
+   "received": 15,
+   "prebuilt": 14,
+   "hydrate": 14,
+   "fallback": 1,
+   "syncBuild": 1,
+   "peakBuildMs": 494.4947639999882,
+   "peakAttachMs": 1683.0325049999956,
+   "workerPayloadBytes": 0,
+   "peakPayloadBytes": 71568570,
+   "deferred": 183,
+   "activated": 14,
+   "evicted": 2,
+   "hotAttaches": 2,
+   "peakHotAttachMs": 1683.0325049999956,
+   "stagedTextures": 116,
+   "stagedBuffers": 327,
+   "templates": 49,
+   "workerFailures": 0,
+   "approaches": 12,
+   "stageRuns": 555,
+   "stagePeakMs": 1119.8077490000142,
+   "lateMeshes": 1,
+   "paneTransfers": 14,
+   "coveredEntries": 6,
+   "entries": 6,
+   "inflight": 115,
+   "prepared": 0,
+   "budget": 13,
+   "cached": 13,
+   "visible": 6,
+   "retired": 0
+  }
+ },
+ "firstPass": {
+  "path": [
+   128,
+   108,
+   109,
+   110,
+   111,
+   112,
+   132
+  ],
+  "threadMs": {
+   "samples": 731,
+   "p50": 0,
+   "p95": 6.98,
+   "p99": 21.811,
+   "max": 86.027,
+   "over16": 10,
+   "over50": 4
+  },
+  "updateMs": {
+   "samples": 731,
+   "p50": 0.432,
+   "p95": 27.801,
+   "p99": 104.816,
+   "max": 288.829,
+   "over16": 54,
+   "over50": 18
+  },
+  "counters": {
+   "received": 18,
+   "prebuilt": 16,
+   "hydrate": 17,
+   "fallback": 0,
+   "syncBuild": 0,
+   "peakBuildMs": 0,
+   "peakAttachMs": 995.4363499999963,
+   "workerPayloadBytes": 6640881,
+   "peakPayloadBytes": 35008640,
+   "deferred": 14,
+   "activated": 17,
+   "evicted": 4,
+   "hotAttaches": 1,
+   "peakHotAttachMs": 4.707224999991013,
+   "stagedTextures": 122,
+   "stagedBuffers": 351,
+   "templates": 49,
+   "workerFailures": 0,
+   "roomWorkerMs": 49120.804969000004,
+   "roomWorkerPeakMs": 8553.033429000003,
+   "displayWorkerMs": 45265.28049300004,
+   "displayWorkerPeakMs": 12389.099403,
+   "discarded": 0,
+   "prioritized": 0,
+   "approaches": 12,
+   "stageRuns": 674,
+   "stagePeakMs": 97.38227400000324,
+   "lateMeshes": 2,
+   "deferredDisplays": 0,
+   "hotTemplateBuilds": 0,
+   "paneTransfers": 16,
+   "coveredEntries": 6,
+   "entries": 6,
+   "inflight": -1,
+   "prepared": 1,
+   "budget": 13,
+   "cached": 13,
+   "visible": 6,
+   "retired": 83
+  }
+ },
+ "portal": {
+  "doors": 2916,
+  "reveals": 16088,
+  "previousMisses": 5544,
+  "missing": 0,
+  "rays": 12600
+ },
+ "graphics": {
+  "channels": 120,
+  "counts": {
+   "hdri": 1,
+   "model": 73,
+   "Diffuse": 16,
+   "nor_gl": 15,
+   "arm": 15
+  },
+  "pictures": 308,
+  "paintings": 600,
+  "highNativeTextureRequests": 225,
+  "lowTextureRequests": 22,
+  "tiles": 49
+ },
+ "tactics": {
+  "doors": 9,
+  "angles": 9,
+  "refused": 18,
+  "evades": 9,
+  "guards": 9,
+  "dual": 18,
+  "travel": 66.04499999999925,
+  "frames": 1440,
+  "heads": 9,
+  "reloadStops": 9,
+  "revisions": 9,
+  "behindCover": 18,
+  "arenaDodges": 9
+ },
+ "wreckage": {
+  "families": {
+   "wood": {
+    "n": 15,
+    "stacks": 3,
+    "peak": 0.10033661010237835,
+    "codes": [
+     1,
+     6
+    ]
+   },
+   "stone": {
+    "n": 15,
+    "stacks": 0,
+    "peak": 0.2026575925050936,
+    "codes": [
+     0
+    ]
+   },
+   "metal": {
+    "n": 15,
+    "stacks": 2,
+    "peak": 0.054123747256299856,
+    "codes": [
+     2,
+     8
+    ]
+   },
+   "glass": {
+    "n": 15,
+    "stacks": 0,
+    "peak": 0.007176956752325356,
+    "codes": [
+     3
+    ]
+   },
+   "lamp": {
+    "n": 15,
+    "stacks": 2,
+    "peak": 0.07099323676962252,
+    "codes": [
+     8,
+     6,
+     3
+    ]
+   },
+   "paper": {
+    "n": 18,
+    "stacks": 15,
+    "peak": 0.1539091544586821,
+    "codes": [
+     7,
+     1,
+     5
+    ]
+   },
+   "painting": {
+    "n": 15,
+    "stacks": 2,
+    "peak": 0.03069842821378933,
+    "codes": [
+     6,
+     5
+    ]
+   },
+   "ceramic": {
+    "n": 15,
+    "stacks": 3,
+    "peak": 0.05592107228355217,
+    "codes": [
+     4
+    ]
+   },
+   "cloth": {
+    "n": 15,
+    "stacks": 9,
+    "peak": 0.10691738397420589,
+    "codes": [
+     5
+    ]
+   },
+   "sculpture": {
+    "n": 20,
+    "stacks": 1,
+    "peak": 0.2984768436629583,
+    "codes": [
+     0
+    ]
+   }
+  },
+  "barriers": [
+   {
+    "f": 1,
+    "blocks": 23,
+    "stacks": 11,
+    "peak": 0.5639911673186722
+   },
+   {
+    "f": 2,
+    "blocks": 26,
+    "stacks": 12,
+    "peak": 0.8431341781472201
+   },
+   {
+    "f": 3,
+    "blocks": 23,
+    "stacks": 7,
+    "peak": 0.5678064623868884
+   },
+   {
+    "f": 4,
+    "blocks": 26,
+    "stacks": 11,
+    "peak": 0.8262719348238212
+   },
+   {
+    "f": 5,
+    "blocks": 23,
+    "stacks": 9,
+    "peak": 0.5801569131325621
+   },
+   {
+    "f": 6,
+    "blocks": 26,
+    "stacks": 9,
+    "peak": 0.827136586623173
+   },
+   {
+    "f": 7,
+    "blocks": 23,
+    "stacks": 8,
+    "peak": 0.596454104746603
+   },
+   {
+    "f": 8,
+    "blocks": 26,
+    "stacks": 9,
+    "peak": 0.8448570324781344
+   },
+   {
+    "f": 9,
+    "blocks": 23,
+    "stacks": 12,
+    "peak": 0.5643833505503462
+   }
+  ],
+  "specimens": [
+   {
+    "key": "gothic_statue",
+    "material": "stone",
+    "n": 24,
+    "faces": 110956
+   },
+   {
+    "key": "horse_statue_01",
+    "material": "metal",
+    "n": 22,
+    "faces": 87632
+   },
+   {
+    "key": "carved_wooden_elephant",
+    "material": "wood",
+    "n": 16,
+    "faces": 11008
+   },
+   {
+    "key": "bronze_shark_statue",
+    "material": "metal",
+    "n": 17,
+    "faces": 29336
+   },
+   {
+    "key": "antique_ceramic_vase_01",
+    "material": "glass",
+    "n": 12,
+    "faces": 37632
+   },
+   {
+    "key": "bull_head",
+    "material": "stone",
+    "n": 19,
+    "faces": 68592
+   },
+   {
+    "key": "bronze_whale_statue",
+    "material": "metal",
+    "n": 18,
+    "faces": 15264
+   },
+   {
+    "key": "horse_head",
+    "material": "stone",
+    "n": 18,
+    "faces": 48272
+   },
+   {
+    "key": "bronze_ray_statue",
+    "material": "metal",
+    "n": 18,
+    "faces": 7376
+   }
+  ],
+  "panels": 2,
+  "support": 16,
+  "stress": {
+   "created": 2846,
+   "recycled": 2462,
+   "retained": 384
+  }
+ },
+ "campaigns": [
+  {
+   "level": "easy",
+   "totals": {
+    "steps": 272477,
+    "distance": 28078.4,
+    "rooms": 1260,
+    "kills": 684,
+    "shots": 1994,
+    "hits": 1360,
+    "headHits": 1248,
+    "damageTaken": 197,
+    "damageDealt": 74752,
+    "healing": 197,
+    "reloadsStarted": 113,
+    "reloadsCompleted": 111,
+    "switches": 10,
+    "kits": 180,
+    "drops": 273,
+    "notes": 27,
+    "bossKills": 9,
+    "enemyAttacks": 90,
+    "seconds": 4541.28,
+    "accuracyPct": 68.2,
+    "lowestHP": 75,
+    "finalHP": 100,
+    "shotsByWeapon": {
+     "carbine": 1468,
+     "pistol": 2,
+     "shotgun": 3,
+     "smg": 521
+    }
+   }
+  },
+  {
+   "level": "normal",
+   "totals": {
+    "steps": 271191,
+    "distance": 28086.58,
+    "rooms": 1260,
+    "kills": 684,
+    "shots": 1925,
+    "hits": 1365,
+    "headHits": 1242,
+    "damageTaken": 625,
+    "damageDealt": 74752,
+    "healing": 625,
+    "reloadsStarted": 110,
+    "reloadsCompleted": 109,
+    "switches": 9,
+    "kits": 180,
+    "drops": 276,
+    "notes": 27,
+    "bossKills": 9,
+    "enemyAttacks": 142,
+    "seconds": 4519.85,
+    "accuracyPct": 70.91,
+    "lowestHP": 52,
+    "finalHP": 100,
+    "shotsByWeapon": {
+     "carbine": 1545,
+     "pistol": 2,
+     "shotgun": 2,
+     "smg": 376
+    }
+   }
+  },
+  {
+   "level": "hard",
+   "totals": {
+    "steps": 273922,
+    "distance": 28273.09,
+    "rooms": 1260,
+    "kills": 684,
+    "shots": 2164,
+    "hits": 1489,
+    "headHits": 1359,
+    "damageTaken": 1152,
+    "damageDealt": 74752,
+    "healing": 1152,
+    "reloadsStarted": 125,
+    "reloadsCompleted": 111,
+    "switches": 27,
+    "kits": 180,
+    "drops": 274,
+    "notes": 27,
+    "bossKills": 9,
+    "enemyAttacks": 135,
+    "seconds": 4565.37,
+    "accuracyPct": 68.81,
+    "lowestHP": 2,
+    "finalHP": 100,
+    "shotsByWeapon": {
+     "carbine": 996,
+     "pistol": 9,
+     "shotgun": 1,
+     "smg": 1158
+    }
+   }
+  }
+ ],
+ "ornamentPass": {
+  "path": [
+   128,
+   108,
+   109,
+   110,
+   111,
+   112,
+   132
+  ],
+  "threadMs": {
+   "samples": 731,
+   "p50": 0,
+   "p95": 17.672,
+   "p99": 88.868,
+   "max": 323.246,
+   "over16": 40,
+   "over50": 12
+  },
+  "updateMs": {
+   "samples": 731,
+   "p50": 0.667,
+   "p95": 52.821,
+   "p99": 197.21,
+   "max": 805.338,
+   "over16": 97,
+   "over50": 38
+  },
+  "counters": {
+   "received": 14,
+   "prebuilt": 14,
+   "hydrate": 14,
+   "fallback": 0,
+   "syncBuild": 0,
+   "peakBuildMs": 0,
+   "peakAttachMs": 725.8842819999991,
+   "workerPayloadBytes": 0,
+   "peakPayloadBytes": 8542742,
+   "deferred": 22,
+   "activated": 14,
+   "evicted": 1,
+   "hotAttaches": 0,
+   "peakHotAttachMs": 0,
+   "stagedTextures": 109,
+   "stagedBuffers": 304,
+   "templates": 49,
+   "workerFailures": 0,
+   "roomWorkerMs": 67755.01970899999,
+   "roomWorkerPeakMs": 10551.703442999999,
+   "displayWorkerMs": 42419.721265999986,
+   "displayWorkerPeakMs": 8569.779123,
+   "discarded": 0,
+   "prioritized": 2,
+   "approaches": 12,
+   "stageRuns": 586,
+   "stagePeakMs": 852.13045099999,
+   "lateMeshes": 0,
+   "deferredDisplays": 0,
+   "hotTemplateBuilds": 0,
+   "paneTransfers": 14,
+   "coveredEntries": 6,
+   "entries": 6,
+   "inflight": 114,
+   "prepared": 0,
+   "budget": 13,
+   "cached": 13,
+   "visible": 6,
+   "retired": 0
+  }
+ },
+ "contacts": {
+  "pairs": 384384,
+  "broadChecks": 17128,
+  "supports": 503,
+  "matched": true
+ },
+ "exterior": {
+  "windows": {
+   "inner": 32,
+   "outer": 60,
+   "bufferCount": 214,
+   "meshes": 314,
+   "triangles": 2490472,
+   "MB": 52.17
+  },
+  "survey": {
+   "gates": 1458
+  },
+  "flight": {
+   "spires": 25,
+   "seconds": 28,
+   "arc": 180,
+   "meshes": 397,
+   "triangles": 3208638,
+   "MB": 70.12
+  }
+ },
+ "weapons": {
+  "templates": 15,
+  "shots": 60,
+  "hits": 60,
+  "reloads": 60,
+  "transfers": 60,
+  "stows": 60,
+  "supplies": 3
+ },
+ "rig": {
+  "steps": 240,
+  "total": 88236447,
+  "report": [
+   {
+    "id": 0,
+    "frames": 254,
+    "seatFrames": 117,
+    "rearFrames": 21,
+    "magInFrame": 115,
+    "minMargin": 0.2983,
+    "values": {
+     "wristStep": 27.73,
+     "LMag": 0.465
+    }
+   },
+   {
+    "id": 1,
+    "frames": 447,
+    "seatFrames": 117,
+    "rearFrames": 109,
+    "magInFrame": 115,
+    "minMargin": 0.1444,
+    "values": {
+     "LMag": 0.754,
+     "wristStep": 19.718
+    }
+   },
+   {
+    "id": 2,
+    "frames": 254,
+    "seatFrames": 68,
+    "rearFrames": 0,
+    "magInFrame": 115,
+    "minMargin": 0.0734,
+    "values": {
+     "wristStep": 10.996
+    }
+   },
+   {
+    "id": 3,
+    "frames": 254,
+    "seatFrames": 117,
+    "rearFrames": 21,
+    "magInFrame": 115,
+    "minMargin": 0.2983,
+    "values": {
+     "wristStep": 19.329,
+     "LMag": 1.064
+    }
+   }
+  ]
+ },
+ "shards": {
+  "models": [
+   {
+    "shape": "glass",
+    "spawned": 38,
+    "hotSparks": 0,
+    "settled": 38
+   },
+   {
+    "shape": "lamp",
+    "spawned": 24,
+    "hotSparks": 11,
+    "settled": 24
+   },
+   {
+    "shape": "ceramic",
+    "spawned": 25,
+    "hotSparks": 0,
+    "settled": 25
+   },
+   {
+    "shape": "wood",
+    "spawned": 32,
+    "hotSparks": 0,
+    "settled": 32
+   },
+   {
+    "shape": "paper",
+    "spawned": 19,
+    "hotSparks": 0,
+    "settled": 19
+   },
+   {
+    "shape": "painting",
+    "spawned": 21,
+    "hotSparks": 0,
+    "settled": 21
+   },
+   {
+    "shape": "cloth",
+    "spawned": 13,
+    "hotSparks": 0,
+    "settled": 13
+   },
+   {
+    "shape": "sculpture",
+    "spawned": 34,
+    "hotSparks": 0,
+    "settled": 34
+   },
+   {
+    "shape": "stone",
+    "spawned": 25,
+    "hotSparks": 0,
+    "settled": 25
+   },
+   {
+    "shape": "metal",
+    "spawned": 19,
+    "hotSparks": 16,
+    "settled": 19
+   }
+  ],
+  "wallContacts": 26,
+  "bounces": 68,
+  "shaders": "python -B tests/impactShaders12.py",
+  "lostSupport": 34,
+  "rapidFire": {
+   "impacts": 520,
+   "capacity": 288,
+   "active": 288,
+   "marks": 128,
+   "drawGroups": 11
+  }
+ },
+ "bake": {
+  "meshes": 14,
+  "vertices": 253555,
+  "featherVertices": 7392
+ },
+ "angles": {
+  "coastDrawCalls": [
+   41,
+   42
+  ],
+  "courtyardDrawCalls": [
+   96,
+   97
+  ]
+ }
+}

@@ -1,3 +1,4 @@
+import {chase} from './chasing18.js'
 // An edition includes a main subject and a setting. The floor number,
 // footprint and edition are sufficient for workers and the catalogue.
 import * as T from 'three'
@@ -52,7 +53,7 @@ export function concept(f,v,e){
 // Use a single material and one indexed batch. A record can be erased
 // independently, even after transfer. Its local bounds follow the same fit.
 export function presentation(f,v,e,material){
- const A=workshop(()=>.5),root=new T.Group(),[w,h,d]=bounds[f-1][v]
+ const A=chase(workshop(()=>.5),'cabinet',f,2,v+e),root=new T.Group(),[w,h,d]=bounds[f-1][v]
  const q=concept(f,v,e),theme=e-4,pre=(v+theme)%4
  const pigment=[jade,plum,blue,ochre,red,wood][(theme+v*3+f)%6]
  const satin=[plum,jade,0x16425d,0xb67031][pre]

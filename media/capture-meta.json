@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T20:51:42.213Z",
-  "engine": "NinthNight R17 (restored test build)",
+  "generatedAt": "2026-12-31T05:21:53.035Z",
+  "engine": "NinthNight R19 (restored test build)",
   "viewport": [
     1280,
     720
@@ -910,7 +910,7 @@
     {
       "i": 36,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.477,
@@ -923,19 +923,19 @@
       "flash": 0,
       "aim": 0,
       "mag": 30,
-      "yaw": 0.9668,
-      "pitch": -0.0302,
+      "yaw": 0.9578,
+      "pitch": -0.0432,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 37,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.466,
@@ -948,19 +948,19 @@
       "flash": 0,
       "aim": 0,
       "mag": 30,
-      "yaw": 1.0131,
-      "pitch": -0.0521,
+      "yaw": 1.0166,
+      "pitch": -0.0469,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 38,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.466,
@@ -973,19 +973,19 @@
       "flash": 0,
       "aim": 0,
       "mag": 30,
-      "yaw": 1.0747,
-      "pitch": -0.0539,
+      "yaw": 1.0768,
+      "pitch": -0.0508,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 39,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.488,
@@ -998,19 +998,19 @@
       "flash": 0,
       "aim": 0,
       "mag": 30,
-      "yaw": 1.1369,
-      "pitch": -0.0566,
+      "yaw": 1.1382,
+      "pitch": -0.0547,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 40,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.525,
@@ -1023,19 +1023,19 @@
       "flash": 0,
       "aim": 0,
       "mag": 30,
-      "yaw": 1.1997,
-      "pitch": -0.0598,
+      "yaw": 1.2005,
+      "pitch": -0.0587,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 41,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.571,
@@ -1048,19 +1048,19 @@
       "flash": 0,
       "aim": 0,
       "mag": 30,
-      "yaw": 1.2633,
-      "pitch": -0.0634,
+      "yaw": 1.2637,
+      "pitch": -0.0627,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 42,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.625,
@@ -1073,19 +1073,19 @@
       "flash": 0,
       "aim": 0,
       "mag": 30,
-      "yaw": 1.3274,
-      "pitch": -0.0672,
+      "yaw": 1.3277,
+      "pitch": -0.0667,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 43,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.683,
@@ -1098,19 +1098,19 @@
       "flash": 0,
       "aim": 0,
       "mag": 30,
-      "yaw": 1.3921,
-      "pitch": -0.0711,
+      "yaw": 1.3922,
+      "pitch": -0.0709,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 44,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.744,
@@ -1123,19 +1123,19 @@
       "flash": 0,
       "aim": 0,
       "mag": 30,
-      "yaw": 1.4571,
-      "pitch": -0.0751,
+      "yaw": 1.4572,
+      "pitch": -0.075,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 45,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.808,
@@ -1148,19 +1148,19 @@
       "flash": 0,
       "aim": 0,
       "mag": 30,
-      "yaw": 1.5224,
-      "pitch": -0.0792,
+      "yaw": 1.5225,
+      "pitch": -0.0791,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 46,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.874,
@@ -1174,18 +1174,18 @@
       "aim": 0,
       "mag": 30,
       "yaw": 1.5879,
-      "pitch": -0.0834,
+      "pitch": -0.0833,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 47,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.941,
@@ -1203,14 +1203,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 48,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.009,
@@ -1224,18 +1224,18 @@
       "aim": 0,
       "mag": 30,
       "yaw": 1.7186,
-      "pitch": -0.0917,
+      "pitch": -0.0916,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 49,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.079,
@@ -1248,19 +1248,19 @@
       "flash": 0,
       "aim": 0,
       "mag": 30,
-      "yaw": 1.7835,
+      "yaw": 1.7836,
       "pitch": -0.0958,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 50,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.149,
@@ -1278,14 +1278,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 51,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.22,
@@ -1299,18 +1299,18 @@
       "aim": 0,
       "mag": 30,
       "yaw": 1.912,
-      "pitch": -0.104,
+      "pitch": -0.1039,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 52,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.292,
@@ -1328,14 +1328,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 53,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.344,
@@ -1353,14 +1353,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 54,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.378,
@@ -1378,14 +1378,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 55,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.4,
@@ -1403,14 +1403,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 56,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.414,
@@ -1428,14 +1428,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 57,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.424,
@@ -1453,14 +1453,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 58,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.43,
@@ -1478,14 +1478,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 59,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.427,
@@ -1503,14 +1503,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 60,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.399,
@@ -1528,14 +1528,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 61,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.356,
@@ -1553,14 +1553,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 62,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.302,
@@ -1578,14 +1578,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 63,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.242,
@@ -1603,14 +1603,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 64,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.178,
@@ -1628,14 +1628,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 65,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.112,
@@ -1653,14 +1653,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 66,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 95.045,
@@ -1678,14 +1678,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 67,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.977,
@@ -1703,14 +1703,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 68,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.909,
@@ -1728,20 +1728,20 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 69,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.841,
       "enemyZ": 110.659,
       "enemyMode": "track",
-      "enemyWarning": 0,
+      "enemyWarning": 1,
       "shots": 0,
       "hits": 0,
       "kills": 0,
@@ -1753,20 +1753,20 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 70,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.774,
       "enemyZ": 110.629,
       "enemyMode": "track",
-      "enemyWarning": 0,
+      "enemyWarning": 1,
       "shots": 0,
       "hits": 0,
       "kills": 0,
@@ -1778,20 +1778,20 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 71,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.707,
       "enemyZ": 110.597,
       "enemyMode": "track",
-      "enemyWarning": 0,
+      "enemyWarning": 1,
       "shots": 0,
       "hits": 0,
       "kills": 0,
@@ -1803,20 +1803,20 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 72,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.641,
       "enemyZ": 110.564,
       "enemyMode": "track",
-      "enemyWarning": 0,
+      "enemyWarning": 1,
       "shots": 0,
       "hits": 0,
       "kills": 0,
@@ -1828,14 +1828,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 73,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.576,
@@ -1853,14 +1853,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 74,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.511,
@@ -1878,14 +1878,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 75,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.448,
@@ -1903,14 +1903,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 76,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.385,
@@ -1928,14 +1928,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 77,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.324,
@@ -1953,14 +1953,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 78,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.263,
@@ -1978,14 +1978,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 79,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.204,
@@ -2003,14 +2003,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 80,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.162,
@@ -2028,14 +2028,14 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 81,
       "fired": false,
-      "hp": 93,
+      "hp": 100,
       "enemyHp": 65,
       "enemyDeath": 0,
       "enemyX": 94.135,
@@ -2053,9 +2053,9 @@
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 82,
@@ -2066,21 +2066,21 @@
       "enemyX": 94.117,
       "enemyZ": 110.213,
       "enemyMode": "track",
-      "enemyWarning": 1,
+      "enemyWarning": 0,
       "shots": 0,
       "hits": 0,
       "kills": 0,
       "flash": 0,
       "aim": 0.97,
       "mag": 30,
-      "yaw": 2.521,
-      "pitch": -0.1763,
+      "yaw": 2.5205,
+      "pitch": -0.1662,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 83,
@@ -2091,21 +2091,21 @@
       "enemyX": 94.106,
       "enemyZ": 110.213,
       "enemyMode": "track",
-      "enemyWarning": 1,
+      "enemyWarning": 0,
       "shots": 0,
       "hits": 0,
       "kills": 0,
       "flash": 0,
       "aim": 0.98,
       "mag": 30,
-      "yaw": 2.4956,
-      "pitch": -0.1766,
+      "yaw": 2.4954,
+      "pitch": -0.1735,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 84,
@@ -2116,21 +2116,21 @@
       "enemyX": 94.099,
       "enemyZ": 110.213,
       "enemyMode": "track",
-      "enemyWarning": 1,
+      "enemyWarning": 0,
       "shots": 0,
       "hits": 0,
       "kills": 0,
       "flash": 0,
       "aim": 0.99,
       "mag": 30,
-      "yaw": 2.4769,
-      "pitch": -0.1766,
+      "yaw": 2.477,
+      "pitch": -0.1769,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 85,
@@ -2141,21 +2141,21 @@
       "enemyX": 94.094,
       "enemyZ": 110.211,
       "enemyMode": "track",
-      "enemyWarning": 1,
+      "enemyWarning": 0,
       "shots": 0,
       "hits": 0,
       "kills": 0,
       "flash": 0,
       "aim": 0.99,
       "mag": 30,
-      "yaw": 2.4633,
-      "pitch": -0.1766,
+      "yaw": 2.4634,
+      "pitch": -0.1782,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 86,
@@ -2166,21 +2166,21 @@
       "enemyX": 94.085,
       "enemyZ": 110.211,
       "enemyMode": "track",
-      "enemyWarning": 1,
+      "enemyWarning": 0,
       "shots": 0,
       "hits": 0,
       "kills": 0,
       "flash": 0,
       "aim": 1,
       "mag": 30,
-      "yaw": 2.4533,
-      "pitch": -0.1766,
+      "yaw": 2.4534,
+      "pitch": -0.1786,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 87,
@@ -2198,14 +2198,14 @@
       "flash": 0.043,
       "aim": 1,
       "mag": 29,
-      "yaw": 2.4447,
-      "pitch": -0.1597,
+      "yaw": 2.4448,
+      "pitch": -0.1613,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 88,
@@ -2223,14 +2223,14 @@
       "flash": 0.01,
       "aim": 1,
       "mag": 29,
-      "yaw": 2.4601,
-      "pitch": -0.1654,
+      "yaw": 2.4602,
+      "pitch": -0.1666,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 89,
@@ -2249,13 +2249,13 @@
       "aim": 1,
       "mag": 29,
       "yaw": 2.4913,
-      "pitch": -0.1709,
+      "pitch": -0.1718,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 90,
@@ -2273,14 +2273,14 @@
       "flash": 0,
       "aim": 1,
       "mag": 29,
-      "yaw": 2.5313,
-      "pitch": -0.175,
+      "yaw": 2.5314,
+      "pitch": -0.1756,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 91,
@@ -2299,13 +2299,13 @@
       "aim": 1,
       "mag": 29,
       "yaw": 2.5758,
-      "pitch": -0.1779,
+      "pitch": -0.1785,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 92,
@@ -2324,13 +2324,13 @@
       "aim": 1,
       "mag": 29,
       "yaw": 2.6222,
-      "pitch": -0.179,
+      "pitch": -0.1795,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 93,
@@ -2349,13 +2349,13 @@
       "aim": 1,
       "mag": 29,
       "yaw": 2.6689,
-      "pitch": -0.1781,
+      "pitch": -0.1785,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 94,
@@ -2374,13 +2374,13 @@
       "aim": 1,
       "mag": 29,
       "yaw": 2.715,
-      "pitch": -0.176,
+      "pitch": -0.1762,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 95,
@@ -2391,7 +2391,7 @@
       "enemyX": 94.949,
       "enemyZ": 111.252,
       "enemyMode": "track",
-      "enemyWarning": 1,
+      "enemyWarning": 0,
       "shots": 1,
       "hits": 1,
       "kills": 0,
@@ -2399,13 +2399,13 @@
       "aim": 1,
       "mag": 29,
       "yaw": 2.7597,
-      "pitch": -0.173,
+      "pitch": -0.1732,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 96,
@@ -2416,7 +2416,7 @@
       "enemyX": 94.978,
       "enemyZ": 111.261,
       "enemyMode": "track",
-      "enemyWarning": 1,
+      "enemyWarning": 0,
       "shots": 1,
       "hits": 1,
       "kills": 0,
@@ -2424,13 +2424,13 @@
       "aim": 1,
       "mag": 29,
       "yaw": 2.7874,
-      "pitch": -0.1692,
+      "pitch": -0.1694,
       "broken": 0,
       "shattered": 0,
       "moved": 0,
-      "received": 0,
-      "debrisActive": 0,
-      "debrisSpawned": 0
+      "received": 1,
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 97,
@@ -2449,13 +2449,13 @@
       "aim": 1,
       "mag": 29,
       "yaw": 2.8077,
-      "pitch": -0.164,
-      "broken": 1,
-      "shattered": 1,
+      "pitch": -0.1641,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 98,
@@ -2474,13 +2474,13 @@
       "aim": 1,
       "mag": 29,
       "yaw": 2.8252,
-      "pitch": -0.1588,
-      "broken": 1,
-      "shattered": 1,
+      "pitch": -0.1589,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 99,
@@ -2500,12 +2500,12 @@
       "mag": 29,
       "yaw": 2.8423,
       "pitch": -0.1544,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 100,
@@ -2525,12 +2525,12 @@
       "mag": 29,
       "yaw": 2.8599,
       "pitch": -0.1509,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 101,
@@ -2549,13 +2549,13 @@
       "aim": 1,
       "mag": 29,
       "yaw": 2.8783,
-      "pitch": -0.1481,
-      "broken": 1,
-      "shattered": 1,
+      "pitch": -0.1482,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 102,
@@ -2575,12 +2575,12 @@
       "mag": 29,
       "yaw": 2.8974,
       "pitch": -0.1461,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 103,
@@ -2600,12 +2600,12 @@
       "mag": 29,
       "yaw": 2.9172,
       "pitch": -0.1447,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 104,
@@ -2625,12 +2625,12 @@
       "mag": 29,
       "yaw": 2.9375,
       "pitch": -0.1436,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 105,
@@ -2650,19 +2650,19 @@
       "mag": 29,
       "yaw": 2.9583,
       "pitch": -0.1429,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 106,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.05100000000000364,
+      "enemyDeath": 0.050999999999992725,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -2675,19 +2675,19 @@
       "mag": 28,
       "yaw": 2.9819,
       "pitch": -0.126,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 107,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.10100000000000728,
+      "enemyDeath": 0.10099999999998545,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -2700,19 +2700,19 @@
       "mag": 28,
       "yaw": 2.988,
       "pitch": -0.1354,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 108,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.15100000000001093,
+      "enemyDeath": 0.15099999999997818,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -2725,19 +2725,19 @@
       "mag": 28,
       "yaw": 2.9928,
       "pitch": -0.1422,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 109,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.20100000000001458,
+      "enemyDeath": 0.2009999999999709,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -2750,19 +2750,19 @@
       "mag": 28,
       "yaw": 2.9966,
       "pitch": -0.1472,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 110,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.2510000000000182,
+      "enemyDeath": 0.25099999999996364,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -2775,19 +2775,19 @@
       "mag": 28,
       "yaw": 2.9996,
       "pitch": -0.1514,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 111,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.3010000000000218,
+      "enemyDeath": 0.30099999999995636,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -2800,19 +2800,19 @@
       "mag": 28,
       "yaw": 3.0019,
       "pitch": -0.1545,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 112,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.3510000000000254,
+      "enemyDeath": 0.3509999999999491,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -2825,19 +2825,19 @@
       "mag": 28,
       "yaw": 3.0038,
       "pitch": -0.1564,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 113,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.401000000000029,
+      "enemyDeath": 0.4009999999999418,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -2850,19 +2850,19 @@
       "mag": 28,
       "yaw": 3.0053,
       "pitch": -0.1574,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 114,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.4510000000000326,
+      "enemyDeath": 0.4509999999999345,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -2875,19 +2875,19 @@
       "mag": 28,
       "yaw": 3.0065,
       "pitch": -0.1579,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 115,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.5010000000000362,
+      "enemyDeath": 0.5009999999999273,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -2899,20 +2899,20 @@
       "aim": 1,
       "mag": 28,
       "yaw": 3.0075,
-      "pitch": -0.1582,
-      "broken": 1,
-      "shattered": 1,
+      "pitch": -0.1583,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 116,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.5510000000000398,
+      "enemyDeath": 0.55099999999992,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -2925,19 +2925,19 @@
       "mag": 28,
       "yaw": 3.0083,
       "pitch": -0.1584,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 117,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.6010000000000434,
+      "enemyDeath": 0.6009999999999127,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -2950,19 +2950,19 @@
       "mag": 28,
       "yaw": 3.0089,
       "pitch": -0.1585,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 118,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.651000000000047,
+      "enemyDeath": 0.6509999999999054,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -2975,19 +2975,19 @@
       "mag": 28,
       "yaw": 3.0094,
       "pitch": -0.1585,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 119,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.7010000000000506,
+      "enemyDeath": 0.7009999999998981,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -3000,19 +3000,19 @@
       "mag": 28,
       "yaw": 3.0098,
       "pitch": -0.1585,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 120,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.7510000000000542,
+      "enemyDeath": 0.7509999999998909,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -3025,19 +3025,19 @@
       "mag": 28,
       "yaw": 3.0101,
       "pitch": -0.1585,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 121,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.8010000000000578,
+      "enemyDeath": 0.8009999999998836,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -3050,19 +3050,19 @@
       "mag": 28,
       "yaw": 3.0103,
       "pitch": -0.1585,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 122,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.8510000000000614,
+      "enemyDeath": 0.8509999999998763,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -3075,19 +3075,19 @@
       "mag": 28,
       "yaw": 3.0123,
       "pitch": -0.1591,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 123,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.901000000000065,
+      "enemyDeath": 0.900999999999869,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -3100,19 +3100,19 @@
       "mag": 28,
       "yaw": 3.0177,
       "pitch": -0.1599,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 124,
       "fired": false,
       "hp": 93,
       "enemyHp": 0,
-      "enemyDeath": 0.9510000000000686,
+      "enemyDeath": 0.9509999999998617,
       "enemyX": 95.554,
       "enemyZ": 111.391,
       "enemyMode": "track",
@@ -3125,12 +3125,12 @@
       "mag": 28,
       "yaw": 3.0263,
       "pitch": -0.1613,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 125,
@@ -3150,12 +3150,12 @@
       "mag": 28,
       "yaw": 3.0381,
       "pitch": -0.1634,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 126,
@@ -3175,12 +3175,12 @@
       "mag": 28,
       "yaw": 3.0528,
       "pitch": -0.166,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 127,
@@ -3200,12 +3200,12 @@
       "mag": 28,
       "yaw": 3.0701,
       "pitch": -0.1691,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 128,
@@ -3225,12 +3225,12 @@
       "mag": 28,
       "yaw": 3.0899,
       "pitch": -0.1727,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 129,
@@ -3250,12 +3250,12 @@
       "mag": 28,
       "yaw": 3.1119,
       "pitch": -0.1766,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 130,
@@ -3275,12 +3275,12 @@
       "mag": 28,
       "yaw": 3.136,
       "pitch": -0.1808,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 131,
@@ -3300,12 +3300,12 @@
       "mag": 28,
       "yaw": 3.1617,
       "pitch": -0.1854,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 132,
@@ -3325,12 +3325,12 @@
       "mag": 28,
       "yaw": 3.1891,
       "pitch": -0.1903,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 133,
@@ -3350,12 +3350,12 @@
       "mag": 28,
       "yaw": 3.2177,
       "pitch": -0.1954,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 134,
@@ -3375,12 +3375,12 @@
       "mag": 28,
       "yaw": 3.2475,
       "pitch": -0.2007,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 135,
@@ -3400,12 +3400,12 @@
       "mag": 28,
       "yaw": 3.2782,
       "pitch": -0.2062,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 136,
@@ -3425,12 +3425,12 @@
       "mag": 28,
       "yaw": 3.3095,
       "pitch": -0.2117,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 137,
@@ -3450,12 +3450,12 @@
       "mag": 28,
       "yaw": 3.3412,
       "pitch": -0.2174,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 138,
@@ -3475,12 +3475,12 @@
       "mag": 28,
       "yaw": 3.3732,
       "pitch": -0.2231,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 139,
@@ -3500,12 +3500,12 @@
       "mag": 28,
       "yaw": 3.4052,
       "pitch": -0.2288,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 140,
@@ -3525,12 +3525,12 @@
       "mag": 28,
       "yaw": 3.437,
       "pitch": -0.2344,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 141,
@@ -3550,12 +3550,12 @@
       "mag": 28,
       "yaw": 3.4683,
       "pitch": -0.24,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 142,
@@ -3575,12 +3575,12 @@
       "mag": 28,
       "yaw": 3.499,
       "pitch": -0.2454,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 143,
@@ -3600,12 +3600,12 @@
       "mag": 28,
       "yaw": 3.5287,
       "pitch": -0.2507,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 144,
@@ -3625,12 +3625,12 @@
       "mag": 28,
       "yaw": 3.5574,
       "pitch": -0.2558,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 145,
@@ -3650,12 +3650,12 @@
       "mag": 28,
       "yaw": 3.5847,
       "pitch": -0.2607,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 146,
@@ -3675,12 +3675,12 @@
       "mag": 28,
       "yaw": 3.6105,
       "pitch": -0.2653,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 147,
@@ -3700,12 +3700,12 @@
       "mag": 28,
       "yaw": 3.6345,
       "pitch": -0.2696,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 148,
@@ -3725,12 +3725,12 @@
       "mag": 28,
       "yaw": 3.6565,
       "pitch": -0.2735,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 149,
@@ -3750,12 +3750,12 @@
       "mag": 28,
       "yaw": 3.6763,
       "pitch": -0.277,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 150,
@@ -3775,12 +3775,12 @@
       "mag": 28,
       "yaw": 3.6937,
       "pitch": -0.2801,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 151,
@@ -3800,12 +3800,12 @@
       "mag": 28,
       "yaw": 3.7084,
       "pitch": -0.2827,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 152,
@@ -3825,12 +3825,12 @@
       "mag": 28,
       "yaw": 3.7202,
       "pitch": -0.2848,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 153,
@@ -3850,12 +3850,12 @@
       "mag": 28,
       "yaw": 3.7289,
       "pitch": -0.2864,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 154,
@@ -3875,12 +3875,12 @@
       "mag": 28,
       "yaw": 3.7343,
       "pitch": -0.2873,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 155,
@@ -3900,12 +3900,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 4,
+      "debrisSpawned": 4
     },
     {
       "i": 156,
@@ -3925,12 +3925,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 157,
@@ -3950,12 +3950,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 158,
@@ -3975,12 +3975,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 159,
@@ -4000,12 +4000,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 160,
@@ -4025,12 +4025,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 161,
@@ -4050,12 +4050,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 162,
@@ -4075,12 +4075,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 163,
@@ -4100,12 +4100,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 164,
@@ -4125,12 +4125,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 165,
@@ -4150,12 +4150,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 166,
@@ -4175,12 +4175,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 167,
@@ -4200,12 +4200,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 168,
@@ -4225,12 +4225,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 169,
@@ -4250,12 +4250,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 170,
@@ -4275,12 +4275,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 171,
@@ -4300,12 +4300,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 172,
@@ -4325,12 +4325,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 173,
@@ -4350,12 +4350,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 174,
@@ -4375,12 +4375,12 @@
       "mag": 28,
       "yaw": 3.7402,
       "pitch": -0.2386,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 175,
@@ -4400,12 +4400,12 @@
       "mag": 28,
       "yaw": 3.7386,
       "pitch": -0.2579,
-      "broken": 1,
-      "shattered": 1,
+      "broken": 0,
+      "shattered": 0,
       "moved": 0,
       "received": 1,
-      "debrisActive": 24,
-      "debrisSpawned": 24
+      "debrisActive": 3,
+      "debrisSpawned": 4
     },
     {
       "i": 176,
@@ -4425,12 +4425,12 @@
       "mag": 28,
       "yaw": 3.7376,
       "pitch": -0.2595,
-      "broken": 11,
-      "shattered": 2,
+      "broken": 10,
+      "shattered": 1,
       "moved": 0,
       "received": 10,
-      "debrisActive": 232,
-      "debrisSpawned": 232
+      "debrisActive": 211,
+      "debrisSpawned": 212
     },
     {
       "i": 177,
@@ -4450,12 +4450,12 @@
       "mag": 28,
       "yaw": 3.737,
       "pitch": -0.2706,
-      "broken": 19,
-      "shattered": 3,
+      "broken": 18,
+      "shattered": 2,
       "moved": 26,
       "received": 18,
       "debrisActive": 288,
-      "debrisSpawned": 411
+      "debrisSpawned": 391
     },
     {
       "i": 178,
@@ -4475,12 +4475,12 @@
       "mag": 28,
       "yaw": 3.7367,
       "pitch": -0.2773,
-      "broken": 22,
-      "shattered": 3,
+      "broken": 21,
+      "shattered": 2,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 466
+      "debrisSpawned": 446
     },
     {
       "i": 179,
@@ -4500,12 +4500,12 @@
       "mag": 28,
       "yaw": 3.7365,
       "pitch": -0.2814,
-      "broken": 22,
-      "shattered": 3,
+      "broken": 21,
+      "shattered": 2,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 466
+      "debrisSpawned": 446
     },
     {
       "i": 180,
@@ -4525,12 +4525,12 @@
       "mag": 28,
       "yaw": 3.7364,
       "pitch": -0.2838,
-      "broken": 22,
-      "shattered": 3,
+      "broken": 21,
+      "shattered": 2,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 466
+      "debrisSpawned": 446
     },
     {
       "i": 181,
@@ -4550,12 +4550,12 @@
       "mag": 28,
       "yaw": 3.7363,
       "pitch": -0.2853,
-      "broken": 22,
-      "shattered": 3,
+      "broken": 21,
+      "shattered": 2,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 466
+      "debrisSpawned": 446
     },
     {
       "i": 182,
@@ -4575,12 +4575,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2862,
-      "broken": 22,
-      "shattered": 3,
+      "broken": 21,
+      "shattered": 2,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 466
+      "debrisSpawned": 446
     },
     {
       "i": 183,
@@ -4600,12 +4600,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2868,
-      "broken": 22,
-      "shattered": 3,
+      "broken": 21,
+      "shattered": 2,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 466
+      "debrisSpawned": 446
     },
     {
       "i": 184,
@@ -4625,12 +4625,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2871,
-      "broken": 22,
-      "shattered": 3,
+      "broken": 21,
+      "shattered": 2,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 466
+      "debrisSpawned": 446
     },
     {
       "i": 185,
@@ -4650,12 +4650,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2873,
-      "broken": 22,
-      "shattered": 3,
+      "broken": 21,
+      "shattered": 2,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 466
+      "debrisSpawned": 446
     },
     {
       "i": 186,
@@ -4675,12 +4675,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2875,
-      "broken": 22,
-      "shattered": 3,
+      "broken": 21,
+      "shattered": 2,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 466
+      "debrisSpawned": 446
     },
     {
       "i": 187,
@@ -4700,12 +4700,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2875,
-      "broken": 22,
-      "shattered": 3,
+      "broken": 21,
+      "shattered": 2,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 466
+      "debrisSpawned": 446
     },
     {
       "i": 188,
@@ -4725,12 +4725,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 22,
-      "shattered": 3,
+      "broken": 21,
+      "shattered": 2,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 466
+      "debrisSpawned": 446
     },
     {
       "i": 189,
@@ -4750,12 +4750,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 190,
@@ -4775,12 +4775,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 191,
@@ -4800,12 +4800,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 192,
@@ -4825,12 +4825,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 193,
@@ -4850,12 +4850,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 194,
@@ -4875,12 +4875,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 195,
@@ -4900,12 +4900,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 196,
@@ -4925,12 +4925,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 197,
@@ -4950,12 +4950,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 198,
@@ -4975,12 +4975,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 199,
@@ -5000,12 +5000,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 200,
@@ -5025,12 +5025,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 201,
@@ -5050,12 +5050,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 202,
@@ -5075,12 +5075,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 203,
@@ -5100,12 +5100,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 204,
@@ -5125,12 +5125,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 205,
@@ -5150,12 +5150,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 206,
@@ -5175,12 +5175,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 207,
@@ -5200,12 +5200,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 208,
@@ -5225,12 +5225,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 209,
@@ -5250,12 +5250,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 210,
@@ -5275,12 +5275,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 211,
@@ -5300,12 +5300,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 212,
@@ -5325,12 +5325,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 213,
@@ -5350,12 +5350,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 214,
@@ -5375,12 +5375,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 215,
@@ -5400,12 +5400,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 216,
@@ -5425,12 +5425,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 217,
@@ -5450,12 +5450,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 218,
@@ -5475,12 +5475,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 219,
@@ -5500,12 +5500,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 220,
@@ -5525,12 +5525,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 221,
@@ -5550,12 +5550,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 222,
@@ -5575,12 +5575,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 223,
@@ -5600,12 +5600,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 224,
@@ -5625,12 +5625,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 225,
@@ -5650,12 +5650,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 226,
@@ -5675,12 +5675,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 227,
@@ -5700,12 +5700,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 228,
@@ -5725,12 +5725,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 229,
@@ -5750,12 +5750,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 230,
@@ -5775,12 +5775,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 231,
@@ -5800,12 +5800,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 232,
@@ -5825,12 +5825,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 233,
@@ -5850,12 +5850,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 234,
@@ -5875,12 +5875,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 235,
@@ -5900,12 +5900,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 236,
@@ -5925,12 +5925,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 237,
@@ -5950,12 +5950,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 238,
@@ -5975,12 +5975,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 239,
@@ -6000,12 +6000,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 240,
@@ -6025,12 +6025,12 @@
       "mag": 28,
       "yaw": 3.7362,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 241,
@@ -6050,12 +6050,12 @@
       "mag": 28,
       "yaw": 3.7363,
       "pitch": -0.2876,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 242,
@@ -6075,12 +6075,12 @@
       "mag": 28,
       "yaw": 3.7365,
       "pitch": -0.2873,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 243,
@@ -6100,12 +6100,12 @@
       "mag": 28,
       "yaw": 3.737,
       "pitch": -0.2869,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 244,
@@ -6125,12 +6125,12 @@
       "mag": 28,
       "yaw": 3.7376,
       "pitch": -0.2862,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 245,
@@ -6150,12 +6150,12 @@
       "mag": 28,
       "yaw": 3.7384,
       "pitch": -0.2855,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 246,
@@ -6175,12 +6175,12 @@
       "mag": 28,
       "yaw": 3.7393,
       "pitch": -0.2845,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 247,
@@ -6200,12 +6200,12 @@
       "mag": 28,
       "yaw": 3.7404,
       "pitch": -0.2835,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 248,
@@ -6225,12 +6225,12 @@
       "mag": 28,
       "yaw": 3.7416,
       "pitch": -0.2822,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 249,
@@ -6250,12 +6250,12 @@
       "mag": 28,
       "yaw": 3.743,
       "pitch": -0.2809,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 250,
@@ -6275,12 +6275,12 @@
       "mag": 28,
       "yaw": 3.7446,
       "pitch": -0.2794,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 251,
@@ -6300,12 +6300,12 @@
       "mag": 28,
       "yaw": 3.7462,
       "pitch": -0.2777,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 252,
@@ -6325,12 +6325,12 @@
       "mag": 28,
       "yaw": 3.748,
       "pitch": -0.276,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 253,
@@ -6350,12 +6350,12 @@
       "mag": 28,
       "yaw": 3.7499,
       "pitch": -0.2741,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 254,
@@ -6375,12 +6375,12 @@
       "mag": 28,
       "yaw": 3.752,
       "pitch": -0.2721,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 255,
@@ -6400,12 +6400,12 @@
       "mag": 28,
       "yaw": 3.7541,
       "pitch": -0.27,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 256,
@@ -6425,12 +6425,12 @@
       "mag": 28,
       "yaw": 3.7564,
       "pitch": -0.2678,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 257,
@@ -6450,12 +6450,12 @@
       "mag": 28,
       "yaw": 3.7587,
       "pitch": -0.2654,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 258,
@@ -6475,12 +6475,12 @@
       "mag": 28,
       "yaw": 3.7612,
       "pitch": -0.263,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 259,
@@ -6500,12 +6500,12 @@
       "mag": 28,
       "yaw": 3.7637,
       "pitch": -0.2605,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 260,
@@ -6525,12 +6525,12 @@
       "mag": 28,
       "yaw": 3.7663,
       "pitch": -0.2579,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 261,
@@ -6550,12 +6550,12 @@
       "mag": 28,
       "yaw": 3.7691,
       "pitch": -0.2552,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 262,
@@ -6575,12 +6575,12 @@
       "mag": 28,
       "yaw": 3.7718,
       "pitch": -0.2525,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 263,
@@ -6600,12 +6600,12 @@
       "mag": 28,
       "yaw": 3.7747,
       "pitch": -0.2497,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 264,
@@ -6625,12 +6625,12 @@
       "mag": 28,
       "yaw": 3.7776,
       "pitch": -0.2468,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 265,
@@ -6650,12 +6650,12 @@
       "mag": 28,
       "yaw": 3.7806,
       "pitch": -0.2438,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 266,
@@ -6675,12 +6675,12 @@
       "mag": 28,
       "yaw": 3.7837,
       "pitch": -0.2408,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 267,
@@ -6700,12 +6700,12 @@
       "mag": 28,
       "yaw": 3.7868,
       "pitch": -0.2378,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 268,
@@ -6725,12 +6725,12 @@
       "mag": 28,
       "yaw": 3.7899,
       "pitch": -0.2347,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 269,
@@ -6750,12 +6750,12 @@
       "mag": 28,
       "yaw": 3.7931,
       "pitch": -0.2315,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 270,
@@ -6775,12 +6775,12 @@
       "mag": 28,
       "yaw": 3.7963,
       "pitch": -0.2283,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 271,
@@ -6800,12 +6800,12 @@
       "mag": 28,
       "yaw": 3.7996,
       "pitch": -0.2251,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 272,
@@ -6825,12 +6825,12 @@
       "mag": 28,
       "yaw": 3.8029,
       "pitch": -0.2219,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 273,
@@ -6850,12 +6850,12 @@
       "mag": 28,
       "yaw": 3.8062,
       "pitch": -0.2187,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 274,
@@ -6875,12 +6875,12 @@
       "mag": 28,
       "yaw": 3.8095,
       "pitch": -0.2154,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 275,
@@ -6900,12 +6900,12 @@
       "mag": 28,
       "yaw": 3.8128,
       "pitch": -0.2121,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 276,
@@ -6925,12 +6925,12 @@
       "mag": 28,
       "yaw": 3.8162,
       "pitch": -0.2088,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 277,
@@ -6950,12 +6950,12 @@
       "mag": 28,
       "yaw": 3.8195,
       "pitch": -0.2055,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 278,
@@ -6975,12 +6975,12 @@
       "mag": 28,
       "yaw": 3.8228,
       "pitch": -0.2023,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 279,
@@ -7000,12 +7000,12 @@
       "mag": 28,
       "yaw": 3.8261,
       "pitch": -0.199,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 280,
@@ -7025,12 +7025,12 @@
       "mag": 28,
       "yaw": 3.8294,
       "pitch": -0.1957,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 281,
@@ -7050,12 +7050,12 @@
       "mag": 28,
       "yaw": 3.8327,
       "pitch": -0.1925,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
       "debrisActive": 288,
-      "debrisSpawned": 491
+      "debrisSpawned": 471
     },
     {
       "i": 282,
@@ -7075,12 +7075,12 @@
       "mag": 28,
       "yaw": 3.836,
       "pitch": -0.1893,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 287,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 283,
@@ -7100,12 +7100,12 @@
       "mag": 28,
       "yaw": 3.8392,
       "pitch": -0.1861,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 287,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 284,
@@ -7125,12 +7125,12 @@
       "mag": 28,
       "yaw": 3.8424,
       "pitch": -0.183,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 287,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 285,
@@ -7150,12 +7150,12 @@
       "mag": 28,
       "yaw": 3.8455,
       "pitch": -0.1799,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 286,
@@ -7175,12 +7175,12 @@
       "mag": 28,
       "yaw": 3.8486,
       "pitch": -0.1768,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 287,
@@ -7200,12 +7200,12 @@
       "mag": 28,
       "yaw": 3.8517,
       "pitch": -0.1738,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 288,
@@ -7225,12 +7225,12 @@
       "mag": 28,
       "yaw": 3.8547,
       "pitch": -0.1709,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 289,
@@ -7250,12 +7250,12 @@
       "mag": 28,
       "yaw": 3.8576,
       "pitch": -0.168,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 290,
@@ -7275,12 +7275,12 @@
       "mag": 28,
       "yaw": 3.8605,
       "pitch": -0.1652,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 291,
@@ -7300,12 +7300,12 @@
       "mag": 28,
       "yaw": 3.8633,
       "pitch": -0.1624,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 292,
@@ -7325,12 +7325,12 @@
       "mag": 28,
       "yaw": 3.866,
       "pitch": -0.1597,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 293,
@@ -7350,12 +7350,12 @@
       "mag": 28,
       "yaw": 3.8686,
       "pitch": -0.1571,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 294,
@@ -7375,12 +7375,12 @@
       "mag": 28,
       "yaw": 3.8712,
       "pitch": -0.1546,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 295,
@@ -7400,12 +7400,12 @@
       "mag": 28,
       "yaw": 3.8736,
       "pitch": -0.1522,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 296,
@@ -7425,12 +7425,12 @@
       "mag": 28,
       "yaw": 3.876,
       "pitch": -0.1499,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 297,
@@ -7450,12 +7450,12 @@
       "mag": 28,
       "yaw": 3.8782,
       "pitch": -0.1477,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 298,
@@ -7475,12 +7475,12 @@
       "mag": 28,
       "yaw": 3.8804,
       "pitch": -0.1456,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 299,
@@ -7500,12 +7500,12 @@
       "mag": 28,
       "yaw": 3.8824,
       "pitch": -0.1436,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 300,
@@ -7525,12 +7525,12 @@
       "mag": 28,
       "yaw": 3.8843,
       "pitch": -0.1417,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 301,
@@ -7550,12 +7550,12 @@
       "mag": 28,
       "yaw": 3.8861,
       "pitch": -0.1399,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 302,
@@ -7575,12 +7575,12 @@
       "mag": 28,
       "yaw": 3.8878,
       "pitch": -0.1383,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 303,
@@ -7600,12 +7600,12 @@
       "mag": 28,
       "yaw": 3.8893,
       "pitch": -0.1368,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 304,
@@ -7625,12 +7625,12 @@
       "mag": 28,
       "yaw": 3.8907,
       "pitch": -0.1354,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 305,
@@ -7650,12 +7650,12 @@
       "mag": 28,
       "yaw": 3.8919,
       "pitch": -0.1342,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 306,
@@ -7675,12 +7675,12 @@
       "mag": 28,
       "yaw": 3.893,
       "pitch": -0.1331,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 307,
@@ -7700,12 +7700,12 @@
       "mag": 28,
       "yaw": 3.894,
       "pitch": -0.1322,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 308,
@@ -7725,12 +7725,12 @@
       "mag": 28,
       "yaw": 3.8947,
       "pitch": -0.1314,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 309,
@@ -7750,12 +7750,12 @@
       "mag": 28,
       "yaw": 3.8953,
       "pitch": -0.1308,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 310,
@@ -7775,12 +7775,12 @@
       "mag": 28,
       "yaw": 3.8958,
       "pitch": -0.1304,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 311,
@@ -7800,12 +7800,12 @@
       "mag": 28,
       "yaw": 3.8961,
       "pitch": -0.1301,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     },
     {
       "i": 312,
@@ -7825,12 +7825,12 @@
       "mag": 28,
       "yaw": 3.8962,
       "pitch": -0.13,
-      "broken": 23,
-      "shattered": 4,
+      "broken": 22,
+      "shattered": 3,
       "moved": 26,
       "received": 22,
-      "debrisActive": 286,
-      "debrisSpawned": 491
+      "debrisActive": 288,
+      "debrisSpawned": 471
     }
   ],
   "segments": {
@@ -7857,32 +7857,32 @@
     ]
   },
   "stagingNotes": [
-    "Test build with __TEST__ lab hook used for framing; real R17 game logic and assets.",
+    "Test build with __TEST__ lab hook used for framing; real R19 game logic and assets.",
     "Only one of 60 first-floor enemies left active and staged at (95.3,110.8) in the starting room; other enemies marked defeated so they do not interfere.",
     "Player returned to real first-floor spawn (96,108), HP/ammo reset for the capture.",
     "Rocket aimed at the real wooden barrier at (97.42,110.1); explosion self-damage is the game mechanic."
   ],
-  "loadMs": 51046,
+  "loadMs": 115907,
   "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
   "peakDebrisActive": 288,
   "rocketFired": true,
   "rocketDamage": {
-    "broken": 23,
-    "shattered": 4,
+    "broken": 22,
+    "shattered": 3,
     "moved": 26
   },
   "browserConsoleWarnings": [
-    "warning: [JavaScript Warning: \"WEBGL_debug_renderer_info is deprecated in Firefox and will be removed. Please use RENDERER.\" {file: \"http://127.0.0.1:50173/play-test.html\" line: 7893}]",
+    "warning: [JavaScript Warning: \"WEBGL_debug_renderer_info is deprecated in Firefox and will be removed. Please use RENDERER.\" {file: \"http://127.0.0.1:50269/play-test.html\" line: 8413}]",
+    "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]",
+    "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]",
+    "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]",
+    "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]",
+    "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]",
+    "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]",
+    "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]",
     "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]",
     "warning: [JavaScript Warning: \"WebGL warning: texSubImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\"]",
     "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]",
-    "warning: [JavaScript Warning: \"WebGL warning: texSubImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\"]",
-    "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]",
-    "warning: [JavaScript Warning: \"WebGL warning: texSubImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\"]",
-    "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]",
-    "warning: [JavaScript Warning: \"WebGL warning: texSubImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\"]",
-    "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]",
-    "warning: [JavaScript Warning: \"WebGL warning: texSubImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\"]",
     "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]",
     "warning: [JavaScript Warning: \"WebGL warning: texSubImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\"]",
     "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]",
@@ -7894,5 +7894,5 @@
     "warning: [JavaScript Warning: \"WebGL warning: clientWaitSync: ClientWaitSync with timeout=0 (or GetSyncParameter(SYNC_STATUS)) called 100 times without SYNC_FLUSH_COMMANDS_BIT. If you do not flush, this sync object is not guaranteed to ever complete.\"]"
   ],
   "captureFrameFiles": 313,
-  "releaseSha256": "235a03d640d32d0e4232bf3d96493c491e4b9f339d52de5941fe68f13037222b"
+  "releaseSha256": "c9850d8f4a9204ffec71e1162725f8a0d3037bc6adf7c4b10fcf263f97e73c3f"
 }

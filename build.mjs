@@ -1,3 +1,4 @@
+import {notes19} from './report19.mjs'
 import {page,planPack} from './packing.mjs'
 import {build} from 'esbuild'
 import fs from 'node:fs'
@@ -21,12 +22,12 @@ const test=process.argv.includes('--test')
 const shared={bundle:true,write:false,format:'iife',target:'es2020',minify:true,legalComments:'inline'}
 const worker=(await build({...shared,entryPoints:['src/carver.js']})).outputFiles[0].text
 const r=await build({...shared,entryPoints:['src/game.js'],define:{__TEST__:String(test)}})
-const [start,end]=read('src/index.html').replace('</head>',()=> '<!--\n'+read('docs/THREE-LICENSE.txt')+'\n'+read('docs/MESHOPT-LICENSE.md')+'\n--></head>').replace('HERO_SRC',data('fortress.png','png')).replace('/*STYLE*/',()=>read('src/style.css')+read('src/mobile.css')+read('src/gallery.css')+read('src/photo.css')).split('<script>/*PROGRAM*/')
-const dest=test?'play-test.html':(process.env.OUT||'NinthNight-R17.html'),fd=fs.openSync(dest,'w')
+const [start,end]=notes19(read('src/index.html').replace('</head>',()=> '<!--\n'+read('docs/THREE-LICENSE.txt')+'\n'+read('docs/MESHOPT-LICENSE.md')+'\n--></head>').replace('HERO_SRC',data('fortress.png','png')).replace('/*STYLE*/',()=>read('src/style.css')+read('src/mobile.css')+read('src/gallery.css')+read('src/photo.css'))).split('<script>/*PROGRAM*/')
+const dest=test?'play-test.html':(process.env.OUT||'NinthNight-R19.html'),fd=fs.openSync(dest,'w')
 function write(s){fs.writeFileSync(fd,s)}
 // The source archive contains only code, manifests and tests. Heavy
 // assets are reconstituted from the exact runtime byte streams.
-const archive='source17.zip'
+const archive='source19.zip'
 if(fs.existsSync(archive)&&!test){
  const src=fs.readFileSync(archive).toString('base64')
  write(start.replace('</head>',()=>'<script type="application/zip" id="nn-project">'+src+'</script></head>'))

@@ -21,25 +21,25 @@ jobs:
       - name: Checkout landing page and repository docs
         uses: actions/checkout@v4
 
-      - name: Fetch the verified R17 single-file build from Releases
+      - name: Fetch the verified R19 single-file build from Releases
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: v17.0.0-r17
-          EXPECTED_SHA256: 235a03d640d32d0e4232bf3d96493c491e4b9f339d52de5941fe68f13037222b
-          EXPECTED_BYTES: "471134023"
+          RELEASE_TAG: v19.0.0-r19
+          EXPECTED_SHA256: c9850d8f4a9204ffec71e1162725f8a0d3037bc6adf7c4b10fcf263f97e73c3f
+          EXPECTED_BYTES: "471393188"
         run: |
           set -euo pipefail
           mkdir -p site/play
           gh release download "$RELEASE_TAG" \
             --repo "$GITHUB_REPOSITORY" \
-            --pattern "NinthNight-R17.html" \
+            --pattern "NinthNight-R19.html" \
             --dir site/play \
             --clobber
-          mv site/play/NinthNight-R17.html site/play/index.html
+          mv site/play/NinthNight-R19.html site/play/index.html
           echo "${EXPECTED_SHA256}  site/play/index.html" | sha256sum -c -
           actual_bytes="$(stat -c%s site/play/index.html)"
           test "$actual_bytes" = "$EXPECTED_BYTES"
-          echo "Verified R17 payload: ${actual_bytes} bytes, SHA-256 ${EXPECTED_SHA256}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Verified R19 payload: ${actual_bytes} bytes, SHA-256 ${EXPECTED_SHA256}" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

@@ -34,6 +34,14 @@ export function addBarrier(parent,world,id,mats,exclusive){
     slab(steel,strap,x,y,z-.001,.002,.011,.001,.0002,.32)
    }
   }
+  // Lid keepers are bolted to the upper rail, independent of a broken facing.
+  for(const side of [-1,1]){
+   const x=side*(a*.304),y=h-.096
+   slab(steel,strap,x,y,z-.018,.084,.145,.019,.005)
+   slab(steel,rim,x,y+.022,z-.008,.037,.081,.012,.003)
+   for(const t of [-1,1])slab(steel,bright,x,y+.044*t,z-.006,.069,.014,.012,.003)
+   sweep(steel,bright,8,t=>[x+.026*Math.cos(Math.PI*t),y-.043-.031*Math.sin(Math.PI*t),z-.005],.0043,5)
+  }
   const cy=h*.65
   slab(steel,strap,0,cy,z-.025,.253,.12,.028,.011)
   frame(steel,rim,0,cy,z-.01,.242,.115,[[0,-.004,.4],[.006,.002,1],[.012,0,.8],[.017,-.005,.4]])

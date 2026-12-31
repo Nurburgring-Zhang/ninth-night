@@ -1,3 +1,5 @@
+import {chase} from './chasing18.js'
+import {bouquet} from './florist18.js'
 import {equipment,installShops} from './mechanisms16.js'
 import {installAnnex} from './arts16.js'
 // One accession is one physical, loose object. The pair selects the body
@@ -87,6 +89,18 @@ export function jig(A,q){
   range(9,i=>{const t=(i-4)*.45;A.line(night,0,x+r*.67*sin(t),y+r*.67*cos(t),z+.058,r*.135*sin(t),r*.135*cos(t),r*.05,true)})
   A.line(red,0,x,y,z+.059,r*.64*sin((a-2.5)*.5),r*.64*cos((a-2.5)*.5),r*.061,true)
   disc(iron,x,y,z+.06,r*.11,.03,M,8)
+  if(A.large18){
+   // Calibrated arc and inset alarm window under the needle.
+   range(32,i=>{
+    const t=(i-16)*.1125
+    if(i%4)A.line(i>26?red:night,0,x+r*.733*sin(t),y+r*.733*cos(t),z+.054,r*.07*sin(t),r*.07*cos(t),r*.018,true)
+   })
+   patch(trim,M,44,3,(u,v)=>{
+    const t=tau*u,R=r*(.826+.113*v)
+    return [x+R*sin(t),y+R*cos(t),z+.05+r*.046*sin(PI*v),.7+.41*v]
+   })
+   digits(night,0,x,y-.29*r,z+.055,100+a*24,.18*r,true)
+  }
  }
  // Curled blade with a raised shaft, forked tips and directional vanes.
  function blade(c,x,y,z,w,H,D,s=0,k=T,barbs=0){
@@ -106,6 +120,11 @@ export function jig(A,q){
   // Independent temperature bulb, spindle, transverse lens, coil, slide
   // or fork probe. Guides and cable run to the same threaded collar.
   cyl(iron,x,y+.065,z,.126,.13,.132)
+  if(A.large18){
+   lathe(trim,M,x,y,z,[[.003,.134],[.011,.145],[.024,.144],[.034,.129]],30)
+   range(3,j=>lathe(silver,M,x,y+.048+j*.019,z,[[0,.127],[.005,.134],[.011,.127]],24))
+   for(const s of sides)disc(iron,x+s*.091,y+.076,z+.1,.018,.027,M,6)
+  }
   if(!k){
    cyl(trim,x,y+.32,z,.046,.42);o(ruby,x,y+.56,z,.109,.16,.109)
   }else if(k===1){
@@ -133,7 +152,7 @@ export function jig(A,q){
   if(k===5)for(let i=0;i<3;i++)cyl(i===1?trim:dye,x,y+.058+i*.107,z,r*(.92-.2*i),.112,r*(.82-.24*i),E)
  }
  const seed=(f*359+id*107+slot*31)
- return {u,v,f,dye,trim,seed,b,o,cyl,disc,rod,hoop,foot,plate,led,meter,blade,mount,crown,place,patch,lathe,digits}
+ return {large:A.large18,u,v,f,dye,trim,seed,b,o,cyl,disc,rod,hoop,foot,plate,led,meter,blade,mount,crown,place,patch,lathe,digits}
 }
 const probeNames='热敏头 主轴 光电眼 电感线圈 滑动尺 叉形探头'
 const caps='弧盖 角饰 尖塔 珠顶 环钮 叠檐'
@@ -229,22 +248,7 @@ kind('insect','凤尾蝶 青蜻蜓 金龟甲 夜蛾 幻彩蝉 尖翅蜂','蔷薇
   rod(night,.012,[[0,1.03,0],[.084*s,1.201,.081],[s*.24,1.281,.081]])
  }
 })
-kind('flower','百合花钵 羽冠花瓶 玫瑰花觚 铃兰花盆 星莲花缸 翠玉花筒','细梗 并蒂 三蕊 风簇 丛生 多梗',
- ({u,v,dye,trim,o,cyl,lathe,rod,blade,place,hoop})=>{
- const w=[.52,.296,.438,.332,.62,.394][u],H=[.39,.728,.623,.614,.281,.79][u]
- lathe(dye,E,0,0,0,[[0,0],[0,w*.74],[H*.16,w*.77],[H*.73,w],[H,w*.92],[H,w*.78],[H*.92,0]],18)
- hoop(trim,0,H,0,w*.86,.031)
- range(v+1,(j,a)=>{
-  const x=(v?.43:0)*sin(a),z=(v?.39:0)*cos(a),h=H+.79+.14*cos(j*4.89)
-  rod(leaf,.023,[[0,H*.881,0],[x*.76,h-.32,z*.86],[x,h,z]],W)
-  blade(leaf,x*.66,h-.42,z*.65,.08,.216,.25,.196*sin(a))
-  place(x,h,z,a,1,()=>{
-   const n=[6,4,8,5,7,4][u]
-   range(n,(i,t)=>place(0,0,0,t,1,()=>blade(j%2?ivory:[0xf2dfb8,0xe4ab51,0xba2649,0xe7bdf2,0xd0768d,0x328fa7][u],0,0,0,.105,.128+.048*u,.241-.022*u)))
-   o(brass,0,.113,0,.065)
-  })
- })
-})
+kind('flower','百合花钵 羽冠花瓶 玫瑰花觚 铃兰花盆 星莲花缸 翠玉花筒','细梗 并蒂 三蕊 风簇 丛生 多梗',bouquet)
 kind('vessel','玉壶春瓶 梅瓶 贯耳陶壶 凤尾尊 绶带葫芦瓶 青瓷水盂',caps,
  ({u,v,dye,trim,lathe,crown,rod,hoop,o})=>{
  const forms=[
@@ -277,6 +281,11 @@ kind('tower','山城门楼 望海塔 钟塔 庭园亭楼 丘陵古堡 玻璃灯�
    cyl(trim,x,H+.18,t*.39,.189,.24,.006,M,8)
   }
   for(const s of sides)for(let i=0;i<(u===2?1:2+u);i++)b(night,s*.197,.33+i*.125,.351,.086,.104,.024)
+  for(const s of sides)for(let i=0;i<(u===2?1:2+u);i++){
+   const y=.33+i*.125
+   b(trim,s*.197,y,.365,.008,.103,.009)
+   b(trim,s*.197,y+.014,.365,.087,.009,.009)
+  }
   if(u===2)meter(0,1.064,.398,.253)
   if(u===3)b(dye,0,H+.1,0,1.46,.117,1.14,W)
   b(dye,0,H+.19,0,.842,.252,.812,W)
@@ -291,6 +300,8 @@ kind('globe','浑天仪 星云仪 太阳系盘 极光天球 地心仪 子午仪'
  range(1+u,(i,a)=>place(0,1.09,0,a*.47,1,()=>hoop(i%2?trim:silver,0,0,0,.609-.028*i,.027,true)))
  const r=.72
  rod(brass,.02,[[0,1.086,0],[0,1.086,r]]);hoop(trim,0,1.09,0,r,.028,false,22)
+ const R=.209+.039*u
+ for(const t of [-.54,0,.54])hoop(trim,0,1.087+t*R,0,R*sqrt(1-t*t),.006,false,22)
  range(v+1,(i,a)=>o(i%2?copper:ivory,r*cos(a),1.09,r*sin(a),.081+(i%2)*.027))
 })
 kind('mask','狮面木雕 猫面木雕 羽神木雕 金乌木雕 鬼神木雕 太阳木雕',caps,
@@ -417,6 +428,10 @@ kind('fruit','青梨果盘 南瓜果盏 柑橘拼盘 甜莓果盏 杨桃果盘 �
   return [L*cos(j),.11+h*(1-cos(t*PI)),L*sin(j),.72+.32*t]
  })
  garnish(k,0,.108+2*h,0,v)
+ if(u!==3){
+  rod(walnut,t=>.039-.021*t,[[0,.086+2*h,0],[.015,.212+2*h,.012],[.07,.286+2*h,0]],W,6)
+  k.blade(sage,.018,.193+2*h,.008,.083,.14,-.016,-.27,T,3)
+ }
 })
 kind('bake','蜂蜜吐司 红丝绒蛋糕 巧克力千层 乳酪卷 芝士塔 南瓜派',garnishes,
  k=>{
@@ -434,6 +449,14 @@ kind('bake','蜂蜜吐司 红丝绒蛋糕 巧克力千层 乳酪卷 芝士塔 �
   }
  })
  garnish(k,0,.061+h,0,v)
+ const radius=.511-(n-1)*.027
+ range(9+u,(i,a)=>{
+  const X=radius*sin(a)*.879,Z=radius*cos(a)*(u===0||u===2?.521:.879)
+  k.patch(i%2?linen:ivory,F,8,4,(s,t)=>{
+   const j=s*tau,r=.057*(1-.93*t*t)*(1+.152*cos(4*j+2*t))
+   return [X+r*cos(j)+.025*t*t,.047+h+.079*t,Z+r*sin(j),.72+.34*t]
+  })
+ })
 })
 kind('plate','煎鲑鱼拼盘 牛肋排 烤香菇 蔬果拼盘 芦笋烤肠 扇贝拼盘','豆荚 柠片 辣椒 香芹 紫苏 菌菇',
  ({u,v,plate,cyl,b,rod,dye,blade,o})=>{
@@ -718,6 +741,7 @@ kind('wheel','星盘 转轮 转马架 摩天轮 摇奖轮 旋灯轮',caps,
  hoop(dye,0,1.011,0,.68,.052,true,22)
  range(5+u*2,(i,a)=>{
   const x=.691*sin(a),y=1.011+.691*cos(a)
+  disc(silver,x,y,.126,.032,.027,M,6)
   rod(trim,.019,[[0,1.011,0],[x,y,0]])
   if(u%2)b(i%2?dye:trim,x,y,.059,.165,.173,.153)
   else o(i%2?ruby:dye,x,y,.019,.111,.111,.111)
@@ -733,6 +757,7 @@ kind('harp','月亮琴 弓形琴 立式竖琴 便携竖琴 高足琴 帝国竖�
  range(6+2*u,i=>{
   const a=(i+1)/(7+2*u)*.76,x=w*(2*a-1)
   rod(i%3?ivory:red,.012,[[x,.113,0],[x,y(a),0]],M,4)
+  rod(brass,.024,[[x,y(a),.065],[x,y(a),.119]],M,6)
  })
  crown(-w,h,0,.23)
 })
@@ -746,6 +771,7 @@ kind('string','木吉他 曼陀琴 班卓琴 月琴 小提琴 鲁特琴',caps,
   o(honey,0,1.087,0,r*(u===4?.72:.58),.38,.169,W,14)
  }
  b(walnut,0,(h+1)*.5,.029,.221,h-1,.14,W)
+ range(12,i=>b(silver,0,h-.145-(h-1.29)*(1-2**(-i/11))*1.52,.103,.221,.011,.012))
  disc(night,0,.889,.19,.189,.061,E);hoop(trim,0,.889,.22,.19,.012,true)
  b(iron,0,.53,.184,.367,.057,.076)
  for(let j=0;j<3+u;j++)rod(trim,.008,[[.166*(j/(u+2)-.5),.544,.212],[.166*(j/(u+2)-.5),h,.136]],M,4)
@@ -821,7 +847,7 @@ installAnnex(kind)
 // All parts go into the room worker's one existing indexed bench draw.
 export function castStudy(A,q,W=.243,D=.186,H=.388){
  const t=recipes.get(q.key)
- A.fit(W,D,H,()=>t.make(jig(A,q)))
+ A.fit(W,D,H,()=>t.make(jig(chase(A,q.key,q.f,Math.max(W,D,H)>.45?1:0,q.body+q.part),q)))
 }
 export function studyModel(q){
  const a=workshop(()=>.5)

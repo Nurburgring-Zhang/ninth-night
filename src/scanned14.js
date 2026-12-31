@@ -50,6 +50,14 @@ const materialLayer=`
  roughnessFactor=clamp(roughnessFactor*(1.-ceramic*.26)+.13*speck+.066*shelter+.24*patina-.34*polish+.08*mineral
   +.022*facets-.029*rings+scratches*(.058*copper+.036*lumber),.073,.99);
  float bronzeHeight=speck*.00018-.00009*mineral+.000047*facets+.000060*rings-.000046*scratches*copper+.00011*patina;
+ // Calcite threads run across the broad strata. Small dark casting
+ // pores collect in occluded recesses, clear of burnished high points.
+ float twin=dot(castP,vec3(9.31,13.29,-5.12))+1.36*cloud+.48*atom.g;
+ float inclusion=(stone+.26*ceramic)*(1.-smoothstep(.009,.046,abs(fract(twin)-.5)))*(1.-smoothstep(.036,.31,fwidth(twin)));
+ float pit=(stone+copper)*smoothstep(.54,.91,atom.r+.29*cloud)*smoothstep(.26,.91,shelter+.3-.23*fresh);
+ diffuseColor.rgb*=1.+.18*inclusion-.29*pit;
+ roughnessFactor=clamp(roughnessFactor+.13*pit-.053*inclusion,.064,.99);
+ bronzeHeight-=.000028*inclusion+.000201*pit;
 `
 function finish(m,id){
  if(!m.isMeshStandardMaterial||m.userData.nnPatina)return
@@ -59,7 +67,7 @@ function finish(m,id){
  m.userData.nnPatina=type
  // Same compiled program for each material layout. No shader switch per
  // sculpture or room. The noise atlas is shared with room furnishings.
- m.customProgramCacheKey=()=>key+'-cast14'
+ m.customProgramCacheKey=()=>key+'-cast18'
  m.onBeforeCompile=function(s,r){
   onBeforeCompile.call(this,s,r)
   s.uniforms.relief={value:fields()}

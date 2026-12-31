@@ -246,3 +246,81 @@ body{
  .mobile #hud.onRack #toast{top:calc(50% + 38px);width:78%;font-size:12px}
  .mobile #hud.onRack #radar{visibility:hidden}
 }
+
+/* Preserve a clear line to the sight. When both are active, keep
+   the dialogue below it and the contextual rack hint above it. */
+#hud:has(#rackHint:not([hidden])) #rackHint{bottom:auto;top:35%}
+#hud.onRack #tech{visibility:hidden}
+#hud.onRack #action{visibility:hidden}
+#hud #mag small,#hud #hall,#hud #task,#hud #chapter{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#hud #mag small{max-width:40vw}
+#hud #chapter{display:block;line-height:1.25}
+#hud #transmit{line-height:1.45;text-wrap:balance}
+#hud #toast:empty,#hud #transmit:empty,#hud #interact:empty{display:none}
+#hud #toast{max-width:75vw;text-wrap:balance}
+@media(max-width:990px),(max-height:560px){
+ body:not(.mobile) #place{top:3%;left:2%;padding-left:7px;max-width:31vw}
+ body:not(.mobile) #bearing{top:4%;left:50%!important;white-space:nowrap;font-size:12px}
+ body:not(.mobile) #radar{top:calc(3% + 66px);left:2%;width:clamp(64px,min(19vw,31vh),134px)}
+ body:not(.mobile) #hud #mag,body:not(.mobile) #vitals{bottom:2%;gap:5px;font-size:12px;letter-spacing:.03em}
+ body:not(.mobile) #hud #mag small{font-size:12px;letter-spacing:.03em}
+ body:not(.mobile) #hud strong{font-size:25px}
+ body:not(.mobile) #kit15:not([hidden]){bottom:calc(2% + 46px);gap:3px}
+ body:not(.mobile) #kit15 button{padding:3px 5px;font-size:11px;min-height:22px}
+ body:not(.mobile) #hud #toast{top:21%;width:53%;font-size:12px}
+ body:not(.mobile) #hud #rackHint{font-size:12px;padding:3px 6px}
+ body:not(.mobile) #hud #transmit{width:55%;top:69%;bottom:auto;font-size:13px}
+ body:not(.mobile) #hud:has(#kit15:not([hidden])) #transmit{top:auto;bottom:24%;font-size:12px}
+ body:not(.mobile) #interact{font-size:13px;top:58%}
+ body:not(.mobile) #tech{bottom:calc(2% + 32px);font-size:11px}
+}
+@media(max-height:360px),(max-width:530px){
+ body:not(.mobile) #hud #place{max-width:37%;line-height:1.2}
+ body:not(.mobile) #hud #chapter,body:not(.mobile) #hud #task{font-size:10px;letter-spacing:.01em}
+ body:not(.mobile) #hud #hall{font-size:13px}
+ body:not(.mobile) #hud #radar{top:calc(3% + 48px);width:clamp(48px,min(16vw,27vh),84px)}
+ body:not(.mobile) #hud .util{gap:4px;right:2%;top:3%}
+ body:not(.mobile) #hud .util button{font-size:11px;min-width:25px;height:25px;padding:0 5px}
+ body:not(.mobile) #hud .util b{display:none}
+ body:not(.mobile) #hud #toast{width:60%;top:22%;font-size:11px;line-height:1.3;white-space:nowrap}
+ body:not(.mobile) #hud #rackHint{top:34%;font-size:11px}
+ body:not(.mobile) #hud #transmit{font-size:11px;line-height:1.32;width:73%;bottom:auto;top:67%}
+ body:not(.mobile) #hud #mag small{max-width:37vw;font-size:10px}
+ body:not(.mobile) #hud strong{font-size:19px}
+ body:not(.mobile) #hud #vitals b{font-size:15px}
+ body:not(.mobile) #hud #kit15:not([hidden]){bottom:calc(2% + 23px)}
+ body:not(.mobile) #hud #kit15 button{gap:3px;font-size:10px;min-height:17px;padding:2px 3px}
+ body:not(.mobile) #hud #kit15 b{font-size:11px}
+ body:not(.mobile) #hud #kit15 kbd{font-size:10px}
+ body:not(.mobile) #hud:has(#kit15:not([hidden])) #transmit{top:62%;bottom:auto}
+ body:not(.mobile) #hud:has(#interact:not(:empty)) #transmit{visibility:hidden}
+ body:not(.mobile) #hud #interact{top:62%;font-size:11px}
+ body:not(.mobile) #hud #rackCard{top:auto;bottom:calc(2% + 24px);transform:translateX(-50%);width:min(310px,92vw);padding:4px 6px}
+ body:not(.mobile) #hud #rackCard .rackData{line-height:1.55}
+ body:not(.mobile) #hud .rackButtons button{padding:3px 1px}
+ body:not(.mobile) #hud #rank{top:14%;font-size:10px}
+}
+@media(max-height:240px){
+ body:not(.mobile) #hud #task{display:none}
+ body:not(.mobile) #hud #toast{top:20%;font-size:10px;width:66%}
+ body:not(.mobile) #hud #bearing{font-size:10px}
+ body:not(.mobile) #hud #rackCard{padding:2px 5px}
+ body:not(.mobile) #hud .rackHead b{font-size:12px}
+ body:not(.mobile) #hud #tech{bottom:calc(2% + 19px);font-size:10px}
+ body:not(.mobile) #hud #transmit{width:86%;line-height:1.2;font-size:10px}
+ body:not(.mobile) #hud:not(.onRack):has(#transmit:not(:empty)) #kit15{visibility:hidden}
+ body:not(.mobile) #hud #rackHint{font-size:10px;top:32%;padding:1px 4px}
+ body:not(.mobile) #hud:has(#rank:not([hidden])) #toast{visibility:hidden}
+}
+@media(orientation:portrait){
+ .mobile #hud:has(#rackHint:not([hidden])) #rackHint{top:auto;bottom:31%}
+ .mobile #hud #mag small{max-width:34vw}
+ .mobile #hud:not(.onRack):has(#transmit:not(:empty)) #rackHint{bottom:auto;top:29%}
+}
+
+@media(max-height:240px){
+ body:not(.mobile) #hud #rackCard{transform:translateX(-50%) scale(.90);transform-origin:bottom center}
+ body:not(.mobile) #hud #rackHint{top:30%;background:#07191f94}
+ body:not(.mobile) #hud #transmit{top:auto;bottom:calc(2% + 25px);width:93%;text-wrap:pretty}
+ body:not(.mobile) #hud:has(#kit15:not([hidden])) #transmit{top:auto;bottom:calc(2% + 25px)}
+}

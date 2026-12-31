@@ -1,12 +1,21 @@
-# 发行文件 · NinthNight-R17.html
+# release/ · 发行物说明
 
-`NinthNight-R17.html` 是《第九夜》R17「九夜回响」的完整离线单文件发行版。
+此目录存放**本地**发行说明与下载来的单文件 HTML；HTML 文件体积约 471 MB，已被 `.gitignore` 排除，不进 Git 历史，正式下载地址是 GitHub Releases：
 
-- **大小**：471,134,023 字节（约 471 MB）
-- **SHA-256**：`235a03d640d32d0e4232bf3d96493c491e4b9f339d52de5941fe68f13037222b`
-- **下载**：[GitHub Releases · v17.0.0-r17](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v17.0.0-r17)
-- **在线游玩**：[GitHub Pages 体验页](https://nurburgring-zhang.github.io/ninth-night/) · [直接进入游戏](https://nurburgring-zhang.github.io/ninth-night/play/)
+- 当前版本：<https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v19.0.0-r19>
+  - 资产：`NinthNight-R19.html`
+  - 大小：471,393,188 字节
+  - SHA-256：`c9850d8f4a9204ffec71e1162725f8a0d3037bc6adf7c4b10fcf263f97e73c3f`
+- 上一版：<https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v17.0.0-r17>
+  - 资产：`NinthNight-R17.html`（471,134,023 字节，SHA-256 `235a03d640d32d0e4232bf3d96493c491e4b9f339d52de5941fe68f13037222b`）
 
-为什么不在 Git 仓库里直接提交这个文件：它超过 GitHub 普通 Git 单文件 100 MiB 的限制。因此仓库只保存源码、清单、测试、站点与取证材料；发行文件作为 Release 资产托管，并由 GitHub Actions 在部署 Pages 时下载到 `site/play/index.html`。
+GitHub Pages 工作流每次部署时从当前 Release 下载 `NinthNight-R19.html` 并核对字节数与 SHA-256，然后作为 `/play/` 放在落地页旁。不要手工把 HTML 提交进 Git。
 
-拿到发行文件后，可在本仓库根目录执行 `tools/restore17.py` 恢复全部 731 项开发资源，再按根目录 [README](../README.md) 的步骤重新构建并校验哈希。
+下载到本目录可执行：
+
+```powershell
+gh release download v19.0.0-r19 --pattern NinthNight-R19.html --dir release
+python -X utf8 tools/restore19.py release/NinthNight-R19.html
+```
+
+详见仓库根目录 [README](../README.md)。

@@ -118,36 +118,56 @@ export function split16(a,t,dt,nav,actors,advance,stats){
 
 // React to a *visible* grenade with a reaction delay. Movement respects
 // cover and other actors; missing a throw or having no safe lane is possible.
-export function scatter16(a,t,dt,nav,actors,shots,advance,team,stats,skill){
+export function scatter16(a,t,dt,nav,actors,shots,advance,team,stats,skill,arena){
  const m=a.brain
- if(a.boss||!a.hp)return false
+ if(!a.hp)return false
  if(m.escape16){
   const o=m.escape16
   if(t>o.until||dist(a,o.q)<.16){m.escape16=null;a.routeAge=0;return false}
   a.warning=0;a.mode=m.stage='dodge';a.cd=max(.19,a.cd-dt)
-  advance(a,o.q,dt,(a.kind==='heavy'?3.65:4.8)/a.speed,true)
+  // A commander plants the outside foot and keeps the visible opponent
+  // in view. Moving away must not confer a free shot or a free turn.
+  if(a.boss&&a.sight&&a.last)a.yaw+=clamp(wrap(angle(a.last,a)-a.yaw),-dt*5.5,dt*5.5)
+  advance(a,o.q,dt,o.speed/a.speed,!(a.boss&&a.sight))
   return true
  }
+ // A telegraphed charge, combo or ember cast is a real commitment.
+ if(a.boss&&(m.rush||a.mode==='coil'||a.attack>.23||t<m.evadeAfter))return false
+ let danger=null,urgency=Infinity
  for(const b of shots){
   if(b.type!=='grenade'||b.id===m.avoided||b.age<.13||b.y>2.25||dist(a,b)>4.7)continue
   if(abs(wrap(angle(b,a)-a.yaw))>1.52||!nav.visible(a,b,a.muzzleY,max(.14,b.y)))continue
-  if(m.watchThrow!==b.id){m.watchThrow=b.id;m.respondAt=t+(.115+.15*m.rand())*skill.reaction}
-  if(t<m.respondAt)continue
+  // Several overlapping throws used to reset the reaction timer on
+  // every loop. Resolve a single visible threat by fuse, then distance.
+  const rank=b.fuse-b.age+.034*dist(a,b)
+  if(rank<urgency){danger=b;urgency=rank}
+ }
+ if(!danger){m.watchThrow=null;return false}
+ const b=danger
+ if(m.watchThrow!==b.id){m.watchThrow=b.id;m.respondAt=t+(.115+.15*m.rand())*skill.reaction}
+ if(t<m.respondAt)return false
   m.avoided=b.id
   const h=angle(a,b)
-  let best=dist(a,b)+.8,q=null
+  const speed=a.boss?(a.phase?4.97:4.39):a.kind==='heavy'?3.65:4.8
+  const range=Math.min(3.8,Math.max(.65,(b.fuse-b.age)*speed))
+  let best=dist(a,b)+.42,q=null
   for(const turn of [0,.79,-.79,1.37,-1.37])for(const reach of [3.8,2.4,1.42]){
-   const point=project(a,h+turn,0,reach)
-   if(!free(a,point,nav,actors))continue
+   if(reach>range&&reach<3.8)continue
+   const point=project(a,h+turn,0,min(range,reach))
+   if(a.boss&&arena?.has(at(a))&&!arena.has(at(point))||!free(a,point,nav,actors))continue
    const score=dist(point,b)+(!nav.visible(point,b,.8,max(.16,b.y))?3:0)
    if(score>best){q=point;best=score}
   }
-  if(!q){a.duckUntil=t+.52;continue}
+  if(!q){a.duckUntil=t+.52;return false}
   if(a.order)team?.cancel(a)
-  m.hunt=m.circuit=m.sidestep=null;a.cover=null
-  m.escape16={q,until:t+min(.96,b.fuse-b.age+.18)}
+  m.hunt=m.circuit=m.sidestep=m.rotate=m.bypass=m.ambush=m.lunge=null;a.cover=null
+  if(a.boss){
+   m.evadeAfter=t+(a.phase?1.87:2.48)
+   m.rushAt=max(m.rushAt,t+1.12)
+   m.blastDodges=(m.blastDodges||0)+1
+  }
+  m.escape16={q,speed,until:t+min(1.08,b.fuse-b.age+.18)}
   a.routeAge=0;stats.evaded++
-  break
- }
- return false
+  a.mode=m.stage='dodge';a.warning=0
+  return true
 }

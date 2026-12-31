@@ -1,3 +1,4 @@
+import {pageBounds,prime} from './ballisticSurface.js'
 import {presentation} from './presentation16.js'
 import {surface as workSurface} from './propsWorkshop.js'
 import {clearInsets,fitInset} from './relief15.js'
@@ -142,7 +143,7 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
   }
   function ball(c,x,y,z,w,h=w,d=w,rx=0,ry=0,rz=0){put(Math.max(w,h,d)<.061?bead:Math.max(w,h,d)<.233?oval:sphere,c,matrix(x,y,z,rx,ry,rz,w,h,d))}
   function cyl(c,x,y,z,r,h,rt=r,rx=0,ry=0,rz=0,n=20){
-    if(n>7)n=Math.max(n,r>.31?64:r>.122?40:r>.023?20:12);
+    if(n>7)n=Math.max(n,r>.31?72:r>.122?44:r>.023?22:12);
     const g=geom('c'+[rt/r,n],()=>new T.CylinderGeometry(rt/r,1,1,n));
     put(g,c,matrix(x,y,z,rx,ry,rz,r,h,r))
   }
@@ -159,7 +160,7 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
   }
   function turn(c,x,y,z,pts,rx=0,ry=0,rz=0,n=24){
     const r=Math.max(...pts.map(p=>p[0]));
-    n=Math.max(n,r>.309?64:r>.12?36:18);
+    n=Math.max(n,r>.309?76:r>.12?42:22);
     put(geom('l'+[pts,n],()=>new T.LatheGeometry(pts.map(([r,y])=>new T.Vector2(r,y)),n)),c,matrix(x,y,z,rx,ry,rz))
   }
   function slab(c,points,d,z=0,r=.01){
@@ -200,6 +201,11 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
     })
   }
   function leg(x,z,h,c=walnut,r=.072){
+    // Fluted shafts: rolled highlights follow the taper and twist.
+    each(7,(i,a)=>sheet(i%3?c:bronze,2,7,(u,v)=>{
+      const t=a+v*.73+.281*(u-.5),R=r*(.476+.34*v+.089*sin(pi*u)*sin(pi*v))
+      return [x+R*sin(t),h*(.23+.39*v),z+R*cos(t)]
+    }))
     turn(c,x,0,z,[[0,0],[.7,0],[1,.07],[.61,.14],[.7,.19],[.48,.23],[.82,.62],[1.1,.67],[.82,.72],[1.22,.84],[1,.96],[1,1]].map(([a,b])=>[r*a,h*b]),0,0,0,10);
     for(const f of [.09,.68,.95])cyl(brass,x,h*f,z,1.04*r,.025,1.04*r,0,0,0,12)
   }
@@ -220,6 +226,10 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
     for(const s of sides){
       box(oak,0,h-.235,s*(d/2-.08),w-.208,.025,.031);
       box(brass,0,h-.218,s*(d/2-.08),w-.224,.008,.018);
+      for(const k of sides)sheet(k>0?brass:maple,82,2,(u,v)=>{
+        const t=(6+E)*tau*u,p=sin(pi*u)
+        return [(u-.5)*(w-.62),h-.173+p*(.028*k*sin(t)+.006*(v-.5)),s*(d/2-.079+p*(.003+.003*sin(pi*v)))]
+      })
       for(const a of sides){
         box(bronze,a*(w/2-.202),h-.176,s*(d/2-.077),.174,.075,.018);
         for(const j of [-1,0,1])ball(brass,a*(w/2-.202)+j*.053,h-.175,s*(d/2-.067),.012);
@@ -227,6 +237,15 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
     }
   }
   function plinth(h=.9,r=.56,c=slate){
+    // Gilded ribbon and acanthus frieze, keyed to both mouldings.
+    for(const k of sides)sheet(k>0?brass:bronze,144,2,(u,v)=>{
+      const a=tau*u,R=r*(1.001+.008*sin(pi*v))
+      return [R*cos(a),h*(.048+k*.025*cos(a*12)+.011*(v-.5)),R*sin(a)]
+    })
+    each(24,(i,a)=>sheet(i%2?bronze:brass,2,4,(u,v)=>{
+      const t=a+(u-.5)*.164*sin(pi*v),R=r*(.871+.016*sin(pi*u)*sin(pi*v))
+      return [R*cos(t),h*(.86+.049*v),R*sin(t)]
+    }))
     turn(c,0,0,0,[[1,0],[1,.09],[.88,.14],[.87,.21],[.73,.25],[.72,.83],[.87,.86],[.87,.91],[1,.92],[1,1],[0,1]].map(([a,b])=>[r*a,h*b]),0,0,0,12);
     each(24,(i,a)=>{
       const x=.72*r*cos(a),z=.72*r*sin(a);
@@ -734,6 +753,11 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
     }
   }
   function dish(x,y,z,r){
+    // Underglaze sprays sit on the actual slope of the china.
+    each(18,(i,a)=>sheet(i%2?navy:teal,2,4,(u,v)=>{
+      const l=.82+.121*v,t=a+.146*(u-.5)*sin(pi*v)+.069*v
+      return [x+r*l*cos(t),y+.025+.03*(l-.58)/.42,z+r*l*sin(t)]
+    }))
     turn(snow,x,y,z,[[0,0],[r*.64,0],[r,.042],[r,.054],[r*.58,.024],[0,.024]]);
     band(brass,x,y+.054,z,r*.955,.006);
     band(navy,x,y+.041,z,r*.787,.0025);
@@ -746,6 +770,10 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
     sheet(jade,12,2,(u,v)=>[x+.022*sin(tau*u),y+.146+.03*cos(tau*u),z+.068+.003*sin(pi*v)])
   }
   function build_cup(x,y,z,c=snow){
+    for(const s of sides)sheet(s>0?navy:brass,60,2,(u,v)=>{
+      const a=u*tau,l=.559+.19*s*cos(6*a)+.034*v,r=.076+.013*l
+      return [x+r*cos(a),y+.04+.106*l,z+r*sin(a)]
+    })
     turn(c,x,y,z,[[.05,0],[.075,.04],[.088,.146],[.079,.145],[.071,.112],[0,.112]],0,0,0,14);
     cyl(walnut,x,y+.12,z,.074,.012);ring(c,x+.087,y+.082,z,.045,.013,0,0,0,14);
     band(brass,x,y+.146,z,.085,.005)
@@ -1347,6 +1375,12 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
       soft(iron,x,y,z,.351,.278,.201,.026)
       box(bronze,x,y,z+.099,.325,.25,.016)
       box(ink,x-.032,y+.026,z+.117,.217,.133,.024)
+      each(5,i=>box(slate,x-.032,y-.023+i*.024,z+.1296,.201,.0017,.0006))
+      for(const s of sides)for(const k of sides){
+        const X=x+s*.145,Y=y+k*.106
+        front(silver,X,Y,z+.111,.01,.01,6)
+        box(ink,X,Y,z+.1165,.012,.003,.001,0,0,.54*s*k)
+      }
       each(10,i=>box(i>7?fire:cyan,x-.121+.019*i,y+.031,z+.132,.011,.024+.059*(.5+.5*sin(1.15*i+E+variant)),.005))
       for(const a of sides){
        for(const b of sides)front(silver,x+.146*a,y+.106*b,z+.116,.008,.017,6)
@@ -1373,6 +1407,13 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
       for(const s of sides)front(brass,x,y,z+.143*s,.171,.023)
       front(slate,x,y,z+.161,.121,.023)
       front(silver,x,y,z+.199,.056,.073)
+      front(iron,x,y,z+.237,.037,.014)
+      front(brass,x,y,z+.245,.026,.011,6)
+      box(ink,x,y,z+.251,.037,.006,.002,0,0,.53)
+      each(24,(i,a)=>{
+        const X=x+.077*sin(a),Y=y+.077*cos(a)
+        box(i%3?iron:brass,X,Y,z+.174,.008,.033,.007,0,0,-a)
+      })
       each(6,(i,a)=>front(silver,x+.102*cos(a),y+.102*sin(a),z+.182,.009,.021,6))
       for(const s of sides)pipe(s===1?bronze:ink,[[x-.153,y+s*.029,z],[x-.256,y+s*.029,z+.031],[-1.025,.394,.444+s*.041],[-1.039,.306,.397+s*.037]],.015,8)
     })
@@ -1540,6 +1581,14 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
     }
   }
   function screen(){
+    // Edge reticle, bezel screws and recessed luminance scale.
+    for(const s of sides){
+      each(23,i=>box(i%5?slate:silver,s*.543,(i-11)*.026,.154,i%5?.008:.022,.003,.002))
+      for(const k of sides){
+        front(iron,s*.525,k*.315,.156,.014,.007,6)
+        box(silver,s*.525,k*.315,.16,.019,.003,.001,0,0,k*.63)
+      }
+    }
     if(E===0){
       each(14,i=>star(i%2?cyan:light,(i%7-3)*.151,Math.floor(i/7)*.145+.052,.159,.052))
       slab(fire,[[-.101,-.266],[0,-.095],[.101,-.266],[0,-.222]],.019,.165)
@@ -1684,6 +1733,10 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
       for(const a of sides){
         box(wine,a*.277,.047,0,.56,.04,.706,0,0,.116*a);
         box(stone,a*.267,.117,0,.529,.102,.667,0,0,.123*a);
+        each(9,j=>sheet(j%3?0xbaa479:pearl,18,1,(u,v)=>{
+          const q=.034+.954*u
+          return [a*q*.53,.076+.066*q+.01*j+.0019*v,.334+.0011*sin(7*q+j)]
+        }))
         sheet(pearl,10,2,(u,v)=>[a*u*.539,.127+.105*Math.sqrt(u)+.033*sin(pi*u),.334-v*.669]);
         for(const k of sides)sheet(wine,20,1,(u,v)=>{
           const p=.064+u*.867
@@ -1707,6 +1760,10 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
     each(n,component("书",i=>{
       const a=x+i*.103,m=h*(.87+.117*cos(i*24+y*4)),c=[teal,red,walnut,navy,oak,wine][(i+Math.floor(13*y))%6];
       box(c,a,y+m/2,z,.098,m,.221);
+      for(const s of sides){
+       sheet(bronze,2,1,(u,v)=>[a+s*(.036+.004*u),y+m*(.206+.516*v),z+.112+.001*sin(pi*u)])
+       sheet(brass,12,1,(u,v)=>[a+s*.023*sin(pi*u),y+m*(.602+.057*u+.007*v),z+.112])
+      }
       for(const f of [.185,.75,.815])box(brass,a,y+m*f,z+.112,.088,.015,.008);
       box(pearl,a,y+m*.531,z+.114,.051,.04,.008);
       box(ink,a,y+m*.531,z+.119,.039,.005,.003);
@@ -1999,6 +2056,10 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
       front(iron,x,y+w*h,z+w*.381,w*r);
       front(ink,x,y+w*h,z+w*.415,w*r*.852);
       front(brass,x,y+w*h,z+w*.441,w*r*.321)
+      for(const k of [0,1,2])sheet(k===2?iron:ink,50,3,(u,v)=>{
+        const t=u*tau,R=w*r*(.812+.045*k+.044*v)
+        return [x+R*sin(t),y+w*h+R*cos(t),z+w*(.433+.019*sin(pi*v)-.009*k)]
+      })
       sheet(iron,44,4,(u,v)=>{
         const a=u*tau,l=w*r*(.352+v*.451)
         return [x+l*cos(a),y+w*h+l*sin(a),z+w*.416+.018+.005*cos(4*pi*v)]
@@ -2030,6 +2091,8 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
         }else each(17,i=>{
           const x=(i-8)*.119,h=.549+Math.abs(i-8)*.164;
           cyl(silver,x,1.361+h/2,-.216,.058,h);
+          cyl(ink,x,1.393+h,-.216,.046,.004)
+          sheet(silver,14,2,(u,v)=>[x+.077*(u-.5),1.571+.036*v,-.15+.011*sin(pi*u)-.015*v])
           cyl(brass,x,1.365+h,-.216,.06,.055);
           box(ink,x,1.54,-.159,.077,.072,.014)
         });
@@ -2053,6 +2116,12 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
       case 2:
         front(wine,0,.539,.312,.521,.538);front(pearl,0,.539,.59,.511);
         ring(silver,0,.539,.622,.511,.027);
+        each(12,(i,a)=>{
+          const X=.526*cos(a),Y=.539+.526*sin(a)
+          front(silver,X,Y,.396,.013,.413,7)
+          front(brass,X,Y,.609,.021,.047,6)
+          front(iron,X,Y,.351,.024,.093,6)
+        })
         star(ink,0,.539,.633,.178);
         for(const s of sides){
           const x=.938*s;
@@ -2368,6 +2437,11 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
         rod(ink,[-.439,1.197,-.139],[.439,1.197,-.139],.081);
         sheet(pearl,1,8,(u,v)=>[(u-.5)*.545,1.153+v*.476,-.141-.195*v*v]);
         each(42,i=>cyl(pearl,((i%11)-5)*.067,1.079-.011*Math.floor(i/11),Math.floor(i/11)*.081,.028,.127-.024*Math.floor(i/11),.028,0,0,0,8));
+        each(42,i=>{
+          const j=Math.floor(i/11),x=((i%11)-5)*.067,y=1.143-.023*j,z=j*.081
+          cyl(ink,x,y,z,.021,.003,.021,0,0,0,12)
+          each(3,k=>box(pearl,x+.007*(k-1),y+.002,z,.003,.001,.012+.009*sin(7*k+i)))
+        })
         lamp(-.836,.821,-.188);book(.775,.822,.192,.506);
         break;
       case 3:
@@ -2663,14 +2737,23 @@ export function makeDecor(floor,variant,edition=0,roomId=-1){
     soft(w,0,h-.106,0,1.958,.213,2.037,.044);
     soft(pearl,0,h+.111,0,1.843,.239,1.98,.116);
     soft(c,0,h+.241,.347,1.876,.159,1.384,.074);
-    sheet(c,68,52,(u,v)=>{
-      const fade=sin(u*pi)*sin(v*pi);
-      return [(u-.5)*1.795,h+.318+fade*(.016+.011*sin(36*u+sin(13*v))+.009*cos(24*v+sin(29*u))+.004*sin(67*u+13*v)),1.011-v*1.308]
-    });
-    each(8,j=>pipe(silk,Array.from({length:21},(_,i)=>{
-      const x=-.767+j*.218,z=.944-i*.06;
-      return [x,h+.317+.029*cos(i*pi/22-1.5),z]
-    }),.003,26));
+    // Stitched channels press into the same billowing fabric as the
+    // surrounding quilt. Bind the piping to that surface, including folds.
+    function quilt(u,v){
+      const fade=sin(u*pi)*sin(v*pi),bay=sin(9*pi*u)*sin(7*pi*v)
+      const crease=.017*bay*bay+.011*sin(36*u+sin(13*v))+.009*cos(24*v+sin(29*u))+.004*sin(67*u+13*v)
+      return [(u-.5)*1.795,h+.322+fade*(.018+crease),1.011-v*1.308]
+    }
+    sheet(c,90,63,quilt)
+    each(8,j=>sheet(silk,64,2,(v,t)=>{
+      const [x,y,z]=quilt((j+1)/9+.003*(t-.5),v)
+      return [x,y+.001+.002*sin(pi*t),z]
+    }))
+    each(6,j=>sheet(silk,90,2,(u,t)=>{
+      const [x,y,z]=quilt(u,(j+1)/7+.003*(t-.5))
+      return [x,y+.001+.001*sin(pi*t),z]
+    }))
+
     for(const s of sides){
       sheet(c,52,19,(u,v)=>[s*(.89+.081*sin(v*pi*.79)+.013*cos(u*37)),h+.304-.363*v,-.306+u*1.301]);
       soft(variant===1?stone:pearl,s*.423,h+.349,-.624,.771,.239,.432,.114,.254,s*.031);
@@ -2795,8 +2878,7 @@ export function clearDisplayCache(){
 
 // R11 • templates built once per floor. Each room keeps its own transform
 // and damage state. Vertex data is shared until a piece is actually damaged.
-export function packetForDisplay(f,v,e){
-  const worker=typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope
+export function packetForDisplay(f,v,e,worker=typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope){
   if(worker&&!mats)mats=[new T.MeshBasicMaterial(),new T.MeshBasicMaterial(),new T.MeshBasicMaterial()]
   const a=makeDecor(f,v,e),buffers=[]
   const pack=q=>{const b=worker?q.array:q.array.slice();buffers.push(b.buffer);return [b,q.itemSize,q.normalized]}
@@ -2804,7 +2886,11 @@ export function packetForDisplay(f,v,e){
     const g=o.geometry
     if(!g.boundingSphere)g.computeBoundingSphere()
     if(!g.boundingBox)g.computeBoundingBox()
-    return {index:pack(g.index),attributes:Object.entries(g.attributes).map(([k,a])=>[k,...pack(a)]),
+    // Index the immutable template on its worker once, before the first
+    // bullet reaches the display. Damaged clones keep independent buffers.
+    const shots=worker?pageBounds(g):null
+    if(shots)buffers.push(shots.buffer)
+    return {shots,index:pack(g.index),attributes:Object.entries(g.attributes).map(([k,a])=>[k,...pack(a)]),
       sphere:[...g.boundingSphere.center.toArray(),g.boundingSphere.radius],bounds:[...g.boundingBox.min.toArray(),...g.boundingBox.max.toArray()],userData:g.userData,
       cast:o.castShadow,receive:o.receiveShadow,material:mats.indexOf(o.material)}
   })
@@ -2828,6 +2914,7 @@ function hydrateDisplayTemplate({f,v,e,meshes,name,userData}){
     g.setIndex(new T.BufferAttribute(...o.index))
     for(const [k,array,n,norm] of o.attributes)g.setAttribute(k,new T.BufferAttribute(array,n,norm))
     g.userData=o.userData
+    prime(g,o.shots)
     g.boundingBox=new T.Box3(new T.Vector3().fromArray(o.bounds),new T.Vector3().fromArray(o.bounds,3))
     g.boundingSphere=new T.Sphere(new T.Vector3().fromArray(o.sphere),o.sphere[3])
     const item=new T.Mesh(g,mats[o.material]||mats[0])

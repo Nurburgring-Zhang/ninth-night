@@ -56,7 +56,7 @@ vec3 gatherRoom(vec3 c,vec3 P,vec2 uv){
  c=gatherProbes(c,P,N);
  float radius=clamp(0.19-.027*P.z,.20,.60);
  vec2 stride=min(vec2(53.)*inv,vec2(radius)/(-2.*P.z*lens));
- float ao=0.;
+ float ao=0.,horizon=0.,tight=0.;
  vec3 bleed=vec3(0.);
  vec2 direction=vec2(.9563,.2924);
  const mat2 rotateStep=mat2(-.737369,.67549,-.67549,-.737369);
@@ -71,6 +71,11 @@ vec3 gatherRoom(vec3 c,vec3 P,vec2 uv){
   float visibility=max(0.,(dot(N,L)-.0015)*inversesqrt(d2)-.095)
                   *(1.-smoothstep(.05,1.,d2/(radius*radius)));
   ao+=visibility;
+  // Retain the near contact silhouette independently from broad
+  // diffuse occlusion. Reuse the same depths and colour samples.
+  float closeRange=1.-smoothstep(.00017,.017,d2);
+  horizon=max(horizon,visibility*closeRange);
+  tight+=closeRange*visibility;
   if(quality>.75&&visibility>.022){
    vec3 lit=min(textureLod(tex,q,1.38).rgb,vec3(1.42));
    float energy=dot(lit,vec3(.2126,.7152,.0722));
@@ -79,7 +84,12 @@ vec3 gatherRoom(vec3 c,vec3 P,vec2 uv){
  }
  float fade=1.-smoothstep(15.,33.,-P.z);
  float shade=clamp((quality<.75?.37:quality<.9?.27:.212)*ao,0.,.57)*fade;
- return c*(1.-shade)*contactLight(P,N)+sqrt(max(vec3(0.),c))*bleed*(.082*fade);
+ float nearAO=min(.245,.17*horizon+.048*tight)*fade*smoothstep(.38,.84,quality);
+ float lamp=contactLight(P,N);
+ float coverage=1.-shade-nearAO*(1.-shade);
+ vec3 ambient=c*coverage*lamp;
+ vec3 bounced=sqrt(max(vec3(0.),c))*bleed*(.083*fade);
+ return ambient+bounced*(1.-nearAO);
 }
 float hash21(vec2 p){
  vec3 q=fract(vec3(p.xyx)*vec3(.1031,.11369,.13787));

@@ -7,11 +7,15 @@
 # Dependencies
 node_modules/
 
-# R17 single-file release payload (471 MB: GitHub Release asset, not a Git blob)
+# Release payloads (471 MB each: GitHub Release assets, not Git blobs)
 /release/NinthNight-R17.html
+/release/NinthNight-R19.html
+/release/*.html
 /NinthNight-R17.html
+/NinthNight-R19.html
 /play-test.html
 /source17.zip
+/source19.zip
 
 # Binary development assets reconstructed from the release by tools/restore17.py
 /assets/**/*.jpg
