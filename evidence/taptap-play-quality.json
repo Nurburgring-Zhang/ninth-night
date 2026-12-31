@@ -1,8 +1,9 @@
 {
-  "capturedAt": "2026-12-31T05:19:45+08:00",
+  "capturedAt": "2026-12-31T13:47:52+08:00",
   "tool": "taptap-play 1.0.0+543ca51717",
   "command": "quality taptap-play --quick --json",
   "exitCode": 0,
+  "sliceRevision": "R19 visual update: gallery -> Garden at Dawn (waves 2-3) -> Night Tide sea wall (boss), new cover and descriptions",
   "game": {
     "title": "第九夜：长廊突围",
     "ai": true,
@@ -19,7 +20,7 @@
     "orientation": "any",
     "takeover": "fresh",
     "files": 7,
-    "bytes": 161739
+    "bytes": 166140
   },
   "summary": {
     "reviewWouldSendBack": null,
@@ -87,8 +88,8 @@
         "window": "phone",
         "status": "look",
         "evidence": "proxy",
-        "finding": "Something moved 22 ms after run. That alone does not show an action.",
-        "measuredMs": 22,
+        "finding": "Something moved 21 ms after run. That alone does not show an action.",
+        "measuredMs": 21,
         "ask": "In the demo strip, find the first frame where the demo operates the game (a grab, a turn, a shot, a pour). Is it at +0.3 s or earlier? Camera drift, a countdown, particles and a wobbling button do not count.",
         "fix": "Start the scripted action from the `run: true` handler. Remove the opening delay, title or count-in, and begin next to the first thing to operate.",
         "retest": "Run `taptap-play quality --quick` again and compare demoCheck.items \"first-action\" and shots/phone-demo-check-first-seconds.jpg.",
@@ -100,8 +101,8 @@
             "window": "phone",
             "status": "look",
             "evidence": "proxy",
-            "finding": "Something moved 22 ms after run. That alone does not show an action.",
-            "measuredMs": 22
+            "finding": "Something moved 21 ms after run. That alone does not show an action.",
+            "measuredMs": 21
           }
         ]
       },
@@ -113,8 +114,8 @@
         "window": "phone",
         "status": "look",
         "evidence": "reported",
-        "finding": "The game reported score 0 → 100 by 415 ms. Check in the strip that the demo's action caused it.",
-        "measuredMs": 415,
+        "finding": "The game reported score 0 → 100 by 421 ms. Check in the strip that the demo's action caused it.",
+        "measuredMs": 421,
         "ask": "In the demo strip, is there a frame by +2 s where the action has changed the situation (paint landed, car turned, piece placed), and can a stranger connect the two?",
         "fix": "Shorten the first scripted move and pick one whose result is readable at once. Long strategy rounds can show a meaningful step such as a placed unit or a hit.",
         "retest": "Run `taptap-play quality --quick` again and compare demoCheck.items \"first-result\" and shots/phone-demo-check-first-seconds.jpg.",
@@ -126,8 +127,8 @@
             "window": "phone",
             "status": "look",
             "evidence": "reported",
-            "finding": "The game reported score 0 → 100 by 415 ms. Check in the strip that the demo's action caused it.",
-            "measuredMs": 415
+            "finding": "The game reported score 0 → 100 by 421 ms. Check in the strip that the demo's action caused it.",
+            "measuredMs": 421
           }
         ]
       },
@@ -139,8 +140,8 @@
         "window": "phone",
         "status": "met",
         "evidence": "actual",
-        "finding": "Time to the first changed picture after run: 22 ms, 17 ms, 13 ms.",
-        "measuredMs": 22,
+        "finding": "Time to the first changed picture after run: 21 ms, 9 ms, 8 ms.",
+        "measuredMs": 21,
         "ask": "After run, is the first new picture the game moving on, not a flash, a blank or a rebuilt scene?",
         "fix": "Keep the scene, textures and audio graph while paused and restart only the loop on `run: true`. Reset the frame clock so paused time is not replayed. Move rebuilding and shader linking before `ready`.",
         "retest": "Run `taptap-play quality --quick` again and compare demoCheck.items \"resume\" and shots/phone-demo-check-first-seconds.jpg.",
@@ -152,8 +153,8 @@
             "window": "phone",
             "status": "met",
             "evidence": "actual",
-            "finding": "Time to the first changed picture after run: 22 ms, 17 ms, 13 ms.",
-            "measuredMs": 22
+            "finding": "Time to the first changed picture after run: 21 ms, 9 ms, 8 ms.",
+            "measuredMs": 21
           }
         ]
       },
@@ -165,8 +166,8 @@
         "window": "phone",
         "status": "met",
         "evidence": "actual",
-        "finding": "The game confirmed a move (activity, changed: true) after 9 ms (tap centre), 1 ms (drag left to right), 9 ms (tap lower left), 0 ms (drag bottom to top).",
-        "measuredMs": 9,
+        "finding": "The game confirmed a move (activity, changed: true) after 9 ms (tap centre), 1 ms (drag left to right), 10 ms (tap lower left), 0 ms (drag bottom to top).",
+        "measuredMs": 10,
         "ask": "In the input strip, does the object the finger is on respond, follow the drag and stay where it was released? A ripple, a sound or a pressed button alone does not count.",
         "fix": "Apply the first valid input in the handler that receives it. On `mode: \"human\"` cancel pending demo moves, then apply `input` on the layout it was aimed at, then the new `safe`. Send `activity` with `changed: true` from the code that applies a move, so this check can time it.",
         "retest": "Run `taptap-play quality --quick` again and compare demoCheck.items \"player-input\" and shots/phone-demo-check-input.jpg.",
@@ -178,8 +179,8 @@
             "window": "phone",
             "status": "met",
             "evidence": "actual",
-            "finding": "The game confirmed a move (activity, changed: true) after 9 ms (tap centre), 1 ms (drag left to right), 9 ms (tap lower left), 0 ms (drag bottom to top).",
-            "measuredMs": 9
+            "finding": "The game confirmed a move (activity, changed: true) after 9 ms (tap centre), 1 ms (drag left to right), 10 ms (tap lower left), 0 ms (drag bottom to top).",
+            "measuredMs": 10
           }
         ]
       },
@@ -191,8 +192,8 @@
         "window": "phone",
         "status": "met",
         "evidence": "actual",
-        "finding": "A move was confirmed 363 ms after the new round was requested, without a reload.",
-        "measuredMs": 363,
+        "finding": "A move was confirmed 366 ms after the new round was requested, without a reload.",
+        "measuredMs": 366,
         "ask": "After the new round starts, does the first move count within a second, with no reload, no blank screen and no extra menu?",
         "fix": "Reset the round in place: reuse the scene, physics world and input handlers, and start the human round directly. Skip title, mode and countdown screens.",
         "retest": "Run `taptap-play quality --quick` again and compare demoCheck.items \"restart\" and shots/phone-demo-check-input.jpg.",
@@ -204,8 +205,8 @@
             "window": "phone",
             "status": "met",
             "evidence": "actual",
-            "finding": "A move was confirmed 363 ms after the new round was requested, without a reload.",
-            "measuredMs": 363
+            "finding": "A move was confirmed 366 ms after the new round was requested, without a reload.",
+            "measuredMs": 366
           }
         ]
       },
@@ -217,7 +218,7 @@
         "window": "phone",
         "status": "unverified",
         "evidence": "none",
-        "finding": "Watched for 6.0 s of 20 s. Longest still picture: 210 ms. Run without --quick for the full time.",
+        "finding": "Watched for 6.0 s of 20 s. Longest still picture: 370 ms. Run without --quick for the full time.",
         "measuredMs": null,
         "ask": "Look at the 20-second strip. Does the round keep moving forward, or does it wait on a menu, get stuck, or repeat an empty loop?",
         "fix": "Restart the demo from its opening as soon as a round ends or the script has nothing to do. Give every scripted step a time limit.",
@@ -230,7 +231,7 @@
             "window": "phone",
             "status": "unverified",
             "evidence": "none",
-            "finding": "Watched for 6.0 s of 20 s. Longest still picture: 210 ms. Run without --quick for the full time.",
+            "finding": "Watched for 6.0 s of 20 s. Longest still picture: 370 ms. Run without --quick for the full time.",
             "measuredMs": null
           }
         ]
@@ -243,7 +244,7 @@
         "window": "phone",
         "status": "met",
         "evidence": "actual",
-        "finding": "No drawing after run: false. The main thread was 1% busy, against 8% while running.",
+        "finding": "No drawing after run: false. The main thread was 1% busy, against 10% while running.",
         "measuredMs": null,
         "ask": "After leaving, does anything still need to run?",
         "fix": "On `run: false` cancel the animation frame, timers, long presses and pending demo moves, pause CSS animations and suspend audio. Nothing should draw until the next `run: true`.",
@@ -254,7 +255,7 @@
             "window": "phone",
             "status": "met",
             "evidence": "actual",
-            "finding": "No drawing after run: false. The main thread was 1% busy, against 8% while running.",
+            "finding": "No drawing after run: false. The main thread was 1% busy, against 10% while running.",
             "measuredMs": null
           }
         ]
@@ -263,26 +264,25 @@
     "shots": [
       {
         "file": "phone-demo-check-ready.jpg",
-        "sha256": "d6cea8ad90728ceeb1fc3a497260a4ae483852805ea7b4b151f8485d926b262b"
+        "sha256": "e869465023c9c83122d5a6458bff5707448b5a7c19b33923c3ec97e1f2229760"
       },
       {
         "file": "phone-demo-check-first-seconds.jpg",
-        "sha256": "55e704f99b5128ca6f9ab87bb1da06c945432ff150e999986a0c1c24ce414353"
+        "sha256": "742296e1212ed46d2e760d23cd8126579e3b8878587c39cb2b359025189b3c3b"
       },
       {
         "file": "phone-demo-check-watch.jpg",
-        "sha256": "20ca80f6211ad8e88941e637cbba598638ffd6fb257d246e4398734aeb370594"
+        "sha256": "26bdba3fa2623b72bcdc3cf086532208daa588b2f0e89df2de06d4ec6a031600"
       },
       {
         "file": "phone-demo-check-input.jpg",
-        "sha256": "1a2f81832c47b1a55d827238a14bdabcabff3e08368bddff54a61aa741104ba4"
+        "sha256": "7d59498650fb994372c0913df990c2ac51ac01443fb8a3bc5a492b60a1baa7ad"
       }
     ]
   },
   "sizes": [
     {
       "name": "phone",
-      "viewport": null,
       "errors": {
         "page": [
           "Failed to read the 'serviceWorker' property from 'Navigator': Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag."
@@ -297,7 +297,6 @@
     },
     {
       "name": "small",
-      "viewport": null,
       "errors": {
         "page": [
           "Failed to read the 'serviceWorker' property from 'Navigator': Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag."
@@ -372,9 +371,29 @@
       ]
     ]
   },
+  "localSandboxObservation": {
+    "browser": "Firefox headless via real local TapTap Play dev host",
+    "cycles": [
+      {
+        "round": "first",
+        "result": "Dawn Breaks",
+        "observedWinSecondsApprox": 19,
+        "restartObserved": true,
+        "score": 4220
+      },
+      {
+        "round": "second",
+        "result": "Dawn Breaks",
+        "observedWinSecondsApprox": 17.5,
+        "score": 4220
+      }
+    ],
+    "pageErrors": 0,
+    "note": "Host screenshot loop cadence 1 s; times approximate. Tour: wave 1 gallery; wave 2 Garden at Dawn; wave 3 Night Tide garden; boss sea wall with moon and tide bands."
+  },
   "notes": [
     "Only remaining automatic fix is the harness-injected serviceWorker page error, reproduced on the official starter; game code does not reference serviceWorker.",
-    "No recommendation application was requested or submitted; this was a community publish.",
-    "Full non-quick quality run was not executed; demo was watched for 6 s in quick mode and separately observed for two complete ~17 s auto-demo rounds in the real local sandbox preview."
+    "No recommendation application was requested or submitted; community link only.",
+    "Full non-quick quality run was not executed; quick mode watched 6 s and real local host observed two complete demo rounds."
   ]
 }

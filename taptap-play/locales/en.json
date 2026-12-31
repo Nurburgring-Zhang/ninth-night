@@ -1,7 +1,7 @@
 {
   "_meta": {
     "title": "Ninth Night: Gallery Breakout",
-    "desc": "A lightweight Ninth Night R17 slice. Hold the bronze gallery: auto-fire, drag to kite, dash through shots and blast crates and pirates with rockets. Beat Captain Black Sail.",
+    "desc": "A lightweight Ninth Night R19 slice: hold the gallery, fight through the dew garden and the night sea wall. Auto-fire, dodge and blast crates with rockets to beat Captain Black Sail.",
     "howto": [
       "Drag or WASD to move; aim and fire are automatic",
       "Tap Dash or press Space to slip through shots",
@@ -23,6 +23,9 @@
     "hint": "WASD / drag to move · auto-fire · Space dash · E rocket",
     "bossName": "Black Sail · Pirate Captain",
     "bannerWave": "Wave {wave} · Hold the gallery",
+    "bannerWaveGarden": "Wave {wave} · Garden at Dawn",
+    "bannerWaveSea": "Wave {wave} · Night Tide",
+    "bannerBossSea": "Black Sail on the sea wall · Take him down",
     "bannerBoss": "Black Sail enters · Take him down",
     "bannerBossDown": "Black Sail is down · Clear the rest",
     "dawnKicker": "DAWN BREAKS",

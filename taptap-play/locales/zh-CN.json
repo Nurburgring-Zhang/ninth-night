@@ -1,7 +1,7 @@
 {
   "_meta": {
     "title": "第九夜：长廊突围",
-    "desc": "《第九夜》R17 的轻量试玩：守住青铜车马馆，自动开火、拖动走位、闪避弹幕，用火箭弹炸开木箱与海盗，击倒首领黑帆。",
+    "desc": "《第九夜》R19 轻量试玩：守过长廊，在花径晨露与海堤夜潮迎敌。自动开火、走位闪避，用火箭炸开木箱与海盗，击倒黑帆。",
     "howto": [
       "拖动或 WASD 移动，自动瞄准开火",
       "点闪避或按空格穿过弹幕",
@@ -23,6 +23,9 @@
     "hint": "WASD / 拖动移动 · 自动开火 · 空格闪避 · E 火箭弹",
     "bossName": "黑帆 · 海盗首领",
     "bannerWave": "第 {wave} 波 · 守住长廊",
+    "bannerWaveGarden": "第 {wave} 波 · 花径晨露",
+    "bannerWaveSea": "第 {wave} 波 · 海堤夜潮",
+    "bannerBossSea": "黑帆踏入海堤 · 击倒他",
     "bannerBoss": "黑帆登场 · 击倒他",
     "bannerBossDown": "黑帆已击倒 · 清理余党",
     "dawnKicker": "DAWN BREAKS",

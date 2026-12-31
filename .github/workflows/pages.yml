@@ -2,8 +2,9 @@ name: Deploy online playable site
 
 on:
   workflow_dispatch:
-  release:
-    types: [published]
+
+# GitHub Pages 环境的保护规则只允许 main 分支部署，tag 触发的 release 事件会被拒绝。
+# 因此发布 Release 后请手动运行：gh workflow run pages.yml --repo Nurburgring-Zhang/ninth-night --ref main
 
 permissions:
   contents: read

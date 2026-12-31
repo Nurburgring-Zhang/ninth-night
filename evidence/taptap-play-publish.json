@@ -1,29 +1,32 @@
 {
-  "publishedAt": "2026-12-31T05:19:45+08:00",
+  "publishedAt": "2026-12-31T13:47:52+08:00",
   "command": "node tools/taptap-play.mjs publish taptap-play --json",
   "exitCode": 0,
   "ok": true,
-  "created": true,
+  "created": false,
+  "unchanged": false,
   "gameId": "u-89fzshy7b7",
   "code": "uwmbfv",
   "url": "https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout",
   "title": "第九夜：长廊突围",
   "status": "live",
-  "live": "11b8c04ca24db8f12ba1",
+  "live": "645fa06799d57720a09a",
   "devModel": "deepseek-v4-flash",
-  "files": 7,
-  "uploadedBytes": 161739,
+  "uploaded": 5,
+  "uploadedBytes": 116459,
   "snapshot": {
-    "id": "11b8c04ca24db8f12ba1",
+    "id": "645fa06799d57720a09a",
     "check": "passed",
     "live": true
   },
   "community": {
-    "snapshot": "11b8c04ca24db8f12ba1",
+    "snapshot": "645fa06799d57720a09a",
     "url": "https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout",
     "channel": "p",
     "check": "passed",
     "played": false
   },
-  "scope": "Community link only; recommendation not requested. This is a lightweight TapTap Play slice separate from the 471 MB R17 build."
+  "previousSnapshot": "11b8c04ca24db8f12ba1",
+  "changeSummary": "R19 visual update of the independent 2D slice: gallery, Garden at Dawn, Night Tide sea wall; new cover and locale descriptions. Still not the 471 MB R19 full game.",
+  "scope": "Community link only; recommendation not requested."
 }

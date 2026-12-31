@@ -14,7 +14,7 @@
 
 [**进入在线体验页**](https://nurburgring-zhang.github.io/ninth-night/) · [**直接开始游戏**](https://nurburgring-zhang.github.io/ninth-night/play/) · [**下载 R19 离线 HTML**](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v19.0.0-r19) · [**观看战斗破坏视频**](media/ninth-night-combat-destruction.mp4)
 
-> **当前发布**：GitHub Pages 在线版与 Release 离线版已更新到 **R19**（BUILD 19.00），R17 保留为[上一版 Release](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v17.0.0-r17)。[TapTap Play 轻量试玩版《第九夜：长廊突围》](https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout) 保持在线；它是独立的 2D 俯视切片，**不是** R19 完整版，也不包含 R18/R19 的花径与海堤外景。
+> **当前发布**：GitHub Pages 在线版与 Release 离线版已更新到 **R19**（BUILD 19.00），R17 保留为[上一版 Release](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v17.0.0-r17)。[TapTap Play 轻量试玩版《第九夜：长廊突围》](https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout) 同步更新到快照 `645fa06799d57720a09a`，加入「长廊 → 花径晨露 → 海堤夜潮」三段主题夜色；它仍是独立的 2D 俯视切片，**不是** R19 完整版，也不含完整的 3D 花径与海堤外景。
 
 </div>
 
@@ -28,7 +28,7 @@
 | **在线直接游玩 R19** | <https://nurburgring-zhang.github.io/ninth-night/play/> | 与 R19 附件逐字节一致的完整单文件，在浏览器中直接运行 |
 | **离线单文件 R19** | [Releases · v19.0.0-r19](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v19.0.0-r19) | 下载 `NinthNight-R19.html`，断网双击即可游玩 |
 | **上一版 R17** | [Releases · v17.0.0-r17](https://github.com/Nurburgring-Zhang/ninth-night/releases/tag/v17.0.0-r17) | 旧版离线文件保留；在线入口已切换到 R19 |
-| **TapTap Play 试玩** | <https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout> | 《第九夜：长廊突围》— 约 162 KB 的轻量俯视射击切片，自动演示、触屏与键鼠可玩 |
+| **TapTap Play 试玩** | <https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout> | 《第九夜：长廊突围》— R19 主题夜色版轻量 2D 俯视切片（约 166 KB），自动演示、触屏与键鼠可玩 |
 | **GitHub 仓库** | <https://github.com/Nurburgring-Zhang/ninth-night> | 源码、测试、站点、取证材料与构建说明 |
 
 > **关于首次加载**：R19 把代码、600 幅馆藏图像、模型、贴图与 10 套配乐全部封在一个 HTML 里，共 **471,393,188 字节（约 471 MB）**。在线版需要先下载完整文件；R19 将预热带按字节量与主线程耗时分批，并在低内存或软件渲染环境限制首批房间数量，但首次载入仍可能需要较长时间，请预留时间并在加载完成前不要关闭页面。推荐使用开启硬件加速的桌面浏览器、支持 WebGL 2 与独立显卡。
@@ -54,13 +54,15 @@
 
 ### TapTap Play 上架的是哪一版？
 
-TapTap Play 的信息流游戏运行在受限沙盒中，要求自动演示、点按接管、状态心跳、平台存储，并限制单文件不超过 8 MB、整包不超过 32 MB。R19 附件为 471 MB 的完整单文件，不能直接上传到该平台；上线的 [《第九夜：长廊突围》](https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout) 是同一世界观下独立编写的轻量 2D 俯视射击切片，本轮未移植 R18/R19 新内容：
+TapTap Play 的信息流游戏运行在受限沙盒中，要求自动演示、点按接管、状态心跳、平台存储，并限制单文件不超过 8 MB、整包不超过 32 MB。R19 附件为 471 MB 的完整单文件，不能直接上传到该平台；上线的 [《第九夜：长廊突围》](https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout) 是同一世界观下独立编写的轻量 2D 俯视射击切片。随 R19 发布，切片同步更新了与新作主题呼应的三段俯视场景（仅视觉与波次横幅，不改变规则、数值与判定）：
 
 - 单房间俯视射击：自动瞄准开火，拖动 / `WASD` 走位，`Space` 或「闪避」穿过弹幕，`E` 或「火箭」引爆木箱与敌群。
 - 三波海盗 + 首领「黑帆」，击倒黑帆即过关；木箱可被双方火力打碎并掉落生命或火箭补给；胜利/失败后可立即重开，最佳战果经平台存储保存。
 - 信息流内自动演示约 17 秒完成一轮并自动重开；点按接管时开启一轮全新的可玩对局，约 1 秒内可操作。
-- 7 个文件、161,739 字节，首次传输估算约 59.7 KB，无外部 CDN；首次上线快照 `11b8c04ca24db8f12ba1`，当前仍为 `live`。
-- 适配版源码与平台说明见 [`taptap-play/README.md`](taptap-play/README.md)，自检摘要见 [`evidence/taptap-play-quality.json`](evidence/taptap-play-quality.json)，上线回执见 [`evidence/taptap-play-publish.json`](evidence/taptap-play-publish.json)。
+- **R19 场景更新**：第 1 波「长廊」为原来的青铜车马馆；第 2–3 波「花径晨露」加入青绿晨光、苔色、五瓣小花与飘落花瓣；首领战「海堤夜潮」变为青蓝月色、右上小月、流动潮线与浪沫光点，首领横幅同步更新；封面也换成更新后的花径实机画面。
+- 7 个文件、166,140 字节，首次传输估算约 60.6 KB，无外部 CDN；当前线上快照 `645fa06799d57720a09a`（`live`，平台快照检查 `passed`，在原游戏 `u-89fzshy7b7` 上更新，未新建重复游戏）；上一快照 `11b8c04ca24db8f12ba1`。
+- 更新后本地真实沙盒预览：Demo 两轮分别约 19 秒、17.5 秒获胜并自动重开，无页面异常；点击「开玩」后人类新局可拖动、发射火箭、结算并重开。`check` 0 阻断；`quality --quick` 退出码 0，`consider = 0`，`demoCheck` 4 项 met / 0 项 attention，仍仅余官方 Starter 也可复现的自检宿主 `serviceWorker` 注入报错。
+- 适配版源码与平台说明见 [`taptap-play/README.md`](taptap-play/README.md)，自检摘要见 [`evidence/taptap-play-quality.json`](evidence/taptap-play-quality.json)，上线回执见 [`evidence/taptap-play-publish.json`](evidence/taptap-play-publish.json)；R17 版记录保留为同目录 `*-r17.json`。
 
 ---
 
@@ -381,7 +383,7 @@ OUT=release/NinthNight-R19.html node tests/verify.mjs
 
 ### GitHub Pages 工作流
 
-`.github/workflows/pages.yml` 在 `release: published` 或手动触发时运行：
+`.github/workflows/pages.yml` 由手动 `workflow_dispatch`（`--ref main`）触发。GitHub Pages 环境的保护规则只允许 `main` 分支部署，从 Release tag 触发的运行会在 deploy 步骤被拒绝（本次 R19 首次 tag 运行 `52910203940` 即因此失败，随后手动运行 `52910323047` 成功），所以工作流已移除 `release: published` 自动触发，发布 Release 后需手动运行一次：
 
 1. 检出仓库里的 `site/`（落地页、R19 截图、视频）；
 2. 用 `gh release download v19.0.0-r19` 取回 `NinthNight-R19.html`；
@@ -406,7 +408,7 @@ OUT=release/NinthNight-R19.html node tests/verify.mjs
 | 真实浏览器进入首层 | Firefox 无头 + 本地 HTTP + R19 测试构建，1280×720，画质档 1、渲染比例 1；从点击「进入万国城」到 `lab.mode === 'play'` 与 HUD 可见约 **115.9 秒**（R19 预热量较 R17 增加；R17 同条件约 51 秒） |
 | 实机战斗与破坏 | 313 帧取证：真实开火 3 发、击杀 1、爆炸破坏 22 件、移位 26 件、玻璃类碎裂 3 件、累计破片 471、峰值活跃 288（[`media/capture-meta.json`](media/capture-meta.json)） |
 | R18/R19 外景观景 | 同一 R19 测试构建中从主菜单进入「城堡全景」→「入园」，依次切换至 14 处观景位并保存「花径晨露」「潮汐竖琴」「孔雀开屏」「溯源」等截图；无页面异常 |
-| TapTap Play 轻量版 | 上轮发布的切片仍为 `live`（快照 `11b8c04ca24db8f12ba1`，7 文件 / 161,739 字节）；本轮未修改切片代码，未移植 R18/R19 新内容；自检与公网运行记录见 [`evidence/taptap-play-quality.json`](evidence/taptap-play-quality.json) 与 [`evidence/live-verification.json`](evidence/live-verification.json) |
+| TapTap Play 轻量版 | 更新后的切片 `live`，快照 `645fa06799d57720a09a`，平台检查 `passed`，7 文件 / 166,140 字节；本地真实沙盒两轮 Demo 约 19 秒、17.5 秒获胜并重开，人类接管/拖动/火箭/结算/再战实测通过，无页面异常；`quality --quick` 退出码 0，`consider = 0`，`demoCheck` 4 met / 0 attention；仅剩官方 Starter 同复现的宿主 `serviceWorker` 报错。本轮没有把 R19 的完整 3D 外景移植为 2D 切片内容。证据：[`evidence/taptap-play-quality.json`](evidence/taptap-play-quality.json)、[`evidence/taptap-play-publish.json`](evidence/taptap-play-publish.json) |
 
 <!-- LIVE_VERIFY_R19 -->
 
@@ -417,7 +419,7 @@ OUT=release/NinthNight-R19.html node tests/verify.mjs
 3. **3 个回归脚本未在 Windows 通过**：见上表；它们依赖 POSIX `resource` 模块，需要在 Linux / WSL 中复跑才能补齐。`tests/offline19.py` 的完整 Chromium 离线流程也未在本机执行。
 4. **视频不是实时 FPS 证据**：视频以固定 30 fps 逐帧步进生成，且是单房间编排取景，无枪声原声。请勿从视频时长或帧率推断游戏在特定硬件上的实时帧率。
 5. **未做的验证**：本次没有重新人工通关九层，没有逐一在浏览器中试射 15 把枪，没有做真机触屏帧率、8K 输出、音乐听感或长时间稳定性测试；14 处观景位虽逐一切换并截图部分景点，但未对每个景点的全部细节逐项验收。
-6. **TapTap Play 是独立切片**：约 162 KB 的 2D 俯视试玩不是这个 471 MB 完整 R19 的缩小版，也不包含 R18/R19 的花径与海堤外景；其自检里仍有一条官方 Starter 也可复现的自检宿主 `serviceWorker` 注入报错（详见 [`evidence/taptap-play-quality.json`](evidence/taptap-play-quality.json)）。
+6. **TapTap Play 是独立切片**：约 166 KB 的 2D 俯视试玩不是这个 471 MB 完整 R19 的缩小版；它的「花径晨露 / 海堤夜潮」只是同一间俯视长廊的青绿/青蓝主题换色、地面小花、花瓣与潮线装饰，不包含完整 R19 的 3D 花径与海堤外景、14 处观景位或战役关卡。其自检里仍有一条官方 Starter 也可复现的自检宿主 `serviceWorker` 注入报错（详见 [`evidence/taptap-play-quality.json`](evidence/taptap-play-quality.json)）。
 7. **素材与授权**：原始源码包没有附带覆盖整个项目的 `LICENSE` 文件，因此本仓库不擅自新增开源许可证。Three.js 与 meshoptimizer 的 MIT 许可保留在 [`docs/THREE-LICENSE.txt`](docs/THREE-LICENSE.txt)、[`docs/MESHOPT-LICENSE.md`](docs/MESHOPT-LICENSE.md) 及发行 HTML 注释中；绘画来源记录在 `assets/art.json`，馆藏参考与制作说明在 `docs/`。除明文许可的第三方组件外，源码、美术、音乐与文本的权利归原权利人；公开转发、商用或再分发前请先确认你拥有相应授权。
 
 ---

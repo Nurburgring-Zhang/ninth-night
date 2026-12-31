@@ -165,7 +165,7 @@ function beginWave(i, first = false) {
   const units = WAVES[i].units;
   waveQueue = units.map(([kind, portal], idx) => ({ kind, portal, t: first ? 0 : .12 + idx * .15, spawned: false }));
   const isBoss = units.some(u => u[0] === 'boss');
-  if (isBoss) { setBanner(tr('ui.bannerBoss'), 2.0); sfx.alarm(); } else if (i > 0) setBanner(tr('ui.bannerWave', { wave: i + 1 }), 1.3);
+  if (isBoss) { setBanner(tr('ui.bannerBossSea'), 2.0); sfx.alarm(); } else if (i === 1) setBanner(tr('ui.bannerWaveGarden', { wave: 2 }), 1.3); else if (i === 2) setBanner(tr('ui.bannerWaveSea', { wave: 3 }), 1.3); else if (i > 0) setBanner(tr('ui.bannerWave', { wave: i + 1 }), 1.3);
 }
 function setBanner(text, duration = 1.5) { const el = $('banner'); if (!el) return; el.textContent = text || ''; if (!text) { el.classList.remove('on'); bannerT = 0; return; } el.classList.add('on'); bannerT = duration; }
 function clearBanner() { setBanner('', 0); }
@@ -612,6 +612,36 @@ function buildBackdrop() {
 
 /* ---------- per-frame rendering ---------- */
 const motes = Array.from({ length: 26 }, (_, i) => ({ x: rnd(60, W - 60), y: rnd(70, H - 70), seed: rnd(10), s: rnd(.8, 2.1) }));
+// R19 visual update: each round travels from the bronze gallery to the garden path, then the sea wall.
+const GARDEN_FLOWERS = Array.from({ length: 24 }, (_, i) => { const a = i * 2.39996 + .4, r = 248 + (i % 6) * 29; return { x: clamp(540 + Math.cos(a) * r * 1.26, 92, 988), y: clamp(360 + Math.sin(a) * r * .76, 92, 628), s: .78 + (i % 4) * .13, c: i % 4, ph: i * 1.37 }; });
+function drawStageTheme(c) {
+  if (waveIndex <= 0) return;
+  const t = clock;
+  if (waveIndex <= 2) {
+    const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, 'rgba(29,88,62,.30)'); g.addColorStop(.55, 'rgba(24,76,66,.21)'); g.addColorStop(1, 'rgba(13,54,60,.26)'); c.fillStyle = g; c.fillRect(28, 28, W - 56, H - 56);
+    c.save(); c.globalCompositeOperation = 'lighter';
+    for (const [x, w] of [[170, 128], [704, 168]]) { const lg = c.createLinearGradient(x, 0, x + w, 0); lg.addColorStop(0, 'rgba(255,229,170,0)'); lg.addColorStop(.45, 'rgba(255,229,170,.07)'); lg.addColorStop(1, 'rgba(255,229,170,0)'); c.fillStyle = lg; c.beginPath(); c.moveTo(x, 28); c.lineTo(x + w, 28); c.lineTo(x + w + 122, H - 28); c.lineTo(x + 122, H - 28); c.closePath(); c.fill(); }
+    c.restore();
+    for (let i = 0; i < 10; i++) { const x = ((i * 137) % 930) + 68, y = i % 2 ? 66 + (i * 11) % 34 : H - 82 + (i * 7) % 24; c.fillStyle = `rgba(104,166,120,${.10 + .03 * Math.sin(t * .8 + i)})`; c.beginPath(); c.ellipse(x, y, 54 + (i % 3) * 18, 13 + (i % 2) * 5, 0, 0, TAU); c.fill(); }
+    for (const f of GARDEN_FLOWERS) {
+      const sway = Math.sin(t * 1.2 + f.ph) * 1.6, s = f.s; c.save(); c.translate(f.x + sway, f.y);
+      c.strokeStyle = 'rgba(110,174,126,.72)'; c.lineWidth = 1.4 * s; c.beginPath(); c.moveTo(0, 10 * s); c.quadraticCurveTo(2 * s, 3 * s, 0, -s); c.stroke();
+      c.fillStyle = 'rgba(105,172,125,.55)'; c.beginPath(); c.ellipse(-4.4 * s, 5 * s, 4.4 * s, 1.7 * s, -.6, 0, TAU); c.ellipse(4.4 * s, 6.2 * s, 4.4 * s, 1.7 * s, .55, 0, TAU); c.fill();
+      c.fillStyle = ['#e97864', '#f2c26c', '#f2a0b5', '#f7e6c4'][f.c]; c.globalAlpha = .9;
+      for (let p = 0; p < 5; p++) { const a = p / 5 * TAU + f.ph; c.beginPath(); c.ellipse(Math.cos(a) * 3 * s, -s + Math.sin(a) * 3 * s, 2.55 * s, 2 * s, a, 0, TAU); c.fill(); }
+      c.fillStyle = '#ffe7a6'; c.beginPath(); c.arc(0, -s, 1.35 * s, 0, TAU); c.fill(); c.globalAlpha = 1; c.restore();
+    }
+    return;
+  }
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(12,48,82,.42)'); g.addColorStop(.55, 'rgba(10,39,68,.26)'); g.addColorStop(1, 'rgba(6,30,55,.43)'); c.fillStyle = g; c.fillRect(28, 28, W - 56, H - 56);
+  c.save(); c.globalCompositeOperation = 'lighter'; const mg = c.createRadialGradient(850, 122, 6, 850, 122, 160); mg.addColorStop(0, 'rgba(206,236,244,.21)'); mg.addColorStop(.35, 'rgba(142,205,226,.075)'); mg.addColorStop(1, 'rgba(90,160,210,0)'); c.fillStyle = mg; c.fillRect(690, -38, 320, 320); c.fillStyle = 'rgba(218,240,245,.32)'; c.beginPath(); c.arc(850, 122, 19, 0, TAU); c.fill(); c.restore();
+  for (let row = 0; row < 5; row++) { const yy = row < 2 ? 52 + row * 15 : H - 102 + (row - 2) * 15; c.strokeStyle = `rgba(142,216,230,${.09 + row * .018})`; c.lineWidth = 1.8; c.beginPath(); for (let x = 54; x <= 1026; x += 12) { const y = yy + Math.sin(x * .022 + t * (1.1 + row * .17) + row * 1.3) * 4.5; if (x === 54) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke(); }
+  for (let i = 0; i < 16; i++) { const y = 100 + i * 34 + Math.sin(t * .7 + i) * 7, x = i % 2 ? 62 + Math.sin(t * .8 + i) * 5 : W - 62 + Math.cos(t * .6 + i) * 5; c.fillStyle = `rgba(211,238,236,${.14 + .07 * Math.sin(t * 1.4 + i)})`; c.beginPath(); c.arc(x, y, 2.2 + (i % 3) * .7, 0, TAU); c.fill(); }
+}
+function drawGardenPetals(c) {
+  if (waveIndex <= 0 || waveIndex > 2 || over) return;
+  for (let i = 0; i < 18; i++) { const sp = 12 + (i % 5) * 4, x = ((i * 137 + clock * sp) % (W + 80)) - 40, y = (84 + i * 31) % (H - 80) + Math.sin(clock * .9 + i * 1.9) * 18; c.save(); c.translate(x, y); c.rotate(clock * (.5 + (i % 3) * .25) + i); c.globalAlpha = .32 + .18 * Math.sin(clock * 1.3 + i); c.fillStyle = ['#f3b2c0', '#f5dba4', '#e88773'][i % 3]; c.beginPath(); c.ellipse(0, 0, 5.2, 2.4, 0, 0, TAU); c.fill(); c.restore(); }
+}
 function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 function draw() {
   const { w, h, dpr, zoom } = view;
@@ -628,6 +658,7 @@ function draw() {
   c.save(); c.translate(w / 2 + shx, h / 2 + shy); c.scale(zoom, zoom); c.translate(-view.camX, -view.camY);
   // Static backdrop (covers [-120, 1200] x [-120, 840]).
   c.drawImage(backdrop, -BOX, -BOX, BW, BH);
+  drawStageTheme(c);
   // Warm practical light pools around wall lanterns (flicker is part of the live frame).
   c.save(); c.globalCompositeOperation = 'lighter';
   for (let i = 0; i < LANTERNS.length; i++) { const [lx, ly] = LANTERNS[i], fl = .8 + .2 * Math.sin(clock * (2.1 + i * .13) + i * 1.7); const g = c.createRadialGradient(lx, ly, 3, lx, ly, 116); g.addColorStop(0, `rgba(255,193,108,${.16 * fl})`); g.addColorStop(.42, `rgba(244,163,83,${.055 * fl})`); g.addColorStop(1, 'rgba(233,150,70,0)'); c.fillStyle = g; c.fillRect(lx - 116, ly - 116, 232, 232); }
@@ -653,6 +684,7 @@ function draw() {
   for (const p of floaters) { const a = clamp(p.life / p.maxLife * 1.6, 0, 1); c.globalAlpha = a; c.font = `800 ${p.size}px ui-monospace,Consolas,"Microsoft YaHei",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 3; c.strokeStyle = 'rgba(3,10,15,.72)'; c.strokeText(p.text, p.x, p.y); c.fillStyle = p.color; c.fillText(p.text, p.x, p.y); c.globalAlpha = 1; }
   // Dust motes (cheap atmosphere).
   c.save(); c.globalCompositeOperation = 'lighter'; for (const m of motes) { const x = m.x + Math.sin(clock * .17 + m.seed) * 28, y = m.y + Math.cos(clock * .13 + m.seed * 1.7) * 20 - ((clock * 5 + m.seed * 30) % 30); const a = .09 + .08 * Math.sin(clock * .7 + m.seed); c.fillStyle = `rgba(255,226,178,${Math.max(0, a)})`; c.beginPath(); c.arc(x, y, m.s, 0, TAU); c.fill(); } c.restore();
+  drawGardenPetals(c);
   c.restore();
   // Screen-space overlays.
   if (flash > 0) { c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(255,223,164,${Math.min(.42, flash * .7)})`; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over'; }
