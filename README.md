@@ -373,12 +373,14 @@ PASS combat reports, 600 embedded artworks, artwork, 9 distinct tactic labels, p
 | Node 回归 | `run17.sh` 中 21 个脚本 + `turn16` + `replay16` 共 23 个进程全部退出 0（[`evidence/run17.log`](evidence/run17.log)） |
 | 真实浏览器进入首层 | Firefox 无头 + 本地 HTTP + 测试构建，1280×720，画质档 1、渲染比例 1；从点击「进入万国城」到 `lab.mode === 'play'` 与 HUD 可见约 **51.0 秒**（含测试环境素材预热） |
 | 实机战斗与破坏 | 313 帧取证：真实射击 3 发、击杀 1、爆炸破坏 23 件、移位 26 件、玻璃类碎裂 4 件、峰值活跃破片 288（[`media/capture-meta.json`](media/capture-meta.json)） |
-| 落地页 | Firefox 桌面 1440×900 与移动 390×844 渲染检查：页面无横向溢出、6 张图片全部加载、无控制台异常 |
+| 落地页 | Firefox 桌面 1440×900 与移动 390×844 渲染检查：页面无横向溢出、6 张图片全部加载、无控制台异常；公网落地页 HTTP 200，内链含 `/play/` 与 TapTap Play，视频源 `assets/combat.mp4` 正常 |
+| **公网在线版实玩（未使用测试钩子）** | 对 `https://nurburgring-zhang.github.io/ninth-night/play/` 独立访问：Firefox 载入附件原版（`window.lab === undefined`，10 套配乐、600 幅画作）；导航后约 **31.4 秒**出现标题菜单，点击设置→开始→进入后约 **51.8 秒**进入第一层，总计约 **83.7 秒**；HUD 显示「青铜车马馆 / 击败黑帆 · 41 区 / Lv.1 1 / K-18 卡宾枪」，WebGL 上下文未丢失，页面异常 0。证据：[`evidence/live-verification.json`](evidence/live-verification.json)、[`evidence/live-play-ingame.jpg`](evidence/live-play-ingame.jpg) |
+| **TapTap Play 上线与复验** | `taptap-play publish` 退出码 0：游戏 `u-89fzshy7b7`、快照 `11b8c04ca24db8f12ba1`、状态 `live`、快照检查 `passed`、7 文件 / 161,739 字节（[`evidence/taptap-play-publish.json`](evidence/taptap-play-publish.json)）。公网页面 HTTP 200，沙盒 iframe 正在运行 Wave 1、分数 100、Canvas 798×766（[`evidence/live-taptap-play.jpg`](evidence/live-taptap-play.jpg)）。`check` 0 阻断；`quality --quick` 退出码 0，`consider = 0`，唯一自动 `fix` 为自检宿主注入的 `serviceWorker` 异常（官方 Starter 同环境复现；[`evidence/taptap-play-quality.json`](evidence/taptap-play-quality.json)） |
 
 ### 必须在交付时说明的限制
 
 1. **Chromium 本机自动化异常**：本次在 Windows 上尝试用 Edge 134 / Chromium 159 无头或前台加载 R17，页面在启动数秒内被关闭。捕获到的浏览器日志为 `Network service crashed or was terminated, restarting service`。因此本次实机取证改用 Firefox；没有在 Chromium 中完成本版本的复验，也不能把该现象单独归因于游戏代码或浏览器。原工程文档面向桌面 Chromium，建议实际游玩时优先尝试开启硬件加速的最新版 Chrome / Edge / Firefox。
-2. **在线版与体验页**：部署后已通过独立访问验证（见 [`evidence/live-verification.json`](evidence/live-verification.json)）。本机自动化能验证页面可访问、文件完整，不能替代真实用户网络与设备体验。
+2. **在线版与体验页**：公网验收在 Firefox 无头模式下完成，13/13 项检查通过（见 [`evidence/live-verification.json`](evidence/live-verification.json)）：落地页 HTTP 200、6 张实机图加载、导航与 TapTap Play 链接存在；公网完整版无调试钩子并实际进入第一层，TapTap Play 公网沙盒帧自动运行。首次在线加载受网络影响（本次公网导航到菜单 31.4 秒，进入首层又需 51.8 秒）；本机自动化不能替代真实用户网络、其他浏览器与真机体验。
 3. **未做的验证**：本次没有重新人工通关九层，没有逐一在浏览器中试射 15 把枪，没有做真机触屏帧率、8K 输出、音乐听感或长时间稳定性测试。既有 Node 测试覆盖了完整战役逻辑回放（三档难度）与大量几何/配置检查，但这与实机体验不等价。
 4. **视频不是实时 FPS 证据**：视频以固定 30 fps 逐帧步进生成，且是单房间编排取景，无枪声原声。请勿从视频时长或帧率推断游戏在特定硬件上的实时帧率。
 5. **手机浏览器**：游戏确有触屏界面与响应式 HUD，但 471 MB 的文件体量与高档位渲染对移动设备不友好；在线玩建议使用桌面设备。TapTap Play 上的试玩版本是单独的轻量适配版，不是这个 471 MB 单文件的缩小版或完整版。

@@ -1,0 +1,233 @@
+{
+  "startedAt": "2026-12-30T21:25:24.154Z",
+  "urls": {
+    "landing": "https://nurburgring-zhang.github.io/ninth-night/",
+    "play": "https://nurburgring-zhang.github.io/ninth-night/play/",
+    "taptap": "https://play.taptap.com/p/uwmbfv-ninth-night-gallery-breakout"
+  },
+  "browser": "Playwright Firefox (headless)",
+  "checks": [
+    {
+      "name": "landing-http-200",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "loadMs": 4151
+      }
+    },
+    {
+      "name": "landing-title",
+      "ok": true,
+      "detail": "第九夜 · NINTH NIGHT R17 — 在线游玩"
+    },
+    {
+      "name": "landing-main-images-loaded",
+      "ok": true,
+      "detail": [
+        {
+          "src": "assets/img/01-title.jpg",
+          "ok": true
+        },
+        {
+          "src": "assets/img/02-exploration.jpg",
+          "ok": true
+        },
+        {
+          "src": "assets/img/03-firefight.jpg",
+          "ok": true
+        },
+        {
+          "src": "assets/img/04-wood-destruction.jpg",
+          "ok": true
+        },
+        {
+          "src": "assets/img/05-rocket-explosion.jpg",
+          "ok": true
+        },
+        {
+          "src": "assets/img/06-aftermath.jpg",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "landing-has-play-and-taptap-links",
+      "ok": true,
+      "detail": {
+        "playLinks": 4,
+        "taptapLinks": 3,
+        "hasPlatformNote": true
+      }
+    },
+    {
+      "name": "landing-no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440
+      }
+    },
+    {
+      "name": "landing-video-source",
+      "ok": true,
+      "detail": "assets/combat.mp4"
+    },
+    {
+      "name": "landing-no-console-errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "play-http-200",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "domMs": 31363
+      }
+    },
+    {
+      "name": "play-home-visible-original-build",
+      "ok": true,
+      "detail": {
+        "homeMs": 31394,
+        "homeState": {
+          "title": "第九夜 · NINTH NIGHT R17",
+          "lab": "undefined",
+          "suites": 10,
+          "paintings": 600,
+          "chars": 0,
+          "homeVisible": true,
+          "musicButtons": [
+            "mute",
+            "full",
+            "begin",
+            "collection",
+            "archive",
+            "citadel",
+            "settings"
+          ]
+        }
+      }
+    },
+    {
+      "name": "play-entered-first-floor-online",
+      "ok": true,
+      "detail": {
+        "enterMs": 51783,
+        "totalMs": 83717,
+        "game": {
+          "hudVisible": true,
+          "hall": "青铜车马馆",
+          "task": "击败黑帆　·　41 区",
+          "chapter": "01F  /  群像长廊  ·  129",
+          "gun": "Lv.1 1 / K-18 卡宾枪",
+          "health": "100",
+          "contextLost": false,
+          "canvas": [
+            1280,
+            720
+          ],
+          "modalHidden": true
+        }
+      }
+    },
+    {
+      "name": "play-no-page-errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "taptap-page-http-200",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "title": "TapTap Play · Tap Into Great Games"
+      }
+    },
+    {
+      "name": "taptap-public-frame-running",
+      "ok": true,
+      "detail": {
+        "frameInfo": {
+          "src": "https://games.tap.dev/u-89fzshy7b7/11b8c04ca24db8f12ba1/?lang=en&_xd_input=1",
+          "sandbox": "allow-scripts"
+        },
+        "frameState": {
+          "title": "Ninth Night: Gallery Breakout",
+          "brand": "Ninth Night",
+          "wave": "Wave 1 / 4",
+          "score": "100",
+          "canvas": true,
+          "canvasSize": [
+            798,
+            766
+          ],
+          "ready": "complete"
+        }
+      }
+    }
+  ],
+  "play": {
+    "homeMs": 31394,
+    "enterMs": 51783,
+    "totalMs": 83717,
+    "homeState": {
+      "title": "第九夜 · NINTH NIGHT R17",
+      "lab": "undefined",
+      "suites": 10,
+      "paintings": 600,
+      "chars": 0,
+      "homeVisible": true,
+      "musicButtons": [
+        "mute",
+        "full",
+        "begin",
+        "collection",
+        "archive",
+        "citadel",
+        "settings"
+      ]
+    },
+    "game": {
+      "hudVisible": true,
+      "hall": "青铜车马馆",
+      "task": "击败黑帆　·　41 区",
+      "chapter": "01F  /  群像长廊  ·  129",
+      "gun": "Lv.1 1 / K-18 卡宾枪",
+      "health": "100",
+      "contextLost": false,
+      "canvas": [
+        1280,
+        720
+      ],
+      "modalHidden": true
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [],
+    "requests": 1
+  },
+  "taptap": {
+    "title": "TapTap Play · Tap Into Great Games",
+    "frameInfo": {
+      "src": "https://games.tap.dev/u-89fzshy7b7/11b8c04ca24db8f12ba1/?lang=en&_xd_input=1",
+      "sandbox": "allow-scripts"
+    },
+    "frameState": {
+      "title": "Ninth Night: Gallery Breakout",
+      "brand": "Ninth Night",
+      "wave": "Wave 1 / 4",
+      "score": "100",
+      "canvas": true,
+      "canvasSize": [
+        798,
+        766
+      ],
+      "ready": "complete"
+    },
+    "pageErrors": []
+  },
+  "finishedAt": "2026-12-30T21:27:01.870Z",
+  "passed": 13,
+  "total": 13
+}
